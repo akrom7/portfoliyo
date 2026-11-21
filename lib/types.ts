@@ -38,7 +38,7 @@ export type Profile = {
 };
 
 // ---------- Skills ----------
-export type SkillCategory = 'bi' | 'programming' | 'databases' | 'soft';
+export type SkillCategory = 'bi' | 'programming' | 'databases' | 'finance' | 'web' | 'soft';
 
 export type Skill = {
   id: string;
@@ -64,10 +64,15 @@ export type ProjectMetric = {
 
 export type ChartSeriesPoint = { name: string; [key: string]: string | number };
 
+export type SliceItem = { name: LocalizedField; value: number; color?: string };
+
 export type ProjectChart = {
   type: 'bar' | 'line' | 'area';
   data: ChartSeriesPoint[];
   series: { key: string; label: LocalizedField; color?: string }[];
+  productsShare?: SliceItem[];
+  regionsShare?: SliceItem[];
+  clientsDistribution?: SliceItem[];
 };
 
 export type Project = {
@@ -76,6 +81,7 @@ export type Project = {
   summary: LocalizedField;
   problem: LocalizedField;
   approach: LocalizedField;
+  results?: LocalizedField;
   tools: ProjectTool[];
   domains: ProjectDomain[];
   coverURL?: string;
