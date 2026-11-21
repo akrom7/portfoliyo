@@ -1,0 +1,147 @@
+{
+  "site": {
+    "name": "Акром Абдурахматов",
+    "role": "Data Analyst & Business Operations Specialist & Financist"
+  },
+  "nav": {
+    "home": "Главная",
+    "about": "Обо мне",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "experience": "Опыт",
+    "certificates": "Сертификаты",
+    "education": "Образование",
+    "testimonials": "Отзывы",
+    "contact": "Контакты",
+    "menu": "Меню"
+  },
+  "hero": {
+    "viewProjects": "Смотреть проекты",
+    "downloadCv": "Скачать резюме",
+    "contact": "Связаться",
+    "greeting": "Привет, я",
+    "projects": "Проекты",
+    "years": "Лет опыта",
+    "tools": "Инструментов",
+    "students": "Учеников"
+  },
+  "about": {
+    "title": "Обо мне",
+    "location": "Местоположение",
+    "languages": "Языки",
+    "availability": {
+      "label": "Доступность",
+      "open": "Открыт к работе",
+      "freelance": "Доступен для фриланса",
+      "unavailable": "Недоступен"
+    }
+  },
+  "skills": {
+    "title": "Навыки",
+    "subtitle": "Инструменты и технологии, с помощью которых я превращаю данные в решения.",
+    "categories": {
+      "all": "Все",
+      "bi": "Excel и BI",
+      "databases": "Базы данных",
+      "programming": "Python и Git",
+      "soft": "Soft Skills и анализ"
+    }
+  },
+  "projects": {
+    "title": "Проекты",
+    "subtitle": "Реальные задачи, реальные данные, реальные результаты.",
+    "search": "Поиск проектов…",
+    "sort": "Сортировка",
+    "sortNewest": "Новейшие",
+    "sortImpact": "Наиболее значимые",
+    "sortAz": "А–Я",
+    "gridView": "Сетка",
+    "listView": "Список",
+    "filterTools": "Инструменты",
+    "filterDomains": "Сферы",
+    "clearFilters": "Сбросить фильтры",
+    "featured": "Избранное",
+    "openCaseStudy": "Открыть кейс",
+    "close": "Закрыть",
+    "prev": "Предыдущий проект",
+    "next": "Следующий проект",
+    "problem": "Задача",
+    "approach": "Мой подход",
+    "tools": "Инструменты",
+    "metrics": "Результаты",
+    "gallery": "Галерея",
+    "dashboard": "Живая панель",
+    "github": "Открыть на GitHub",
+    "liveDemo": "Живое демо",
+    "downloadFile": "Скачать файл",
+    "chart": "Интерактивный график",
+    "chartType": "Тип графика",
+    "toggleSeries": "Включить серии",
+    "noResults": "Нет проектов по вашим фильтрам."
+  },
+  "toolNames": {
+    "excel": "Excel",
+    "powerbi": "Power BI",
+    "sql": "SQL",
+    "python": "Python",
+    "tableau": "Tableau",
+    "sheets": "Google Sheets"
+  },
+  "domainNames": {
+    "finance": "Финансы",
+    "retail": "Ритейл",
+    "hr": "HR",
+    "education": "Образование",
+    "marketing": "Маркетинг"
+  },
+  "experience": {
+    "title": "Опыт работы",
+    "present": "настоящее"
+  },
+  "certificates": {
+    "title": "Сертификаты",
+    "subtitle": "Проверенные сертификаты и непрерывное обучение.",
+    "verify": "Проверить",
+    "issued": "Выдан"
+  },
+  "education": {
+    "title": "Образование",
+    "present": "настоящее"
+  },
+  "testimonials": {
+    "title": "Отзывы",
+    "subtitle": "Что говорят о работе со мной."
+  },
+  "contact": {
+    "title": "Связаться",
+    "subtitle": "Есть вопрос или идея проекта? Давайте обсудим.",
+    "name": "Ваше имя",
+    "email": "Ваш email",
+    "subject": "Тема",
+    "message": "Сообщение",
+    "send": "Отправить",
+    "sending": "Отправка…",
+    "success": "Спасибо! Ваше сообщение отправлено.",
+    "error": "Что-то пошло не так. Попробуйте снова.",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "emailMe": "Email",
+    "callMe": "Позвонить"
+  },
+  "footer": {
+    "rights": "Все права защищены.",
+    "builtWith": "Создано на Next.js и Tailwind CSS."
+  },
+  "theme": {
+    "toggle": "Переключить тему",
+    "light": "Светлая",
+    "dark": "Тёмная"
+  },
+  "language": {
+    "label": "Язык",
+    "en": "English",
+    "ru": "Русский",
+    "uz": "O'zbekcha"
+  }
+}

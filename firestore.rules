@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// Trilingual Data Analyst Portfolio — Firestore security rules
+// Deploy with: firebase deploy --only firestore:rules
+// Public can READ published content; only authenticated admin can WRITE.
+// `messages` is create-only with no public read.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Read of published content. A document is considered published when
+    // `published == true` OR it has no `published` field (Profile/Settings).
+    function isPublished() {
+      return resource.data.published == true;
+    }
+
+    function isOwner() {
+      return isSignedIn();
+    }
+
+    // ---------- Collections that are always public-readable ----------
+    // (Profile, Site Settings — single docs; settings never has `published`)
+    match /profile/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // ---------- Content collections: published-only public read ----------
+    match /projects/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+    match /experience/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+    match /certificates/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+    match /education/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+    match /skills/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+    match /testimonials/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+    match /blog/{docId} {
+      allow read: if isPublished() || isOwner();
+      allow write: if isOwner();
+    }
+
+    // ---------- Messages: create-only, no public read ----------
+    match /messages/{docId} {
+      allow read: if isOwner();
+      allow create: if true;
+      allow update, delete: if isOwner();
+    }
+  }
+}

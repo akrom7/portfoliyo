@@ -1,0 +1,147 @@
+{
+  "site": {
+    "name": "Akrom Abduraxmatov",
+    "role": "Data Analyst & Business Operations Specialist & Financist"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "certificates": "Certificates",
+    "education": "Education",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "menu": "Menu"
+  },
+  "hero": {
+    "viewProjects": "View projects",
+    "downloadCv": "Download CV",
+    "contact": "Contact",
+    "greeting": "Hi, I'm",
+    "projects": "Projects",
+    "years": "Years experience",
+    "tools": "Tools mastered",
+    "students": "Students taught"
+  },
+  "about": {
+    "title": "About me",
+    "location": "Location",
+    "languages": "Languages",
+    "availability": {
+      "label": "Availability",
+      "open": "Open to work",
+      "freelance": "Available for freelance",
+      "unavailable": "Not available"
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Tools and technologies I use to turn data into decisions.",
+    "categories": {
+      "all": "All",
+      "bi": "Excel & BI",
+      "databases": "Databases",
+      "programming": "Python & Git",
+      "soft": "Soft Skills & Analysis"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Real problems, real data, real results.",
+    "search": "Search projects…",
+    "sort": "Sort",
+    "sortNewest": "Newest",
+    "sortImpact": "Most impactful",
+    "sortAz": "A–Z",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "filterTools": "Tools",
+    "filterDomains": "Domains",
+    "clearFilters": "Clear filters",
+    "featured": "Featured",
+    "openCaseStudy": "View case study",
+    "close": "Close",
+    "prev": "Previous project",
+    "next": "Next project",
+    "problem": "The problem",
+    "approach": "My approach",
+    "tools": "Tools",
+    "metrics": "Results",
+    "gallery": "Gallery",
+    "dashboard": "Live dashboard",
+    "github": "View on GitHub",
+    "liveDemo": "Live demo",
+    "downloadFile": "Download file",
+    "chart": "Interactive chart",
+    "chartType": "Chart type",
+    "toggleSeries": "Toggle series",
+    "noResults": "No projects match your filters."
+  },
+  "toolNames": {
+    "excel": "Excel",
+    "powerbi": "Power BI",
+    "sql": "SQL",
+    "python": "Python",
+    "tableau": "Tableau",
+    "sheets": "Google Sheets"
+  },
+  "domainNames": {
+    "finance": "Finance",
+    "retail": "Retail",
+    "hr": "HR",
+    "education": "Education",
+    "marketing": "Marketing"
+  },
+  "experience": {
+    "title": "Experience",
+    "present": "Present"
+  },
+  "certificates": {
+    "title": "Certificates",
+    "subtitle": "Verified credentials and continuous learning.",
+    "verify": "Verify",
+    "issued": "Issued"
+  },
+  "education": {
+    "title": "Education",
+    "present": "Present"
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "subtitle": "What people say about working with me."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Have a question or a project in mind? Let's talk.",
+    "name": "Your name",
+    "email": "Your email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Thanks! Your message has been sent.",
+    "error": "Something went wrong. Please try again.",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "emailMe": "Email",
+    "callMe": "Call"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Built with Next.js and Tailwind CSS."
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "ru": "Русский",
+    "uz": "O'zbekcha"
+  }
+}

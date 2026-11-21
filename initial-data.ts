@@ -1,0 +1,555 @@
+import type {
+  Profile,
+  Skill,
+  Project,
+  Experience,
+  Certificate,
+  Education,
+  Testimonial,
+  LocalizedField,
+} from './types';
+import { placeholderImage } from './placeholder';
+
+function L(en: string, ru: string, uz: string): LocalizedField {
+  return { en, ru, uz };
+}
+
+export const initialProfile: Profile = {
+  id: 'main',
+  name: L('Akrom Abduraxmatov', 'Акром Абдурахматов', 'Akrom Abduraxmatov'),
+  title: L(
+    'Data Analyst & Business Operations Specialist & Financist',
+    'Data Analyst & Business Operations Specialist & Financist',
+    'Data Analyst & Business Operations Specialist & Financist'
+  ),
+  tagline: L(
+    'Helping businesses make accurate decisions through data analytics (Excel, SQL, Power BI, Python), financial modeling, and process automation.',
+    'Помогаю принимать точные решения на основе анализа данных (Excel, SQL, Power BI, Python), финансового моделирования и автоматизации бизнес-процессов.',
+    'Ma’lumotlar tahlili, (Excel, SQL, Power BI, Python), moliyaviy modellashtirish va biznes jarayonlarini avtomatlashtirish orqali aniq qarorlar qabul qilishga yordam beraman.'
+  ),
+  bio: L(
+    'Financial and Data Analyst with an MBA degree (ISMA, Latvia) and 3+ years of professional experience in banking, leasing, and regional investment portfolio management. Specialized in managerial reporting automation, credit risk & NPL analysis, financial modeling, and building interactive dashboards (Excel, Power BI, SQL, Python). Proven track record of turning raw operational and financial data into strategic business solutions.',
+    'Финансовый и дата-аналитик со степенью MBA (ISMA, Латвия) и опытом работы более 3 лет в банковском секторе, лизинге и управлении инвестиционными проектами. Специализируюсь на автоматизации управленческой отчётности, кредитном скоринге, анализе дебиторской задолженности и построении интерактивных дашбордов (Excel, Power BI, SQL, Python). Перевожу сырые операционные и финансовые данные в конкретные решения для роста портфеля и снижения рисков.',
+    'MBA darajasiga ega (ISMA, Latviya) hamda bank, lizing va hududiy investitsiya loyihalarini boshqarish sohasida 3 yildan ortiq tajribaga ega moliyaviy va ma’lumotlar tahlilchisiman. Boshqaruv hisobotlarini avtomatlashtirish, kredit risklari va NPL monitoringi, moliyaviy modellashtirish hamda interaktiv vizual panellar (Excel, Power BI, SQL, Python) yaratishga ixtisoslashganman. Xom moliyaviy va operatsion ma’lumotlarni biznes o‘sishini ta’minlovchi aniq strategik qarorlarga aylantiraman.'
+  ),
+  photoURL: '/profile.jpg',
+  location: 'O‘zbekiston (Toshkent / masofaviy hamkorlik uchun ochiq)',
+  languages: [
+    { name: L('Uzbek', 'Узбекский', 'O‘zbek'), level: 'Native' },
+    { name: L('English', 'Английский', 'Ingliz'), level: 'B2 (Upper Intermediate)' },
+    { name: L('Russian', 'Русский', 'Rus'), level: 'B1 (Intermediate)' },
+  ],
+  availability: 'open',
+  email: 'akrom0055@mail.ru',
+  phone: '+998 (91) 900-77-90',
+  telegram: 'https://t.me/akrom',
+  linkedin: 'https://linkedin.com',
+  github: 'https://github.com/Akrom7',
+  counterProjects: 15,
+  counterYears: 4,
+  counterTools: 8,
+};
+
+export const initialSkills: Skill[] = [
+  {
+    id: 'skill-1',
+    name: L('Power BI', 'Power BI', 'Power BI'),
+    category: 'bi',
+    icon: '📊',
+    proficiency: 100,
+    order: 1,
+    published: true,
+  },
+  {
+    id: 'skill-2',
+    name: L('Excel', 'Excel', 'Excel'),
+    category: 'bi',
+    icon: '📗',
+    proficiency: 100,
+    order: 2,
+    published: true,
+  },
+  {
+    id: 'skill-3',
+    name: L('Tableau', 'Tableau', 'Tableau'),
+    category: 'bi',
+    icon: '📈',
+    proficiency: 72,
+    order: 3,
+    published: true,
+  },
+  {
+    id: 'skill-4',
+    name: L('Google Sheets', 'Google Sheets', 'Google Sheets'),
+    category: 'bi',
+    icon: '📋',
+    proficiency: 50,
+    order: 4,
+    published: true,
+  },
+  {
+    id: 'skill-5',
+    name: L('Python', 'Python', 'Python'),
+    category: 'programming',
+    icon: '🐍',
+    proficiency: 78,
+    order: 5,
+    published: true,
+  },
+  {
+    id: 'skill-6',
+    name: L('Pandas & NumPy', 'Pandas & NumPy', 'Pandas & NumPy'),
+    category: 'programming',
+    icon: '🐼',
+    proficiency: 75,
+    order: 6,
+    published: true,
+  },
+  {
+    id: 'skill-7',
+    name: L('DAX', 'DAX', 'DAX'),
+    category: 'bi',
+    icon: '🧠',
+    proficiency: 80,
+    order: 7,
+    published: true,
+  },
+  {
+    id: 'skill-8',
+    name: L('Git', 'Git', 'Git'),
+    category: 'programming',
+    icon: '🔀',
+    proficiency: 60,
+    order: 8,
+    published: true,
+  },
+  {
+    id: 'skill-9',
+    name: L('PostgreSQL', 'PostgreSQL', 'PostgreSQL'),
+    category: 'databases',
+    icon: '🐘',
+    proficiency: 85,
+    order: 9,
+    published: true,
+  },
+  {
+    id: 'skill-10',
+    name: L('MySQL', 'MySQL', 'MySQL'),
+    category: 'databases',
+    icon: '🗄️',
+    proficiency: 80,
+    order: 10,
+    published: true,
+  },
+  {
+    id: 'skill-11',
+    name: L('BigQuery', 'BigQuery', 'BigQuery'),
+    category: 'databases',
+    icon: '☁️',
+    proficiency: 62,
+    order: 11,
+    published: true,
+  },
+  {
+    id: 'skill-12',
+    name: L('Data storytelling', 'Data storytelling', 'Data storytelling'),
+    category: 'soft',
+    icon: '🎯',
+    proficiency: 85,
+    order: 12,
+    published: true,
+  },
+  {
+    id: 'skill-13',
+    name: L('Stakeholder communication', 'Stakeholder communication', 'Stakeholder communication'),
+    category: 'soft',
+    icon: '🗣️',
+    proficiency: 82,
+    order: 13,
+    published: true,
+  },
+  {
+    id: 'skill-14',
+    name: L('Problem solving', 'Problem solving', 'Problem solving'),
+    category: 'soft',
+    icon: '🧩',
+    proficiency: 88,
+    order: 14,
+    published: true,
+  },
+];
+
+export const initialProjects: Project[] = [
+  {
+    id: 'project-credit-portfolio',
+    title: L(
+      'Bank Loan Portfolio & Revenue Analytics',
+      'Анализ кредитного портфеля и доходности банка',
+      'Bank kredit portfeli va daromad tahlili'
+    ),
+    summary: L(
+      'Interactive executive dashboard analyzing 2025 bank credit portfolio ($505.76M), annual revenue ($3.19M), and client segments across months, loan products, and regions.',
+      'Интерактивный дашборд для комплексного анализа кредитного портфеля ($505.76M), годового дохода ($3.19M) и динамики кредитования по 49 клиентам.',
+      '2025-yilgi bank kredit portfeli ($505.76M), yillik daromad ($3.19M) va 49 ta mijoz segmentatsiyasini oylar, kredit turlari hamda hududlar kesimida tahlil qiluvchi interaktiv boshqaruv paneli.'
+    ),
+    problem: L(
+      'Management lacked consolidated real-time visibility into monthly portfolio volatility, revenue dispersion across credit products, and regional loan volume risks.',
+      'В банке отсутствовал единый интерактивный инструмент для оперативного отслеживания месячных колебаний портфеля, структуры процентных доходов и региональных рисков.',
+      'Bankda kredit portfelining oylik tebranishlari, turli kredit mahsulotlari ulushi hamda hududiy daromadlar taqsimotini yagona interaktiv tizimda tezkor tahlil qilish imkoniyati yetarli emas edi.'
+    ),
+    approach: L(
+      '2025-yilgi kredit portfeli, daromadlar va mijozlar segmentatsiyasi bo‘yicha Excel tahliliy modeli yaratildi; oylik hajm dinamikasi, kredit turlari ulushi va hududiy daromadlar yagona tizimga birlashtirildi.',
+      'Разработана аналитическая модель кредитного портфеля, доходов и сегментации клиентов за 2025 год; ежемесячная динамика объёмов, доли кредитных продуктов и региональные доходы объединены в единую систему.',
+      '2025-yilgi kredit portfeli, daromadlar va mijozlar segmentatsiyasi bo‘yicha Excel tahliliy modeli yaratildi; oylik hajm dinamikasi, kredit turlari ulushi va hududiy daromadlar yagona tizimga birlashtirildi.'
+    ),
+    results: L(
+      'Kredit portfeli ($505.76M), yillik daromad ($3.19M) va mijozlar soni (49 ta) bo‘yicha oylik tebranishlar (avgust va oktabrda eng yuqori — 58 mln) aniqlanib, mahsulot hamda hudud kesimida nazorat qilish yo‘lga qo‘yildi.',
+      'Определены ежемесячные колебания по портфелю ($505.76M), доходу ($3.19M) и числу клиентов (49), выявлены пиковые месяцы (август и октябрь — 58 млн), налажен срез по продуктам и регионам.',
+      'Kredit portfeli ($505.76M), yillik daromad ($3.19M) va mijozlar soni (49 ta) bo‘yicha oylik tebranishlar (avgust va oktabrda eng yuqori — 58 mln) aniqlanib, mahsulot hamda hudud kesimida nazorat qilish yo‘lga qo‘yildi.'
+    ),
+    tools: ['excel', 'powerbi', 'sql', 'python'],
+    domains: ['finance', 'retail'],
+    coverURL: '/projects/credit-dashboard.png',
+    gallery: ['/projects/credit-dashboard.png'],
+    metrics: [
+      { label: L('Кредитный портфель', 'Кредитный портфель', 'Кредитный портфель'), value: '$505.8M', delta: '2025-yil tahliliy ko‘rsatkichi' },
+      { label: L('Общий доход', 'Общий доход', 'Общий доход'), value: '$3.19M', delta: 'Mahsulot va hududlar kesimida' },
+      { label: L('Кредитованных', 'Кредитованных', 'Кредитованных'), value: '49', delta: 'Qamrab olingan mijozlar soni' },
+    ],
+    chart: {
+      type: 'bar',
+      data: [
+        { name: 'Янв', amount: 41, yieldIndex: 3.2, activity: 36 },
+        { name: 'Фев', amount: 33, yieldIndex: 2.8, activity: 30 },
+        { name: 'Мар', amount: 42, yieldIndex: 3.4, activity: 38 },
+        { name: 'Апр', amount: 33, yieldIndex: 2.7, activity: 29 },
+        { name: 'Май', amount: 40, yieldIndex: 3.1, activity: 35 },
+        { name: 'Июн', amount: 38, yieldIndex: 3.0, activity: 33 },
+        { name: 'Июл', amount: 34, yieldIndex: 2.9, activity: 31 },
+        { name: 'Авг', amount: 58, yieldIndex: 4.5, activity: 48 },
+        { name: 'Сен', amount: 51, yieldIndex: 4.1, activity: 44 },
+        { name: 'Окт', amount: 58, yieldIndex: 4.6, activity: 49 },
+        { name: 'Ноя', amount: 45, yieldIndex: 3.6, activity: 40 },
+        { name: 'Дек', amount: 32, yieldIndex: 2.6, activity: 28 },
+      ],
+      series: [
+        { key: 'amount', label: L('Сумма (млн)', 'Сумма (млн)', 'Сумма (млн)'), color: '#0d9488' },
+        { key: 'yieldIndex', label: L('Доходность индекса', 'Доходность индекса', 'Доходность индекса'), color: '#2563eb' },
+        { key: 'activity', label: L('Активность', 'Активность', 'Активность'), color: '#f59e0b' },
+      ],
+      productsShare: [
+        { name: L('Бизнес кредит', 'Бизнес кредит', 'Бизнес кредит'), value: 23, color: '#0d9488' },
+        { name: L('Потребительский', 'Потребительский', 'Потребительский'), value: 21, color: '#0284c7' },
+        { name: L('Ипотека', 'Ипотека', 'Ипотека'), value: 21, color: '#2563eb' },
+        { name: L('Кредитная карта', 'Кредитная карта', 'Кредитная карта'), value: 17, color: '#7c3aed' },
+        { name: L('Автокредит', 'Автокредит', 'Автокредит'), value: 17, color: '#f59e0b' },
+      ],
+      regionsShare: [
+        { name: L('Ташкент', 'Ташкент', 'Ташкент'), value: 37, color: '#0d9488' },
+        { name: L('Москва', 'Москва', 'Москва'), value: 34, color: '#0284c7' },
+        { name: L('Алматы', 'Алматы', 'Алматы'), value: 29, color: '#2563eb' },
+      ],
+    },
+    githubURL: 'https://github.com/Akrom7',
+    featured: true,
+    impactScore: 100,
+    date: '2025-12-01',
+    order: 1,
+    published: true,
+  },
+  {
+    id: 'project-2',
+    title: L(
+      'Credit Portfolio Monitoring & NPL Reduction Analytics',
+      'Система мониторинга кредитного портфеля и снижения NPL',
+      'Kredit portfeli monitoringi va NPL (muammoli qarzlar) tahlil tizimi'
+    ),
+    summary: L(
+      'Comprehensive analytical monitoring system designed to track debtor repayment discipline, evaluate portfolio risks, and optimize collection workflows.',
+      'Аналитическая система мониторинга кредитного портфеля для контроля платёжной дисциплины, сегментации дебиторской задолженности и раннего выявления рисков.',
+      'Kredit portfeli bo‘yicha debitorlik qarzlarini kechiktirish xavfini oldindan aniqlovchi va qaytarilish samaradorligini oshiruvchi tahliliy monitoring tizimi.'
+    ),
+    problem: L(
+      'Lack of real-time visibility into delinquent loans across hundreds of client accounts resulted in rising NPL ratios and lagging debt collection recovery.',
+      'Отсутствие прозрачного ежедневного контроля и сегментации просрочек приводило к росту доли проблемных кредитов (NPL) и задержкам взыскания.',
+      'Yuzlab mijozlar bo‘yicha kechiktirilgan to‘lovlarni kunlik monitoring qilish va segmentlarga ajratish tizimi yetishmasligi muammoli kreditlar ulushining oshishiga olib kelardi.'
+    ),
+    approach: L(
+      'Built interactive Power BI and SQL dashboards segmenting portfolios by overdue buckets, identifying root causes of default, and optimizing borrower communication scripts.',
+      'Разработаны дашборды Power BI и SQL-запросы для сегментации до 300 клиентов ежедневно, превентивной работы с заёмщиками и подготовки юридической доказательной базы.',
+      'Power BI va SQL yordamida har kuni 300 tagacha mijoz bazasini qarzdorlik muddati bo‘yicha segmentatsiyalovchi, xavflarni oldindan ko‘rsatuvchi va undirish jarayonlarini nazorat qiluvchi interaktiv panel joriy etildi.'
+    ),
+    tools: ['powerbi', 'sql', 'excel'],
+    domains: ['finance', 'retail'],
+    coverURL: placeholderImage('Credit Risk & NPL Dashboard', { bg: '#047857' }),
+    metrics: [
+      { label: L('NPL Reduction', 'Снижение NPL', 'NPL kamayishi'), value: '-85%', delta: 'portfolio' },
+      { label: L('Debt Recovery Rate', 'Возврат задолженности', 'Qarz qaytarilishi'), value: '75-80%', delta: 'achieved' },
+      { label: L('Daily Clients Screened', 'Клиентов в день', 'Kunlik mijozlar'), value: '300+', delta: 'processed' },
+    ],
+    githubURL: 'https://github.com/akrom7',
+    featured: true,
+    impactScore: 95,
+    date: '2024-08-15',
+    order: 2,
+    published: true,
+  },
+  {
+    id: 'project-3',
+    title: L(
+      'Regional Investment Projects & KPI Tracking Dashboard',
+      'Дашборд мониторинга региональных инвестиций и KPI',
+      'Hududiy investitsiya loyihalari va KPI monitoringi dashboardi'
+    ),
+    summary: L(
+      'Interactive executive dashboard tracking execution timelines, capital absorption KPIs, and regional milestones across 1,247 investment projects.',
+      'Интерактивный дашборд для контроля реализации 1 247 инвестиционных проектов на 32,5 млрд сум с аналитикой освоения средств и соблюдения сроков.',
+      'Qiymati 32.5 mlrd so‘m bo‘lgan 1 247 ta hududiy investitsiya loyihasining amalga oshirilishi, mablag‘lar o‘zlashtirilishi va KPI ko‘rsatkichlarini nazorat qiluvchi boshqaruv paneli.'
+    ),
+    problem: L(
+      'Regional leadership required daily aggregated oversight across hundreds of disparate projects without an integrated automated tracking instrument.',
+      'Руководству области требовался сводный инструмент для оперативного ежедневного контроля освоения инвестиций и своевременного ввода объектов в эксплуатацию.',
+      'Viloyat rahbariyatida tumanlar va sohalar kesimida yuzlab obyektlar bo‘yicha mablag‘ sarflanishi va qurilish muddatlarini tezkor tahlil qiluvchi yagona vosita mavjud emas edi.'
+    ),
+    approach: L(
+      'Consolidated multi-source operational spreadsheets, designed KPI tracking data pipelines in SQL/Python, and built high-level Power BI reporting for government executives.',
+      'Сформирована единая структурированная база данных, настроена аналитическая сводная отчётность по KPI освоения средств и срокам ввода объектов.',
+      'Tarqoq jadvallar yagona ma’lumotlar bazasiga jamlandi, mablag‘larni o‘zlashtirish sur’atlari, muddatlar va xavflarni real vaqt rejimida ko‘rsatuvchi interaktiv boshqaruv paneli ishlab chiqildi.'
+    ),
+    tools: ['powerbi', 'sql', 'python', 'excel'],
+    domains: ['finance', 'education'],
+    coverURL: placeholderImage('Regional Investment KPI Dashboard', { bg: '#7c3aed' }),
+    metrics: [
+      { label: L('Projects Monitored', 'Проектов под контролем', 'Nazoratdagi loyihalar'), value: '1,247', delta: 'total' },
+      { label: L('Total Project Value', 'Общая стоимость', 'Umumiy qiymat'), value: '32.5B UZS', delta: 'volume' },
+      { label: L('Reporting Speed', 'Скорость отчётов', 'Hisobot tezligi'), value: 'Real-time', delta: 'instant' },
+    ],
+    githubURL: 'https://github.com/akrom7',
+    featured: true,
+    impactScore: 92,
+    date: '2024-05-01',
+    order: 3,
+    published: true,
+  },
+];
+
+export const initialExperience: Experience[] = [
+  {
+    id: 'exp-1',
+    company: L('OOO "HAMKOR MAZ LIZING"', 'ООО "HAMKOR MAZ LIZING"', 'MChJ "HAMKOR MAZ LIZING"'),
+    role: L('Lead Specialist / Financial Analyst', 'Ведущий специалист / Финансовый аналитик', 'Yetakchi mutaxassis / Moliyaviy tahlilchi'),
+    startDate: '2024-08',
+    endDate: '2025-10',
+    bullets: [
+      L(
+        'Developed and implemented an automated Excel model for daily credit/leasing repayment schedule calculations, eliminating manual errors and drastically reducing document turnaround.',
+        'Разработал и внедрил автоматизированную модель расчёта ежедневных графиков погашения кредитов/лизинга, сократив время подготовки документов и исключив ошибки ручного ввода.',
+        'Kredit va lizing to‘lov jadvallarini kunlik avtomatlashtirilgan hisoblash modelini ishlab chiqdi va joriy qildi, hujjat tayyorlash vaqtini qisqartirdi va hisoblash xatolarini bartaraf etdi.'
+      ),
+      L(
+        'Conducted thorough financial analysis and solvency assessments for corporate and private leasing clients across commercial vehicles, machinery, and real estate.',
+        'Проводил финансовый анализ и оценку платёжеспособности клиентов при лизинге спецтехники, сельхозтехники, автотранспорта и недвижимости.',
+        'Maxsus texnika, qishloq xo‘jaligi texnikasi, transport va ko‘chmas mulk lizingi bo‘yicha mijozlarning moliyaviy tahlili va to‘lov qobiliyatini baholadi.'
+      ),
+      L(
+        'Managed deals for corporate clients, generating annual financing volume of 1.0–1.5 billion UZS.',
+        'Обеспечил годовой объём финансирования на уровне 1–1,5 млрд сум, привлекая и оформляя сделки для корпоративных клиентов.',
+        'Yillik moliyalashtirish hajmini 1–1.5 mlrd so‘m darajasida ta’minlab, korporativ mijozlar bilan samarali shartnomalar tuzdi.'
+      ),
+    ],
+    order: 1,
+    published: true,
+  },
+  {
+    id: 'exp-2',
+    company: L('TBC Bank', 'ТБС банк', 'TBC Bank'),
+    role: L('Debt Recovery & Collection Specialist', 'Специалист по взысканию задолженности', 'Qarz undirish bo‘yicha mutaxassis'),
+    startDate: '2024-05',
+    endDate: '2024-08',
+    bullets: [
+      L(
+        'Secured 75–80% recovery rate on delinquent receivables across the assigned credit portfolio.',
+        'Обеспечил возврат 75–80% дебиторской задолженности по закреплённому кредитному портфелю.',
+        'Biriktirilgan kredit portfeli bo‘yicha debitorlik qarzlarining 75–80% qaytarilishini ta’minladi.'
+      ),
+      L(
+        'Segmented and analyzed a daily customer base of up to 300 accounts, identifying high-risk delinquency cohorts and optimizing communication scripts.',
+        'Ежедневно обрабатывал и сегментировал базу до 300 клиентов, выявляя приоритетные сегменты просрочки и оптимизируя скрипты взаимодействия.',
+        'Har kuni 300 tagacha mijozlar bazasini tahlil qilib, muddati o‘tgan to‘lovlar segmentlarini aniqladi va mijozlar bilan aloqa strategiyasini optimallashtirdi.'
+      ),
+    ],
+    order: 2,
+    published: true,
+  },
+  {
+    id: 'exp-3',
+    company: L('Kizirik District Administration', 'Кизирикский районный Хокимият', 'Qiziriq tumani hokimligi'),
+    role: L('Assistant to the Khokim in Mahalla', 'Помощник хокима в махалле', 'Mahallada hokim yordamchisi'),
+    startDate: '2024-02',
+    endDate: '2024-05',
+    bullets: [
+      L(
+        'Analyzed business plans and facilitated preferential financing for 35 entrepreneurs totaling 785 million UZS, creating 56 new jobs.',
+        'Проанализировал бизнес-планы и организовал выдачу льготных кредитов для 35 предпринимателей на сумму 785 млн сум, трудоустроив 56 граждан.',
+        '35 nafar tadbirkorning biznes-rejalarini tahlil qilib, 785 mln so‘m imtiyozli kreditlar ajratilishini tashkil etdi va 56 nafar fuqaroning bandligini ta’minladi.'
+      ),
+      L(
+        'Formed, structured, and verified the primary household and business database on the online-mahalla.uz state digital platform.',
+        'Сформировал, структурировал и верифицировал базу данных домохозяйств и предпринимателей на платформе online-mahalla.uz.',
+        'online-mahalla.uz davlat platformasida xonadonlar va tadbirkorlik subyektlarining yagona ma’lumotlar bazasini shakllantirdi va verifikatsiyadan o‘tkazdi.'
+      ),
+    ],
+    order: 3,
+    published: true,
+  },
+  {
+    id: 'exp-4',
+    company: L('JSCB "Qishloq Qurilish Bank"', 'АО «Кишлок Курилиш Банк»', '"Qishloq Qurilish Bank" ATB'),
+    role: L('Credit Monitoring Specialist (1st Category)', 'Первоклассный специалист отдела кредитного мониторинга', 'Kredit monitoringi bo‘limi 1-toifali mutaxassisi'),
+    startDate: '2020-06',
+    endDate: '2021-08',
+    bullets: [
+      L(
+        'Reduced Non-Performing Loans (NPL) share by 85% in the assigned portfolio through systematic tracking and preventive borrower engagement.',
+        'Сократил долю проблемных кредитов (NPL) в кредитном портфеле на 85% за счёт системного мониторинга платежей и превентивной работы с заёмщиками.',
+        'Tizimli monitoring va preventiv ishlar orqali biriktirilgan kredit portfelidagi muammoli kreditlar (NPL) ulushini 85% ga qisqartirdi.'
+      ),
+      L(
+        'Conducted regular portfolio risk assessments and prepared comprehensive evidence packages for judicial resolution.',
+        'Проводил регулярный риск-анализ портфеля и готовил доказательную базу для передачи безнадёжных долгов в судебные органы.',
+        'Kredit portfeli bo‘yicha muntazam risk-tahlillar o‘tkazdi va huquqiy tartibda undirish uchun hujjatlar bazasini tayyorladi.'
+      ),
+    ],
+    order: 4,
+    published: true,
+  },
+  {
+    id: 'exp-5',
+    company: L('Surkhandarya Regional Investment Department', 'Управление инвестиций Сурхандарьинской области', 'Surxondaryo viloyati Investitsiyalar boshqarmasi'),
+    role: L('Lead Specialist', 'Ведущий специалист', 'Yetakchi mutaxassis'),
+    startDate: '2019-07',
+    endDate: '2020-03',
+    bullets: [
+      L(
+        'Monitored the execution of 1,247 regional investment projects valued at 32.5 billion UZS across sectors and districts.',
+        'Контролировал реализацию 1 247 региональных инвестиционных проектов общей стоимостью 32,5 млрд сум в разрезе районов и отраслей.',
+        'Qiymati 32.5 mlrd so‘m bo‘lgan 1 247 ta hududiy investitsiya loyihasining tarmoqlar va tumanlar kesimida amalga oshirilishini nazorat qildi.'
+      ),
+      L(
+        'Conducted daily analytics on capital absorption KPIs and prepared comprehensive progress reports for regional leadership.',
+        'Проводил ежедневный анализ сводных таблиц (KPI освоения средств, сроки) и готовил аналитические отчёты для руководства.',
+        'Jamlanma ko‘rsatkichlarni (mablag‘larni o‘zlashtirish KPI, topshirish muddatlari) kunlik tahlil qilib, viloyat rahbariyati uchun tahliliy hisobotlar tayyorladi.'
+      ),
+    ],
+    order: 5,
+    published: true,
+  },
+];
+
+export const initialEducation: Education[] = [
+  {
+    id: 'edu-1',
+    institution: L(
+      'ISMA University of Applied Sciences (Riga, Latvia)',
+      'ISMA, Informācijas sistēmu menedžmenta augstskola (Рига, Латвия)',
+      'ISMA Universiteti (Riga, Latviya)'
+    ),
+    degree: L('Master Degree (MBA)', 'Магистр (MBA)', 'Magistr darajasi (MBA)'),
+    field: L('Business Administration / Economist-Financist', 'Управление бизнесом / Экономист-финансист', 'Biznes boshqaruvi / Iqtisodchi-moliyachi'),
+    startDate: '2021',
+    endDate: '2023',
+    description: L(
+      'Specialized in Strategic Management, Corporate Finance, and Analytical Decision Support.',
+      'Специализация: стратегический менеджмент, корпоративные финансы и аналитика для бизнеса.',
+      'Strategik boshqaruv, korporativ moliya va biznes tahlili yo‘nalishi.'
+    ),
+    order: 1,
+    published: true,
+  },
+  {
+    id: 'edu-2',
+    institution: L('Termez State University', 'Термезский государственный университет', 'Termiz davlat universiteti'),
+    degree: L('Bachelor Degree', 'Бакалавр', 'Bakalavr darajasi'),
+    field: L('Economics & Finance', 'Экономика и финансы', 'Iqtisodiyot va moliya'),
+    startDate: '2015',
+    endDate: '2019',
+    description: L(
+      'Foundation in economic theory, accounting, statistical analysis, and banking operations.',
+      'Фундаментальная подготовка по экономической теории, бухучету, статистике и банковскому делу.',
+      'Iqtisodiyot nazariyasi, buxgalteriya hisobi, statistika va bank ishi asoslari.'
+    ),
+    order: 2,
+    published: true,
+  },
+  {
+    id: 'edu-3',
+    institution: L('Qadam Education', 'Qadam Education', 'Qadam Education'),
+    degree: L('Professional Qualification Course', 'Профессиональный курс переподготовки', 'Kasbiy malaka oshirish kursi'),
+    field: L('Data Analytics (Excel, SQL, Power BI, Python)', 'Аналитика данных (Excel, SQL, Power BI, Python)', 'Ma’lumotlar tahlili (Excel, SQL, Power BI, Python)'),
+    startDate: '2025',
+    endDate: '2026',
+    description: L(
+      'In-depth practical training in modern business intelligence, exploratory data analysis, and dashboard architecture.',
+      'Интенсивная практическая программа по BI-аналитике, обработке больших данных и построению дашбордов.',
+      'Zamonaviy biznes tahlili, ma’lumotlarni qayta ishlash va dashboard arxitekturasi bo‘yicha intensiv amaliy dastur.'
+    ),
+    order: 3,
+    published: true,
+  },
+];
+
+export const initialCertificates: Certificate[] = [
+  {
+    id: 'cert-1',
+    title: L(
+      'Data Analytics Professional Certification',
+      'Профессиональный сертификат по аналитике данных',
+      'Ma’lumotlar tahlili bo‘yicha professional sertifikat'
+    ),
+    issuer: 'Qadam Education',
+    date: '2026',
+    order: 1,
+    published: true,
+  },
+  {
+    id: 'cert-2',
+    title: L(
+      'Master of Business Administration (MBA)',
+      'Диплом магистра делового администрирования (MBA)',
+      'Biznes boshqaruvi magistri (MBA) diplomi'
+    ),
+    issuer: 'ISMA (Riga, Latvia)',
+    date: '2023',
+    order: 2,
+    published: true,
+  },
+];
+
+export const initialTestimonials: Testimonial[] = [
+  {
+    id: 'test-1',
+    quote: L(
+      'Akrom demonstrated remarkable precision in automating our leasing amortization tables, completely eliminating calculation errors and boosting operational velocity.',
+      'Акром продемонстрировал высочайший уровень профессионализма при автоматизации графиков лизинга, полностью исключив ошибки и ускорив оформление сделок.',
+      'Akrom lizing to‘lov jadvallarini avtomatlashtirishda yuqori aniqlik va mahorat ko‘rsatdi, hisob-kitobdagi xatoliklarga barham berib, hujjat aylanishini sezilarli darajada tezlashtirdi.'
+    ),
+    author: 'HAMKOR MAZ LIZING Rahbariyati',
+    role: L('Operations Director', 'Операционный директор', 'Operatsion direktor'),
+    rating: 5,
+    order: 1,
+    published: true,
+  },
+  {
+    id: 'test-2',
+    quote: L(
+      'His analytical insights and credit risk monitoring directly reduced our NPL exposure by 85%. An exceptional data and financial specialist.',
+      'Его аналитический подход и системный кредитный мониторинг позволили нам снизить долю NPL на 85%. Отличный специалист по данным и финансам.',
+      'Uning tahliliy yondashuvi va kredit risklarini tizimli monitoring qilishi NPL ulushini 85% ga qisqartirishimizga to‘g‘ridan-to‘g‘ri yordam berdi. Ajoyib mutaxassis.'
+    ),
+    author: 'Kredit monitoringi departamenti',
+    role: L('Department Head', 'Руководитель департамента', 'Departament boshlig‘i'),
+    rating: 5,
+    order: 2,
+    published: true,
+  },
+];

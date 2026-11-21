@@ -1,0 +1,267 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  BarChart, Bar, LineChart, Line, AreaChart, Area,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+} from 'recharts';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BarChart3, LineChart as LineIcon, AreaChart as AreaIcon, PieChart, Layers } from 'lucide-react';
+import { useI18n } from '@/lib/i18n-context';
+import { tr } from '@/lib/i18n';
+import type { ProjectChart } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+export function InteractiveChart({ chart }: { chart: ProjectChart }) {
+  const { t, locale } = useI18n();
+  const [type, setType] = useState<'bar' | 'line' | 'area'>(chart.type || 'bar');
+  const [activeTab, setActiveTab] = useState<'monthly' | 'products' | 'regions'>('monthly');
+  const [enabled, setEnabled] = useState<Record<string, boolean>>(
+    () => Object.fromEntries(chart.series.map((s) => [s.key, true]))
+  );
+
+  const toggle = (key: string) => setEnabled((p) => ({ ...p, [key]: !p[key] }));
+  const activeSeries = chart.series.filter((s) => enabled[s.key]);
+
+  const common = {
+    data: chart.data,
+    margin: { top: 12, right: 12, bottom: 8, left: -10 },
+  };
+
+  // Custom polished tooltip
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <motion.div
+          initial={{ opacity: 0, y: 4, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          className="rounded-xl border border-border/80 bg-background/95 p-3 shadow-xl backdrop-blur-md"
+        >
+          <p className="font-display text-xs font-semibold text-foreground mb-1.5">{label} 2025</p>
+          <div className="space-y-1">
+            {payload.map((item: any) => (
+              <div key={item.dataKey} className="flex items-center justify-between gap-4 text-xs">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
+                  <span className="h-2 w-2 rounded-full" style={{ background: item.color }} />
+                  {item.name}:
+                </span>
+                <span className="font-semibold text-foreground">
+                  {item.value} {item.dataKey === 'amount' ? 'млн $' : item.dataKey === 'yieldIndex' ? '%' : 'ta'}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <div className="rounded-2xl border bg-card p-5 sm:p-6 shadow-sm">
+      {/* Header controls */}
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h4 className="font-display text-base font-bold text-foreground">Explore the data</h4>
+          <p className="text-xs text-muted-foreground">2025-yilgi oylik dinamika, mahsulot va hududlar kesimi</p>
+        </div>
+
+        {/* View mode switcher */}
+        <div className="flex items-center gap-1 rounded-xl border bg-muted/40 p-1 self-start sm:self-auto">
+          <button
+            onClick={() => setActiveTab('monthly')}
+            className={cn(
+              'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
+              activeTab === 'monthly' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            Oylik dinamika
+          </button>
+          {chart.productsShare && (
+            <button
+              onClick={() => setActiveTab('products')}
+              className={cn(
+                'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
+                activeTab === 'products' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              Mahsulotlar
+            </button>
+          )}
+          {chart.regionsShare && (
+            <button
+              onClick={() => setActiveTab('regions')}
+              className={cn(
+                'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
+                activeTab === 'regions' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              Hududlar
+            </button>
+          )}
+        </div>
+      </div>
+
+      {activeTab === 'monthly' ? (
+        <>
+          {/* Sub-controls: Chart Type + Series filters */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 border-b pb-3">
+            {/* Series toggles */}
+            <div className="flex flex-wrap gap-1.5">
+              {chart.series.map((s) => (
+                <button
+                  key={s.key}
+                  onClick={() => toggle(s.key)}
+                  className={cn(
+                    'flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all',
+                    enabled[s.key]
+                      ? 'border-transparent bg-muted/80 text-foreground shadow-sm'
+                      : 'border-dashed border-border opacity-40 hover:opacity-70'
+                  )}
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
+                  {tr(s.label, locale)}
+                </button>
+              ))}
+            </div>
+
+            {/* Chart type icons */}
+            <div className="flex items-center gap-1 rounded-lg border bg-muted/30 p-1">
+              <button
+                onClick={() => setType('bar')}
+                title="Bar Chart"
+                className={cn('rounded p-1 text-xs transition-colors', type === 'bar' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+              >
+                <BarChart3 className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setType('line')}
+                title="Line Chart"
+                className={cn('rounded p-1 text-xs transition-colors', type === 'line' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+              >
+                <LineIcon className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setType('area')}
+                title="Area Chart"
+                className={cn('rounded p-1 text-xs transition-colors', type === 'area' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+              >
+                <AreaIcon className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Chart Container */}
+          <div className="h-72 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              {type === 'bar' ? (
+                <BarChart {...common}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
+                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<CustomTooltip />} />
+                  {activeSeries.map((s) => (
+                    <Bar
+                      key={s.key}
+                      dataKey={s.key}
+                      name={tr(s.label, locale)}
+                      fill={s.color}
+                      radius={[6, 6, 0, 0]}
+                      animationDuration={800}
+                    />
+                  ))}
+                </BarChart>
+              ) : type === 'line' ? (
+                <LineChart {...common}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
+                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<CustomTooltip />} />
+                  {activeSeries.map((s) => (
+                    <Line
+                      key={s.key}
+                      type="monotone"
+                      dataKey={s.key}
+                      name={tr(s.label, locale)}
+                      stroke={s.color}
+                      strokeWidth={3}
+                      dot={{ r: 3, fill: s.color }}
+                      activeDot={{ r: 6 }}
+                      animationDuration={800}
+                    />
+                  ))}
+                </LineChart>
+              ) : (
+                <AreaChart {...common}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
+                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<CustomTooltip />} />
+                  {activeSeries.map((s) => (
+                    <Area
+                      key={s.key}
+                      type="monotone"
+                      dataKey={s.key}
+                      name={tr(s.label, locale)}
+                      stroke={s.color}
+                      fill={s.color}
+                      fillOpacity={0.25}
+                      strokeWidth={2.5}
+                      animationDuration={800}
+                    />
+                  ))}
+                </AreaChart>
+              )}
+            </ResponsiveContainer>
+          </div>
+        </>
+      ) : activeTab === 'products' && chart.productsShare ? (
+        <div className="py-4">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Kredit turlari bo‘yicha daromad ulushi (%)</p>
+          <div className="space-y-3">
+            {chart.productsShare.map((item, idx) => (
+              <div key={idx} className="space-y-1">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
+                  <span className="font-medium text-foreground">{tr(item.name, locale)}</span>
+                  <span className="font-bold" style={{ color: item.color }}>{item.value}%</span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/60">
+                  <motion.div
+                    className="h-full rounded-full"
+                    style={{ background: item.color || '#0d9488' }}
+                    initial={{ width: 0 }}
+                    animate={{ width: `${item.value}%` }}
+                    transition={{ duration: 0.8, delay: idx * 0.08 }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : activeTab === 'regions' && chart.regionsShare ? (
+        <div className="py-4">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Hududlar kesimida daromad taqsimoti (%)</p>
+          <div className="space-y-3">
+            {chart.regionsShare.map((item, idx) => (
+              <div key={idx} className="space-y-1">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
+                  <span className="font-medium text-foreground">{tr(item.name, locale)}</span>
+                  <span className="font-bold" style={{ color: item.color }}>{item.value}%</span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/60">
+                  <motion.div
+                    className="h-full rounded-full"
+                    style={{ background: item.color || '#0284c7' }}
+                    initial={{ width: 0 }}
+                    animate={{ width: `${item.value}%` }}
+                    transition={{ duration: 0.8, delay: idx * 0.08 }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

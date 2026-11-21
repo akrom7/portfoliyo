@@ -1,0 +1,167 @@
+'use client';
+
+// Public site header: logo, nav (sections appear only when published),
+// language + theme switchers, mobile slide-in drawer.
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useI18n } from '@/lib/i18n-context';
+import {
+  useSkills,
+  useProjects,
+  useExperience,
+  useCertificates,
+  useEducation,
+  useTestimonials,
+  useSettings,
+} from '@/lib/hooks';
+import type { SectionKey } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { ThemeToggle } from './ThemeToggle';
+import { Container } from './primitives';
+import { cn } from '@/lib/utils';
+
+type NavLink = { href: string; key: string };
+
+const baseLinks: NavLink[] = [
+  { href: '/#about', key: 'nav.about' },
+  { href: '/#contact', key: 'nav.contact' },
+];
+
+const sectionLinks: { href: string; key: string; section: SectionKey }[] = [
+  { href: '/#skills', key: 'nav.skills', section: 'skills' },
+  { href: '/#projects', key: 'nav.projects', section: 'projects' },
+  { href: '/#experience', key: 'nav.experience', section: 'experience' },
+  { href: '/#certificates', key: 'nav.certificates', section: 'certificates' },
+  { href: '/#education', key: 'nav.education', section: 'education' },
+  { href: '/#testimonials', key: 'nav.testimonials', section: 'testimonials' },
+];
+
+export function Header() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const skills = useSkills();
+  const projects = useProjects();
+  const experience = useExperience();
+  const certificates = useCertificates();
+  const education = useEducation();
+  const testimonials = useTestimonials();
+  const { settings } = useSettings();
+
+  const publishedCount: Partial<Record<SectionKey, number>> = {
+    skills: skills.filter((s) => s.published).length,
+    projects: projects.filter((p) => p.published).length,
+    experience: experience.filter((e) => e.published).length,
+    certificates: certificates.filter((c) => c.published).length,
+    education: education.filter((e) => e.published).length,
+    testimonials: testimonials.filter((t2) => t2.published).length,
+  };
+
+  const manual = settings?.manualSections ?? {};
+  const links = [
+    { href: '/#hero', key: 'nav.home' },
+    ...baseLinks,
+    ...sectionLinks.filter(
+      (l) =>
+        (publishedCount[l.section] ?? 0) > 0 &&
+        manual[l.section] !== false
+    ),
+  ];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <header
+      className={cn(
+        'sticky top-0 z-40 w-full border-b transition-colors',
+        scrolled
+          ? 'border-border bg-background/80 backdrop-blur-md'
+          : 'border-transparent bg-background/0'
+      )}
+    >
+      <Container className="flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-accent-foreground">
+            DA
+          </span>
+          <span className="hidden sm:inline">{t('site.name')}</span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => (
+            <Link
+              key={l.key}
+              href={l.href}
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {t(l.key)}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <LanguageSwitcher />
+          <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            aria-label={t('nav.menu')}
+            onClick={() => setOpen(true)}
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+        </div>
+      </Container>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-50 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
+            <motion.div
+              className="absolute right-0 top-0 h-full w-72 max-w-[80%] bg-background p-6 shadow-xl"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 26, stiffness: 240 }}
+            >
+              <div className="mb-6 flex items-center justify-between">
+                <span className="font-display text-lg font-bold">{t('nav.menu')}</span>
+                <Button variant="ghost" size="icon" aria-label="Close" onClick={() => setOpen(false)}>
+                  <X className="h-5 w-5" />
+                </Button>
+              </div>
+              <nav className="flex flex-col gap-1">
+                {links.map((l) => (
+                  <Link
+                    key={l.key}
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="rounded-md px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    {t(l.key)}
+                  </Link>
+                ))}
+              </nav>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

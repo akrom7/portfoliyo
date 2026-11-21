@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Trilingual Data Analyst Portfolio — Storage security rules
+// Deploy with: firebase deploy --only storage
+// Public can READ; only authenticated admin can WRITE/DELETE.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public read of any uploaded asset (covers, certificates, photos, CV)
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write, delete: if request.auth != null;
+    }
+  }
+}

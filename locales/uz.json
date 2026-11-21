@@ -1,0 +1,147 @@
+{
+  "site": {
+    "name": "Akrom Abduraxmatov",
+    "role": "Data Analyst & Business Operations Specialist & Financist"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Men haqimda",
+    "skills": "Ko'nikmalar",
+    "projects": "Loyihalar",
+    "experience": "Tajriba",
+    "certificates": "Sertifikatlar",
+    "education": "Ta'lim",
+    "testimonials": "Sharhlar",
+    "contact": "Bog'lanish",
+    "menu": "Menyu"
+  },
+  "hero": {
+    "viewProjects": "Loyihalarni ko'rish",
+    "downloadCv": "CV yuklab olish",
+    "contact": "Bog'lanish",
+    "greeting": "Salom, men",
+    "projects": "Loyihalar",
+    "years": "Yillik tajriba",
+    "tools": "Asboblar",
+    "students": "O'rgatilgan o'quvchilar"
+  },
+  "about": {
+    "title": "Men haqimda",
+    "location": "Joylashuv",
+    "languages": "Tillar",
+    "availability": {
+      "label": "Mavjudlik",
+      "open": "Ishga ochiq",
+      "freelance": "Frilans uchun ochiq",
+      "unavailable": "Mavjud emas"
+    }
+  },
+  "skills": {
+    "title": "Ko'nikmalar",
+    "subtitle": "Ma'lumotlarni qarorlarga aylantirish uchun foydalanadigan asboblar va texnologiyalar.",
+    "categories": {
+      "all": "Barchasi",
+      "bi": "Excel & BI",
+      "databases": "Ma'lumotlar bazalari",
+      "programming": "Python & Git",
+      "soft": "Soft Skills & Tahlil"
+    }
+  },
+  "projects": {
+    "title": "Loyihalar",
+    "subtitle": "Haqiqiy masalalar, aniq ma'lumotlar va samarali natijalar.",
+    "search": "Loyiha qidirish…",
+    "sort": "Saralash",
+    "sortNewest": "Eng yangilar",
+    "sortImpact": "Eng ahamiyatlilar",
+    "sortAz": "A–Z",
+    "gridView": "To'r ko'rinishi",
+    "listView": "Ro'yxat ko'rinishi",
+    "filterTools": "Asboblari",
+    "filterDomains": "Sohalari",
+    "clearFilters": "Filtrlarni tozalash",
+    "featured": "Tavsiya qilingan",
+    "openCaseStudy": "Keysni ko'rish",
+    "close": "Yopish",
+    "prev": "Oldingi loyiha",
+    "next": "Keyingi loyiha",
+    "problem": "Masala",
+    "approach": "Mening yondashuvim",
+    "tools": "Asboblar",
+    "metrics": "Natijalar",
+    "gallery": "Galereya",
+    "dashboard": "Jonli panel",
+    "github": "GitHub'da ko'rish",
+    "liveDemo": "Jonli demo",
+    "downloadFile": "Faylni yuklab olish",
+    "chart": "Interaktiv grafik",
+    "chartType": "Grafik turi",
+    "toggleSeries": "Serialarni yoqish",
+    "noResults": "Filtrlaringizga mos loyihalar yo'q."
+  },
+  "toolNames": {
+    "excel": "Excel",
+    "powerbi": "Power BI",
+    "sql": "SQL",
+    "python": "Python",
+    "tableau": "Tableau",
+    "sheets": "Google Sheets"
+  },
+  "domainNames": {
+    "finance": "Moliya",
+    "retail": "Chakana savdo",
+    "hr": "HR",
+    "education": "Ta'lim",
+    "marketing": "Marketing"
+  },
+  "experience": {
+    "title": "Ish tajribasi",
+    "present": "hozirga"
+  },
+  "certificates": {
+    "title": "Sertifikatlar",
+    "subtitle": "Tasdiqlangan sertifikatlar va doimiy o'rganish.",
+    "verify": "Tasdiqlash",
+    "issued": "Berilgan"
+  },
+  "education": {
+    "title": "Ta'lim",
+    "present": "hozirga"
+  },
+  "testimonials": {
+    "title": "Sharhlar",
+    "subtitle": "Hamkorlar va mijozlar fikrlari."
+  },
+  "contact": {
+    "title": "Bog'lanish",
+    "subtitle": "Savolingiz yoki loyiha g'oyangiz bormi? Gaplashamiz.",
+    "name": "Ismingiz",
+    "email": "Emailingiz",
+    "subject": "Mavzu",
+    "message": "Xabar",
+    "send": "Yuborish",
+    "sending": "Yuborilmoqda…",
+    "success": "Rahmat! Xabaringiz yuborildi.",
+    "error": "Nimadir noto'g'ri ketdi. Qaytadan urinib ko'ring.",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "emailMe": "Email",
+    "callMe": "Qo'ng'iroq"
+  },
+  "footer": {
+    "rights": "Barcha huquqlar himoyalangan.",
+    "builtWith": "Next.js va Tailwind CSS bilan yaratilgan."
+  },
+  "theme": {
+    "toggle": "Mavzuni almashtirish",
+    "light": "Yorug'",
+    "dark": "Qorong'i"
+  },
+  "language": {
+    "label": "Til",
+    "en": "English",
+    "ru": "Русский",
+    "uz": "O'zbekcha"
+  }
+}
