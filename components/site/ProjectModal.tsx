@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Github, Star, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Github, Maximize2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { tr } from '@/lib/i18n';
 import type { Project } from '@/lib/types';
@@ -96,15 +96,15 @@ export function ProjectModal({
           <div className="overflow-y-auto">
             {/* Top Showcase Graphic Banner */}
             <div className="relative h-60 sm:h-72 w-full overflow-hidden shrink-0">
-              <ProjectBannerGraphic variant={bannerVariant} className="h-full w-full" />
+              <ProjectBannerGraphic
+                variant={bannerVariant}
+                dashboard={project.id === 'project-aviatickets' ? 'aviatickets' : project.id === 'project-employee-kpi' ? 'employee-kpi' : undefined}
+                imageURL={project.id === 'project-credit-portfolio' ? project.coverURL : undefined}
+                className="h-full w-full"
+              />
 
               {/* Floating Meta Pills on Banner */}
               <div className="absolute left-5 top-5 z-20 flex flex-wrap items-center gap-2">
-                {project.featured && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600/95 px-3 py-1 text-xs font-semibold text-white shadow-md backdrop-blur-md">
-                    <Star className="h-3 w-3 fill-current" /> {t('projects.featured')}
-                  </span>
-                )}
                 <span className="rounded-full bg-black/40 border border-white/20 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
                   {categoryLabel}
                 </span>

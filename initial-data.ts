@@ -8,7 +8,7 @@ import type {
   Testimonial,
   LocalizedField,
 } from './types';
-import { placeholderImage } from './placeholder';
+import { placeholderImage } from './lib/placeholder';
 
 function L(en: string, ru: string, uz: string): LocalizedField {
   return { en, ru, uz };

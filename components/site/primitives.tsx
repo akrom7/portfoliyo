@@ -22,7 +22,7 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div id={id} className="mb-10 max-w-2xl scroll-mt-24">
+    <div id={id} className="section-heading mb-10 max-w-2xl scroll-mt-24">
       {eyebrow && (
         <span className="mb-2 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-accent">
           {eyebrow}

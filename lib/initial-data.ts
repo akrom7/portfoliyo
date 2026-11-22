@@ -257,7 +257,7 @@ export const initialProjects: Project[] = [
         { name: L('Кредитная карта', 'Кредитная карта', 'Кредитная карта'), value: 36, color: '#7c3aed' },
       ],
     },
-    githubURL: 'https://github.com/Akrom7',
+    githubURL: 'https://github.com/akrom7/bank-credit-analysis',
     featured: true,
     impactScore: 100,
     date: '2025-12-01',
@@ -265,76 +265,95 @@ export const initialProjects: Project[] = [
     published: true,
   },
   {
-    id: 'project-2',
+    id: 'project-aviatickets',
     title: L(
-      'Credit Portfolio Monitoring & NPL Reduction Analytics',
-      'Система мониторинга кредитного портфеля и снижения NPL',
-      'Kredit portfeli monitoringi va NPL (muammoli qarzlar) tahlil tizimi'
+      'Aviatickets — Airline Ticket Sales Analytics',
+      'Aviatickets — аналитика продаж авиабилетов',
+      'Aviatickets — aviabiletlar sotuvi bo‘yicha analitik tahlil'
     ),
     summary: L(
-      'Comprehensive analytical monitoring system designed to track debtor repayment discipline, evaluate portfolio risks, and optimize collection workflows.',
-      'Аналитическая система мониторинга кредитного портфеля для контроля платёжной дисциплины, сегментации дебиторской задолженности и раннего выявления рисков.',
-      'Kredit portfeli bo‘yicha debitorlik qarzlarini kechiktirish xavfini oldindan aniqlovchi va qaytarilish samaradorligini oshiruvchi tahliliy monitoring tizimi.'
+      'Interactive analysis of airline ticket sales by carrier, country, route, month, and passenger age group.',
+      'Интерактивный анализ продаж авиабилетов по авиакомпаниям, странам, маршрутам, месяцам и возрастным группам.',
+      'Aviabiletlar savdosini aviakompaniya, mamlakat, yo‘nalish, oy va yo‘lovchilar yoshi kesimida interaktiv tahlil qilish.'
     ),
     problem: L(
-      'Lack of real-time visibility into delinquent loans across hundreds of client accounts resulted in rising NPL ratios and lagging debt collection recovery.',
-      'Отсутствие прозрачного ежедневного контроля и сегментации просрочек приводило к росту доли проблемных кредитов (NPL) и задержкам взыскания.',
-      'Yuzlab mijozlar bo‘yicha kechiktirilgan to‘lovlarni kunlik monitoring qilish va segmentlarga ajratish tizimi yetishmasligi muammoli kreditlar ulushining oshishiga olib kelardi.'
+      'Sales totals and trends across airlines, countries, and routes were not visible together in a single view.',
+      'Сводные показатели и динамика продаж по авиакомпаниям, странам и маршрутам не были собраны в одном представлении.',
+      'Aviakompaniyalar, mamlakatlar va yo‘nalishlar bo‘yicha sotuvlar hamda ularning dinamikasi yagona ko‘rinishda jamlanmagan edi.'
     ),
     approach: L(
-      'Built interactive Power BI and SQL dashboards segmenting portfolios by overdue buckets, identifying root causes of default, and optimizing borrower communication scripts.',
-      'Разработаны дашборды Power BI и SQL-запросы для сегментации до 300 клиентов ежедневно, превентивной работы с заёмщиками и подготовки юридической доказательной базы.',
-      'Power BI va SQL yordamida har kuni 300 tagacha mijoz bazasini qarzdorlik muddati bo‘yicha segmentatsiyalovchi, xavflarni oldindan ko‘rsatuvchi va undirish jarayonlarini nazorat qiluvchi interaktiv panel joriy etildi.'
+      'The dashboard brings together the displayed airline, country, route, monthly, and age-group breakdowns.',
+      'Дашборд объединяет отображённые срезы по авиакомпаниям, странам, маршрутам, месяцам и возрастным группам.',
+      'Dashboard aviakompaniya, mamlakat, yo‘nalish, oy va yosh guruhlari bo‘yicha ko‘rsatilgan tahlillarni birlashtiradi.'
     ),
-    tools: ['powerbi', 'sql', 'excel'],
-    domains: ['finance', 'retail'],
-    coverURL: placeholderImage('Credit Risk & NPL Dashboard', { bg: '#047857' }),
+    tools: ['powerbi', 'excel'],
+    domains: ['retail'],
+    coverURL: '/projects/aviatickets-dashboard.png',
+    gallery: ['/projects/aviatickets-dashboard.png'],
     metrics: [
-      { label: L('NPL Reduction', 'Снижение NPL', 'NPL kamayishi'), value: '-85%', delta: 'portfolio' },
-      { label: L('Debt Recovery Rate', 'Возврат задолженности', 'Qarz qaytarilishi'), value: '75-80%', delta: 'achieved' },
-      { label: L('Daily Clients Screened', 'Клиентов в день', 'Kunlik mijozlar'), value: '300+', delta: 'processed' },
+      { label: L('Total sales', 'Общие продажи', 'Jami sotuv'), value: '$5.8M', delta: 'Displayed total' },
+      { label: L('Uzbekistan sales', 'Продажи в Узбекистане', 'O‘zbekistondagi sotuv'), value: '$2.2M', delta: 'Country breakdown' },
+      { label: L('Air Astana sales', 'Продажи Air Astana', 'Air Astana sotuvlari'), value: '$2.5M', delta: 'Airline breakdown' },
     ],
-    githubURL: 'https://github.com/akrom7',
+    chart: {
+      type: 'bar',
+      data: [
+        { name: 'UzAir', amount: 1.4 },
+        { name: 'Аэрофлот', amount: 1.9 },
+        { name: 'Air Astana', amount: 2.5 },
+      ],
+      series: [
+        { key: 'amount', label: L('Sales (million $)', 'Продажи (млн $)', 'Sotuv (mln $)'), color: '#f59e0b' },
+      ],
+    },
+    githubURL: 'https://github.com/akrom7/aviatickets',
     featured: true,
-    impactScore: 95,
-    date: '2024-08-15',
     order: 2,
     published: true,
   },
   {
-    id: 'project-3',
+    id: 'project-employee-kpi',
     title: L(
-      'Regional Investment Projects & KPI Tracking Dashboard',
-      'Дашборд мониторинга региональных инвестиций и KPI',
-      'Hududiy investitsiya loyihalari va KPI monitoringi dashboardi'
+      'Employee KPI Analysis — FMCG Sales, Visits & Motivation/Monthly Salary Model',
+      'Анализ KPI — продажи FMCG, визиты, мотивация и модель месячной оплаты',
+      'Xodimlar KPI tahlili — FMCG savdo KPI, tashrif, motivatsiya va oylik maosh modeli'
     ),
     summary: L(
-      'Interactive executive dashboard tracking execution timelines, capital absorption KPIs, and regional milestones across 1,247 investment projects.',
-      'Интерактивный дашборд для контроля реализации 1 247 инвестиционных проектов на 32,5 млрд сум с аналитикой освоения средств и соблюдения сроков.',
-      'Qiymati 32.5 mlrd so‘m bo‘lgan 1 247 ta hududiy investitsiya loyihasining amalga oshirilishi, mablag‘lar o‘zlashtirilishi va KPI ko‘rsatkichlarini nazorat qiluvchi boshqaruv paneli.'
+      'Sales and visit performance dashboard for FMCG field teams, based on the displayed plan and actual KPI totals.',
+      'Дашборд продаж и посещений торговых команд FMCG на основе отображённых плановых и фактических итоговых KPI.',
+      'FMCG savdo xodimlari uchun rasmda ko‘rsatilgan reja va fakt KPIlar asosidagi sotuv hamda tashriflar dashboardi.'
     ),
     problem: L(
-      'Regional leadership required daily aggregated oversight across hundreds of disparate projects without an integrated automated tracking instrument.',
-      'Руководству области требовался сводный инструмент для оперативного ежедневного контроля освоения инвестиций и своевременного ввода объектов в эксплуатацию.',
-      'Viloyat rahbariyatida tumanlar va sohalar kesimida yuzlab obyektlar bo‘yicha mablag‘ sarflanishi va qurilish muddatlarini tezkor tahlil qiluvchi yagona vosita mavjud emas edi.'
+      'Managers need a consolidated view of sales and field-visit plan completion across employees and regions.',
+      'Руководителям нужен сводный контроль выполнения планов продаж и визитов по сотрудникам и регионам.',
+      'Rahbarlarga xodimlar va hududlar kesimida sotuv hamda tashrif rejalarining bajarilishini jamlangan holda ko‘rish zarur.'
     ),
     approach: L(
-      'Consolidated multi-source operational spreadsheets, designed KPI tracking data pipelines in SQL/Python, and built high-level Power BI reporting for government executives.',
-      'Сформирована единая структурированная база данных, настроена аналитическая сводная отчётность по KPI освоения средств и срокам ввода объектов.',
-      'Tarqoq jadvallar yagona ma’lumotlar bazasiga jamlandi, mablag‘larni o‘zlashtirish sur’atlari, muddatlar va xavflarni real vaqt rejimida ko‘rsatuvchi interaktiv boshqaruv paneli ishlab chiqildi.'
+      'The dashboard presents the source table’s overall sales and visit targets, actuals, and completion rates; no salary formula is inferred.',
+      'Дашборд показывает общие планы, фактические показатели и выполнение по продажам и визитам; формула зарплаты не предполагается.',
+      'Dashboard jadvaldagi jami sotuv va tashrif rejalari, faktlari hamda bajarilish foizlarini ko‘rsatadi; maosh formulasi taxmin qilinmaydi.'
     ),
-    tools: ['powerbi', 'sql', 'python', 'excel'],
-    domains: ['finance', 'education'],
-    coverURL: placeholderImage('Regional Investment KPI Dashboard', { bg: '#7c3aed' }),
+    tools: ['excel', 'powerbi'],
+    domains: ['retail', 'hr'],
+    coverURL: '/projects/kpi-dashboard.jpg',
+    gallery: ['/projects/kpi-dashboard.jpg'],
     metrics: [
-      { label: L('Projects Monitored', 'Проектов под контролем', 'Nazoratdagi loyihalar'), value: '1,247', delta: 'total' },
-      { label: L('Total Project Value', 'Общая стоимость', 'Umumiy qiymat'), value: '32.5B UZS', delta: 'volume' },
-      { label: L('Reporting Speed', 'Скорость отчётов', 'Hisobot tezligi'), value: 'Real-time', delta: 'instant' },
+      { label: L('Actual sales', 'Фактические продажи', 'Amaldagi sotuv'), value: '1,133,739', delta: 'Source table total' },
+      { label: L('Sales plan completion', 'Выполнение плана продаж', 'Sotuv rejasi bajarilishi'), value: '72%', delta: 'Source table total' },
+      { label: L('Visit plan completion', 'Выполнение плана визитов', 'Tashrif rejasi bajarilishi'), value: '74%', delta: 'Source table total' },
     ],
-    githubURL: 'https://github.com/akrom7',
+    chart: {
+      type: 'bar',
+      data: [
+        { name: 'Sotuv', yieldIndex: 72 },
+        { name: 'Tashrif', yieldIndex: 74 },
+      ],
+      series: [
+        { key: 'yieldIndex', label: L('Plan completion (%)', 'Выполнение плана (%)', 'Reja bajarilishi (%)'), color: '#0d9488' },
+      ],
+    },
+    githubURL: 'https://github.com/akrom7/Xodimlar-KPI-tahlili',
     featured: true,
-    impactScore: 92,
-    date: '2024-05-01',
     order: 3,
     published: true,
   },

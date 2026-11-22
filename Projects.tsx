@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, LayoutGrid, List, Star, X } from 'lucide-react';
+import { Search, LayoutGrid, List, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProjects, useSettings } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
@@ -180,8 +180,7 @@ function ProjectCard({ project, view, index, onOpen }: { project: Project; view:
       onClick={onOpen}
       className={cn(
         'group relative overflow-hidden rounded-2xl border bg-card text-left transition-all hover:-translate-y-1.5 hover:shadow-xl hover:border-accent/40',
-        view === 'list' && 'flex flex-col sm:flex-row',
-        project.featured && 'featured-glow'
+        view === 'list' && 'flex flex-col sm:flex-row'
       )}
     >
       <div className={cn('relative overflow-hidden bg-muted/30', view === 'list' ? 'sm:w-64 sm:flex-shrink-0' : '')}>
@@ -192,11 +191,6 @@ function ProjectCard({ project, view, index, onOpen }: { project: Project; view:
           className={cn('w-full object-cover transition-transform duration-500 group-hover:scale-105', view === 'grid' ? 'aspect-video' : 'aspect-video sm:h-full')}
           loading="lazy"
         />
-        {project.featured && (
-          <Badge className="absolute left-3 top-3 gap-1 bg-accent text-accent-foreground text-xs shadow-sm">
-            <Star className="h-3 w-3 fill-current" /> {t('projects.featured')}
-          </Badge>
-        )}
       </div>
       <div className="flex-1 p-5 flex flex-col justify-between">
         <div>

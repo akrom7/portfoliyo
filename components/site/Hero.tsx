@@ -89,8 +89,8 @@ export function Hero() {
   }, [profile, t]);
 
   return (
-    <section id="hero" className="hero-mesh grain relative overflow-hidden">
-      <Container className="grid min-h-[88vh] grid-cols-1 items-center gap-10 py-20 md:grid-cols-2 md:py-28">
+    <section id="hero" className="site-hero hero-mesh grain relative overflow-hidden">
+      <Container className="grid min-h-[88vh] grid-cols-1 items-center gap-10 py-20 lg:grid-cols-2 lg:py-28">
         <div>
           <motion.p
             className="mb-3 text-sm font-medium text-muted-foreground"
@@ -159,20 +159,32 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="relative mx-auto w-full max-w-sm md:max-w-md"
+          className="relative isolate mx-auto w-full max-w-sm lg:max-w-md"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="relative overflow-hidden rounded-3xl border bg-card shadow-2xl">
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/20 via-chart-2/10 to-transparent blur-2xl"
+            animate={{ opacity: [0.55, 0.9, 0.55], scale: [0.98, 1.03, 0.98] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-7 top-8 -z-10 h-24 w-24 rounded-full border border-accent/20"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+          />
+          <div className="hero-portrait-frame group relative z-10 overflow-hidden rounded-3xl border bg-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={profile?.photoURL || '/profile.jpg'}
               alt={name}
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
             />
           </div>
-          <div className="absolute -bottom-4 -left-4 hidden rounded-2xl border bg-background/90 p-3 shadow-lg backdrop-blur sm:block">
+          <div className="absolute -bottom-4 -left-4 z-20 hidden rounded-2xl border bg-background/90 p-3 shadow-lg backdrop-blur sm:block">
             <p className="font-display text-sm font-semibold">{t('site.role')}</p>
           </div>
         </motion.div>

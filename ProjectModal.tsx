@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Github, ExternalLink, Download, Star, Sparkles, CheckCircle2, TrendingUp, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Github, ExternalLink, Download, Sparkles, CheckCircle2, TrendingUp, Maximize2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { tr } from '@/lib/i18n';
 import type { Project } from '@/lib/types';
@@ -147,11 +147,6 @@ export function ProjectModal({
             {/* Header Title & Badges */}
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                {project.featured && (
-                  <Badge className="bg-accent text-accent-foreground gap-1 text-xs px-2.5 py-0.5">
-                    <Star className="h-3 w-3 fill-current" /> {t('projects.featured')}
-                  </Badge>
-                )}
                 {project.date && (
                   <span className="text-xs font-medium text-muted-foreground">{project.date}</span>
                 )}

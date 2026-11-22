@@ -4,60 +4,62 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --font-sans: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --background: 145 24% 98%;
+    --foreground: 222 24% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 222 24% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
+    --popover-foreground: 222 24% 12%;
+    --primary: 174 72% 31%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 221 83% 53%;
+    --secondary: 150 22% 94%;
+    --secondary-foreground: 222 24% 12%;
+    --muted: 150 16% 94%;
+    --muted-foreground: 218 12% 45%;
+    --accent: 174 72% 31%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
-    --chart-1: 221 83% 53%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --radius: 0.75rem;
-    --accent-r: 37;
-    --accent-g: 99;
-    --accent-b: 235;
+    --border: 150 13% 87%;
+    --input: 150 13% 87%;
+    --ring: 174 72% 31%;
+    --chart-1: 174 72% 31%;
+    --chart-2: 195 63% 45%;
+    --chart-3: 38 86% 59%;
+    --chart-4: 145 47% 52%;
+    --chart-5: 260 48% 65%;
+    --radius: 1rem;
+    --accent-r: 22;
+    --accent-g: 132;
+    --accent-b: 121;
   }
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 10%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 10%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 91% 60%;
-    --accent-foreground: 222 47% 11%;
+    --background: 220 22% 8%;
+    --foreground: 150 20% 96%;
+    --card: 220 20% 11%;
+    --card-foreground: 150 20% 96%;
+    --popover: 220 20% 11%;
+    --popover-foreground: 150 20% 96%;
+    --primary: 171 62% 48%;
+    --primary-foreground: 220 22% 8%;
+    --secondary: 220 18% 16%;
+    --secondary-foreground: 150 20% 96%;
+    --muted: 220 18% 16%;
+    --muted-foreground: 215 13% 66%;
+    --accent: 171 62% 48%;
+    --accent-foreground: 220 22% 8%;
     --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 20%;
-    --input: 217 33% 20%;
-    --ring: 217 91% 60%;
-    --chart-1: 217 91% 60%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --destructive-foreground: 150 20% 96%;
+    --border: 220 17% 23%;
+    --input: 220 17% 23%;
+    --ring: 171 62% 48%;
+    --chart-1: 171 62% 48%;
+    --chart-2: 195 63% 55%;
+    --chart-3: 38 86% 59%;
+    --chart-4: 145 47% 52%;
+    --chart-5: 260 48% 70%;
   }
 }
 
@@ -68,9 +70,119 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(at 4% 4%, hsl(var(--accent) / 0.055) 0, transparent 34rem),
+      radial-gradient(at 96% 28%, hsl(var(--chart-2) / 0.04) 0, transparent 30rem);
+    background-attachment: fixed;
   }
   ::selection {
     background-color: hsl(var(--accent) / 0.25);
+  }
+}
+
+@layer components {
+  .site-header {
+    background-color: hsl(var(--background) / 0.76);
+    border-color: hsl(var(--border) / 0.65);
+    backdrop-filter: blur(18px);
+  }
+
+  .site-header nav a {
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  }
+
+  .site-header nav a:hover {
+    background-color: hsl(var(--accent) / 0.08);
+    transform: translateY(-1px);
+  }
+
+  .site-header[data-scrolled="true"] {
+    box-shadow: 0 8px 26px -22px hsl(var(--foreground) / 0.55);
+  }
+
+  .public-site section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .section-heading h2 {
+    letter-spacing: -0.045em;
+  }
+
+  .section-heading > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .section-heading > span::before {
+    content: "";
+    width: 1.15rem;
+    height: 2px;
+    border-radius: 999px;
+    background: hsl(var(--accent));
+  }
+
+  .public-site section:not(#hero) .rounded-xl.border.bg-card,
+  .public-site section:not(#hero) .rounded-2xl.border.bg-card {
+    border-color: hsl(var(--border) / 0.8);
+    box-shadow: 0 12px 30px -26px hsl(var(--foreground) / 0.45);
+    transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+  }
+
+  .public-site section:not(#hero) .rounded-xl.border.bg-card:hover,
+  .public-site section:not(#hero) .rounded-2xl.border.bg-card:hover {
+    border-color: hsl(var(--accent) / 0.3);
+    box-shadow: 0 18px 34px -25px hsl(var(--foreground) / 0.32);
+    transform: translateY(-3px);
+  }
+
+  .project-card {
+    box-shadow: 0 18px 40px -34px hsl(var(--foreground) / 0.55);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, border-color 240ms ease;
+  }
+
+  .project-card:hover {
+    border-color: hsl(var(--accent) / 0.45);
+    box-shadow: 0 24px 48px -30px hsl(var(--accent) / 0.42);
+  }
+
+  .project-dashboard-preview {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.985);
+    transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 260ms;
+  }
+
+  .project-card:hover .project-dashboard-preview,
+  .project-card:focus-within .project-dashboard-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .project-dashboard-metric {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-card:hover .project-dashboard-metric,
+  .project-card:focus-within .project-dashboard-metric {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-dashboard-bar {
+    opacity: 0.4;
+    transform: scaleY(0.04);
+    transform-origin: bottom;
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, filter 220ms ease;
+  }
+
+  .project-card:hover .project-dashboard-bar,
+  .project-card:focus-within .project-dashboard-bar {
+    opacity: 0.9;
+    transform: scaleY(1);
   }
 }
 
@@ -87,6 +199,15 @@
     radial-gradient(at 20% 20%, hsl(var(--accent) / 0.18) 0px, transparent 50%),
     radial-gradient(at 80% 0%, hsl(var(--chart-2) / 0.14) 0px, transparent 50%),
     radial-gradient(at 0% 80%, hsl(var(--chart-3) / 0.10) 0px, transparent 50%);
+}
+
+.site-hero {
+  background-color: hsl(var(--background) / 0.62);
+}
+
+.hero-portrait-frame {
+  border-color: hsl(var(--foreground) / 0.08);
+  box-shadow: 0 34px 90px -38px hsl(var(--accent) / 0.45);
 }
 
 .grain::before {
@@ -137,3 +258,16 @@ html { scroll-behavior: smooth; }
 /* Hide scrollbar but allow scroll */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

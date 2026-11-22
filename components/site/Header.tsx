@@ -82,8 +82,9 @@ export function Header() {
 
   return (
     <header
+      data-scrolled={scrolled}
       className={cn(
-        'sticky top-0 z-40 w-full border-b transition-colors',
+        'site-header sticky top-0 z-40 w-full border-b transition-colors',
         scrolled
           ? 'border-border bg-background/80 backdrop-blur-md'
           : 'border-transparent bg-background/0'
@@ -102,7 +103,7 @@ export function Header() {
             <Link
               key={l.key}
               href={l.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {t(l.key)}
             </Link>
