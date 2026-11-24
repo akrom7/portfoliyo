@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/lib/i18n-context';
@@ -96,10 +97,14 @@ export function Header() {
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-accent-foreground">
-            DA
-          </span>
+        <Link href="/" aria-label={t('site.name')} className="flex items-center gap-2 font-display text-lg font-bold">
+          <Image
+            src="/analytics-logo.svg"
+            alt=""
+            width={40}
+            height={40}
+            className="rounded-lg border bg-white p-1 shadow-sm"
+          />
           <span className="hidden sm:inline">{t('site.name')}</span>
         </Link>
 

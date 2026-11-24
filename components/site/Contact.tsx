@@ -41,7 +41,7 @@ export function Contact() {
 
   const directButtons = [
     profile?.telegram && { href: profile.telegram, label: t('contact.telegram'), Icon: Send },
-    profile?.linkedin && { href: profile.linkedin, label: t('contact.linkedin'), Icon: Linkedin },
+    { href: 'https://www.linkedin.com/in/akrom-abdurakhmatov', label: t('contact.linkedin'), Icon: Linkedin },
     profile?.github && { href: profile.github, label: t('contact.github'), Icon: Github },
     profile?.email && { href: `mailto:${profile.email}`, label: t('contact.emailMe'), Icon: Mail },
     profile?.phone && { href: `tel:${profile.phone}`, label: t('contact.callMe'), Icon: Phone },

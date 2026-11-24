@@ -18,9 +18,9 @@ export const initialProfile: Profile = {
   id: 'main',
   name: L('Akrom Abduraxmatov', 'Акром Абдурахматов', 'Akrom Abduraxmatov'),
   title: L(
-    'Data Analyst & Business Operations Specialist & Financist',
-    'Data Analyst & Business Operations Specialist & Financist',
-    'Data Analyst & Business Operations Specialist & Financist'
+    'Data Analyst, Financier, BI Analyst, Business Administration Specialist',
+    'Data Analyst, Financier, BI Analyst, Business Administration Specialist',
+    'Data Analyst, Financier, BI Analyst, Business Administration Specialist'
   ),
   tagline: L(
     'Helping businesses make accurate decisions through data analytics (Excel, SQL, Power BI, Python), financial modeling, and process automation.',
@@ -33,17 +33,17 @@ export const initialProfile: Profile = {
     'MBA darajasiga ega (ISMA, Latviya) hamda bank, lizing va hududiy investitsiya loyihalarini boshqarish sohasida 3 yildan ortiq tajribaga ega moliyaviy va ma’lumotlar tahlilchisiman. Boshqaruv hisobotlarini avtomatlashtirish, kredit risklari va NPL monitoringi, moliyaviy modellashtirish hamda interaktiv vizual panellar (Excel, Power BI, SQL, Python) yaratishga ixtisoslashganman. Xom moliyaviy va operatsion ma’lumotlarni biznes o‘sishini ta’minlovchi aniq strategik qarorlarga aylantiraman.'
   ),
   photoURL: '/profile.jpg',
-  location: 'O‘zbekiston (Toshkent / masofaviy hamkorlik uchun ochiq)',
+  location: 'Tashkent, Uzbekistan',
   languages: [
     { name: L('Uzbek', 'Узбекский', 'O‘zbek'), level: 'Native' },
-    { name: L('English', 'Английский', 'Ingliz'), level: 'B2 (Upper Intermediate)' },
-    { name: L('Russian', 'Русский', 'Rus'), level: 'B1 (Intermediate)' },
+    { name: L('Russian', 'Русский', 'Rus'), level: 'Fluent' },
+    { name: L('English', 'Английский', 'Ingliz'), level: 'B2' },
   ],
   availability: 'open',
   email: 'akrom0055@mail.ru',
   phone: '+998 (91) 900-77-90',
   telegram: 'https://t.me/akrom',
-  linkedin: 'https://linkedin.com',
+  linkedin: 'https://www.linkedin.com/in/akrom-abdurakhmatov',
   github: 'https://github.com/Akrom7',
   counterProjects: 15,
   counterYears: 4,

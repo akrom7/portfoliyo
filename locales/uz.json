@@ -18,6 +18,11 @@
   "hero": {
     "viewProjects": "Loyihalarni ko'rish",
     "downloadCv": "CV yuklab olish",
+    "viewCv": "CV ko‘rish",
+    "cvTitle": "Professional CV · PDF",
+    "cvDescription": "CV faylini ko‘rish yoki yuklab olish",
+    "cvRequestDescription": "CV nusxasini so‘rashingiz mumkin",
+    "requestCv": "CV so‘rash",
     "contact": "Bog'lanish",
     "greeting": "Salom, men",
     "projects": "Loyihalar",

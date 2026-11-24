@@ -231,17 +231,6 @@
   50% { box-shadow: 0 0 0 1px hsl(var(--accent) / 0.7), 0 0 32px -2px hsl(var(--accent) / 0.75); }
 }
 
-/* Typing caret */
-.type-caret::after {
-  content: "|";
-  margin-left: 2px;
-  animation: blink 1s steps(1) infinite;
-  color: hsl(var(--accent));
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
 /* Skeleton shimmer */
 .skeleton {
   background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted-foreground) / 0.15) 37%, hsl(var(--muted)) 63%);

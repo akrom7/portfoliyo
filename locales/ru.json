@@ -18,6 +18,11 @@
   "hero": {
     "viewProjects": "Смотреть проекты",
     "downloadCv": "Скачать резюме",
+    "viewCv": "Открыть резюме",
+    "cvTitle": "Профессиональное резюме · PDF",
+    "cvDescription": "Открыть или скачать резюме",
+    "cvRequestDescription": "Запросите копию моего резюме",
+    "requestCv": "Запросить резюме",
     "contact": "Связаться",
     "greeting": "Привет, я",
     "projects": "Проекты",

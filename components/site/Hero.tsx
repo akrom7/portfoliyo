@@ -3,40 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useInView, useMotionValue, animate } from 'framer-motion';
-import { ArrowRight, Download, Mail } from 'lucide-react';
+import { ArrowRight, Download, Eye, FileText, Mail } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProfile } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
 import { placeholderImage } from '@/lib/placeholder';
 import { Button } from '@/components/ui/button';
 import { Container } from './primitives';
-
-function useTyping(text: string, speed = 70, pause = 1800) {
-  const [out, setOut] = useState('');
-  useEffect(() => {
-    if (!text) return;
-    let i = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    let paused = false;
-    const tick = () => {
-      if (i <= text.length) {
-        setOut(text.slice(0, i));
-        i++;
-        timer = setTimeout(tick, speed);
-      } else {
-        paused = true;
-        timer = setTimeout(() => {
-          i = 0;
-          paused = false;
-          tick();
-        }, pause);
-      }
-    };
-    tick();
-    return () => clearTimeout(timer);
-  }, [text, speed, pause]);
-  return out;
-}
 
 function Counter({ value, label }: { value: number; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -68,12 +41,12 @@ function Counter({ value, label }: { value: number; label: string }) {
 
 export function Hero() {
   const { t, locale } = useI18n();
-  const { profile, loading } = useProfile();
+  const { profile } = useProfile();
 
   const name = tr(profile?.name, locale);
-  const title = tr(profile?.title, locale) || (loading ? '' : t('site.role'));
+  const title = 'Data Analyst, Financier, BI Analyst, Business Administration Specialist';
   const tagline = tr(profile?.tagline, locale);
-  const typed = useTyping(title);
+  const titleWords = title.split(' ');
 
   const counters = useMemo(() => {
     const list: { value: number; label: string }[] = [];
@@ -103,11 +76,25 @@ export function Hero() {
           </motion.p>
           <motion.h1
             className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <span className="type-caret">{typed}</span>
+            {titleWords.map((word, index) => (
+              <motion.span
+                key={`${word}-${index}`}
+                className={`inline-block ${
+                  index >= 2
+                    ? 'bg-gradient-to-r from-accent via-fuchsia-500 to-rose-400 bg-clip-text text-transparent'
+                    : ''
+                }`}
+                initial={{ opacity: 0, y: 8, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.45, delay: 0.2 + index * 0.07, ease: 'easeOut' }}
+              >
+                {word}{index < titleWords.length - 1 ? '\u00a0' : ''}
+              </motion.span>
+            ))}
           </motion.h1>
           {tagline && (
             <motion.p
@@ -135,14 +122,59 @@ export function Hero() {
                 <Mail className="mr-1 h-4 w-4" /> {t('hero.contact')}
               </Link>
             </Button>
-            {profile?.cvURL && (
-              <Button asChild size="lg" variant="ghost">
-                <a href={profile.cvURL} target="_blank" rel="noreferrer" download>
-                  <Download className="mr-1 h-4 w-4" /> {t('hero.downloadCv')}
-                </a>
-              </Button>
-            )}
           </motion.div>
+
+          {profile?.cvURL && (
+            <motion.div
+              className="mt-5 flex flex-col gap-4 rounded-2xl border bg-card/85 p-4 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.5 }}
+            >
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+                  <FileText className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="font-semibold">{t('hero.cvTitle')}</p>
+                  <p className="text-sm text-muted-foreground">{t('hero.cvDescription')}</p>
+                </div>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <Button asChild size="sm">
+                  <a href={profile.cvURL} target="_blank" rel="noopener noreferrer">
+                    <Eye className="mr-1.5 h-4 w-4" /> {t('hero.viewCv')}
+                  </a>
+                </Button>
+                <Button asChild size="sm" variant="outline">
+                  <a href={profile.cvURL} target="_blank" rel="noopener noreferrer" download>
+                    <Download className="mr-1.5 h-4 w-4" /> {t('hero.downloadCv')}
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+          )}
+          {!profile?.cvURL && (
+            <motion.div
+              className="mt-5 flex flex-col gap-4 rounded-2xl border bg-card/85 p-4 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.5 }}
+            >
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+                  <FileText className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="font-semibold">{t('hero.cvTitle')}</p>
+                  <p className="text-sm text-muted-foreground">{t('hero.cvRequestDescription')}</p>
+                </div>
+              </div>
+              <Button asChild size="sm" variant="outline" className="shrink-0">
+                <Link href="/#contact">{t('hero.requestCv')}</Link>
+              </Button>
+            </motion.div>
+          )}
 
           {counters.length > 0 && (
             <motion.div

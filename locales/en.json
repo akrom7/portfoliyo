@@ -18,6 +18,11 @@
   "hero": {
     "viewProjects": "View projects",
     "downloadCv": "Download CV",
+    "viewCv": "View CV",
+    "cvTitle": "Professional CV · PDF",
+    "cvDescription": "Open or download my resume",
+    "cvRequestDescription": "Ask me for a copy of my CV",
+    "requestCv": "Request CV",
     "contact": "Contact",
     "greeting": "Hi, I'm",
     "projects": "Projects",
