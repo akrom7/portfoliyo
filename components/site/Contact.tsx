@@ -87,13 +87,26 @@ export function Contact() {
               {status === 'error' && <p className="text-sm text-destructive">{t('contact.error')}</p>}
             </form>
 
-            <div className="flex flex-col justify-center gap-3">
+            <div className="flex flex-col justify-center gap-3 rounded-2xl border bg-card p-6">
+              {directButtons.length > 0 && (
+                <p className="font-display text-lg font-bold text-foreground">Or reach me directly</p>
+              )}
               {directButtons.map(({ href, label, Icon }) => (
-                <Button asChild key={label} variant="outline" size="lg" className="justify-start">
-                  <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                    <Icon className="mr-3 h-5 w-5 text-accent" /> {label}
-                  </a>
-                </Button>
+                <div key={label} className="group">
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="h-[62px] w-full justify-start rounded-2xl border-border px-4 text-foreground hover:border-accent/30 hover:bg-accent/5 hover:text-foreground"
+                  >
+                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                      <span className="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-colors group-hover:bg-accent/15">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      {label}
+                    </a>
+                  </Button>
+                </div>
               ))}
             </div>
           </div>

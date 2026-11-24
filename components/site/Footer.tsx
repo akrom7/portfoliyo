@@ -25,7 +25,6 @@ export function Footer() {
           <p className="mt-1 text-sm text-muted-foreground">
             &copy; {year} {name}. {t('footer.rights')}
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">{t('footer.builtWith')}</p>
         </div>
 
         <div className="flex items-center gap-2">

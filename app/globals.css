@@ -82,9 +82,10 @@
 
 @layer components {
   .site-header {
-    background-color: hsl(var(--background) / 0.76);
+    background-color: hsl(var(--background) / 0.72);
     border-color: hsl(var(--border) / 0.65);
-    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
   }
 
   .site-header nav a {

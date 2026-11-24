@@ -6,7 +6,6 @@ import { Projects } from '@/components/site/Projects';
 import { Experience } from '@/components/site/Experience';
 import { Education } from '@/components/site/Education';
 import { Certificates } from '@/components/site/Certificates';
-import { Testimonials } from '@/components/site/Testimonials';
 import { Contact } from '@/components/site/Contact';
 import { Footer } from '@/components/site/Footer';
 
@@ -22,7 +21,6 @@ export default function HomePage() {
         <Experience />
         <Education />
         <Certificates />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

@@ -14,7 +14,6 @@ import {
   useExperience,
   useCertificates,
   useEducation,
-  useTestimonials,
   useSettings,
 } from '@/lib/hooks';
 import type { SectionKey } from '@/lib/types';
@@ -37,20 +36,19 @@ const sectionLinks: { href: string; key: string; section: SectionKey }[] = [
   { href: '/#experience', key: 'nav.experience', section: 'experience' },
   { href: '/#certificates', key: 'nav.certificates', section: 'certificates' },
   { href: '/#education', key: 'nav.education', section: 'education' },
-  { href: '/#testimonials', key: 'nav.testimonials', section: 'testimonials' },
 ];
 
 export function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const skills = useSkills();
   const projects = useProjects();
   const experience = useExperience();
   const certificates = useCertificates();
   const education = useEducation();
-  const testimonials = useTestimonials();
   const { settings } = useSettings();
 
   const publishedCount: Partial<Record<SectionKey, number>> = {
@@ -59,7 +57,6 @@ export function Header() {
     experience: experience.filter((e) => e.published).length,
     certificates: certificates.filter((c) => c.published).length,
     education: education.filter((e) => e.published).length,
-    testimonials: testimonials.filter((t2) => t2.published).length,
   };
 
   const manual = settings?.manualSections ?? {};
@@ -74,10 +71,20 @@ export function Header() {
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        scrollableHeight > 0 ? Math.min(100, (window.scrollY / scrollableHeight) * 100) : 0
+      );
+    };
     onScroll();
     window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
@@ -85,9 +92,7 @@ export function Header() {
       data-scrolled={scrolled}
       className={cn(
         'site-header sticky top-0 z-40 w-full border-b transition-colors',
-        scrolled
-          ? 'border-border bg-background/80 backdrop-blur-md'
-          : 'border-transparent bg-background/0'
+        scrolled ? 'border-border' : 'border-transparent'
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
@@ -124,6 +129,17 @@ export function Header() {
           </Button>
         </div>
       </Container>
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-border/50">
+        <div
+          role="progressbar"
+          aria-label="Page scroll progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(scrollProgress)}
+          className="h-full bg-orange-500 transition-[width] duration-100 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
 
       <AnimatePresence>
         {open && (
