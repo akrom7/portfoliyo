@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n-context';
 import { useSkills } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
 import type { SkillCategory } from '@/lib/types';
-import { Container, Reveal, SectionHeading } from './primitives';
+import { AnimatedNumber, Container, Reveal, SectionHeading } from './primitives';
 import { cn } from '@/lib/utils';
 
 const categories: { key: SkillCategory | 'all'; labelKey: string }[] = [
@@ -24,7 +24,7 @@ function Bar({ value, delay }: { value: number; delay: number }) {
         className="h-full rounded-full bg-accent"
         initial={{ width: 0 }}
         whileInView={{ width: `${value}%` }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 1, delay, ease: [0.22, 1, 0.36, 1] }}
       />
     </div>
@@ -83,7 +83,11 @@ export function Skills() {
                     {s.icon && <span className="text-xl">{s.icon}</span>}
                     <span className="font-medium">{tr(s.name, locale)}</span>
                   </div>
-                  <span className="text-sm font-semibold text-accent">{s.proficiency}%</span>
+                  <AnimatedNumber
+                    value={s.proficiency}
+                    suffix="%"
+                    className="text-sm font-semibold text-accent"
+                  />
                 </div>
                 <Bar value={s.proficiency} delay={i * 0.05} />
               </motion.div>

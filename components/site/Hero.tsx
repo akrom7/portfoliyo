@@ -1,37 +1,24 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import Link from 'next/link';
-import { motion, useInView, useMotionValue, animate } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { ArrowRight, Download, Eye, FileText, Mail } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProfile } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
 import { placeholderImage } from '@/lib/placeholder';
 import { Button } from '@/components/ui/button';
-import { Container } from './primitives';
+import { AnimatedNumber, Container } from './primitives';
 
 function Counter({ value, label }: { value: number; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const mv = useMotionValue(0);
-  const [display, setDisplay] = useState(0);
-  useEffect(() => {
-    if (inView) {
-      const controls = animate(mv, value, {
-        duration: 1.4,
-        ease: 'easeOut',
-        onUpdate: (v) => setDisplay(Math.floor(v)),
-      });
-      return controls.stop;
-    }
-  }, [inView, value, mv]);
   return (
-    <div ref={ref} className="text-center">
-      <div className="font-display text-3xl font-bold sm:text-4xl">
-        {display}
-        <span className="text-accent">+</span>
-      </div>
+    <div className="text-center">
+      <AnimatedNumber
+        value={value}
+        suffix="+"
+        className="font-display text-3xl font-bold sm:text-4xl"
+      />
       <div className="mt-1 text-xs uppercase tracking-wide text-muted-foreground sm:text-sm">
         {label}
       </div>
@@ -47,6 +34,8 @@ export function Hero() {
   const title = 'Data Analyst, Financier, BI Analyst, Business Administration Specialist';
   const tagline = tr(profile?.tagline, locale);
   const titleWords = title.split(' ');
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleInView = useInView(titleRef, { once: false, amount: 0.35 });
 
   const counters = useMemo(() => {
     const list: { value: number; label: string }[] = [];
@@ -75,22 +64,24 @@ export function Hero() {
             <span className="font-semibold text-foreground">{name}</span>
           </motion.p>
           <motion.h1
+            ref={titleRef}
             className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl"
-            initial={{ y: 16 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            initial="hidden"
+            animate={titleInView ? 'visible' : 'hidden'}
+            variants={{
+              hidden: { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
+              visible: { transition: { delayChildren: 0.08, staggerChildren: 0.07 } },
+            }}
           >
             {titleWords.map((word, index) => (
               <motion.span
                 key={`${word}-${index}`}
-                className={`inline-block ${
-                  index >= 2
-                    ? 'bg-gradient-to-r from-accent via-fuchsia-500 to-rose-400 bg-clip-text text-transparent'
-                    : ''
-                }`}
-                initial={{ opacity: 0, y: 8, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.45, delay: 0.2 + index * 0.07, ease: 'easeOut' }}
+                className={`inline-block ${index >= 2 ? 'text-accent' : ''}`}
+                variants={{
+                  hidden: { opacity: 0, y: 8, filter: 'blur(8px)' },
+                  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+                }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
               >
                 {word}{index < titleWords.length - 1 ? '\u00a0' : ''}
               </motion.span>

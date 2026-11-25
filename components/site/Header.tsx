@@ -99,11 +99,11 @@ export function Header() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label={t('site.name')} className="flex items-center gap-2 font-display text-lg font-bold">
           <Image
-            src="/analytics-logo.svg"
+            src="/analytics-logo.png"
             alt=""
             width={40}
             height={40}
-            className="rounded-lg border bg-white p-1 shadow-sm"
+            className="h-10 w-10 rounded-lg bg-white p-1 object-contain"
           />
           <span className="hidden sm:inline">{t('site.name')}</span>
         </Link>

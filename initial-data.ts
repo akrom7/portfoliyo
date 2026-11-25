@@ -45,9 +45,9 @@ export const initialProfile: Profile = {
   telegram: 'https://t.me/akrom',
   linkedin: 'https://www.linkedin.com/in/akrom-abdurakhmatov',
   github: 'https://github.com/Akrom7',
-  counterProjects: 15,
+  counterProjects: 10,
   counterYears: 4,
-  counterTools: 8,
+  counterTools: 15,
 };
 
 export const initialSkills: Skill[] = [

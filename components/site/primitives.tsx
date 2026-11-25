@@ -2,8 +2,8 @@
 
 // Small layout + animation primitives used across the public site.
 
-import { motion, type Variants } from 'framer-motion';
-import { type ReactNode } from 'react';
+import { animate, motion, useInView, useMotionValue, type Variants } from 'framer-motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
@@ -31,6 +31,43 @@ export function SectionHeading({
       <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
       {subtitle && <p className="mt-3 text-muted-foreground">{subtitle}</p>}
     </div>
+  );
+}
+
+export function AnimatedNumber({
+  value,
+  suffix = '',
+  className,
+}: {
+  value: number;
+  suffix?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: false, amount: 0.5 });
+  const motionValue = useMotionValue(0);
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) {
+      motionValue.set(0);
+      setDisplay(0);
+      return;
+    }
+
+    const controls = animate(motionValue, value, {
+      duration: 1.8,
+      ease: [0.08, 0.82, 0.17, 1],
+      onUpdate: (current) => setDisplay(Math.floor(current)),
+    });
+
+    return controls.stop;
+  }, [inView, motionValue, value]);
+
+  return (
+    <span ref={ref} className={className}>
+      {display}{suffix}
+    </span>
   );
 }
 
