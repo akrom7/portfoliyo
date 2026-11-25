@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, LayoutGrid, List, X, ArrowUpRight, BarChart2, Github } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProjects, useSettings } from '@/lib/hooks';
-import { tr } from '@/lib/i18n';
+import { localizeChartLabel, tr } from '@/lib/i18n';
 import type { Locale, Project, ProjectTool, ProjectDomain } from '@/lib/types';
 import { Container, Reveal, SectionHeading } from './primitives';
 import { Input } from '@/components/ui/input';
@@ -175,7 +175,7 @@ const ProjectCard = forwardRef<
 >(function ProjectCard({ project, view, index, onOpen }, ref) {
   const { t, locale } = useI18n();
   const bannerVariant = index === 0 ? 'green' : index === 1 ? 'teal' : 'indigo';
-  const categoryLabel = project.domains[0] ? t(`domainNames.${project.domains[0]}`) : 'Analytics';
+  const categoryLabel = project.domains[0] ? t(`domainNames.${project.domains[0]}`) : t('projects.analytics');
   const dashboard = project.id === 'project-aviatickets'
     ? 'aviatickets'
     : project.id === 'project-employee-kpi'
@@ -198,7 +198,7 @@ const ProjectCard = forwardRef<
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`Open ${tr(project.title, locale)}`}
+        aria-label={`${t('projects.openProject')}: ${tr(project.title, locale)}`}
         className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600"
       />
       <div className="pointer-events-none relative z-20 flex flex-1 flex-col">
@@ -215,7 +215,7 @@ const ProjectCard = forwardRef<
           {!dashboard && project.metrics && project.metrics.length > 0 && (
             <div className="absolute inset-x-4 bottom-4 z-10">
               <p className="text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1.5 drop-shadow">
-                KEY METRICS
+                {t('projects.keyMetrics')}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {project.metrics.slice(0, 3).map((m, i) => (
@@ -281,7 +281,7 @@ const ProjectCard = forwardRef<
             {project.chart && (
               <span className="rounded-full bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 border border-teal-200 dark:border-teal-900 px-3 py-1 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
                 <BarChart2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-                Explore the data
+                {t('projects.exploreData')}
               </span>
             )}
             {project.githubURL && (
@@ -315,14 +315,17 @@ function ProjectDashboardPreview({
   const series = project.chart?.series[0];
   const chartPoints = (project.chart?.data ?? []).flatMap((point) => {
     const value = series ? point[series.key] : undefined;
-    return typeof value === 'number' ? [{ name: point.name, value }] : [];
+    return typeof value === 'number'
+      ? [{ name: localizeChartLabel(point.name, locale), value }]
+      : [];
   });
   const maxValue = Math.max(1, ...chartPoints.map((point) => Math.abs(point.value)));
+  const { t } = useI18n();
 
   return (
     <div
       className="project-dashboard-preview pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-t-[inherit] border border-white/10 bg-[#071b1a]/95 p-4 text-white shadow-inner backdrop-blur-md sm:p-5"
-      aria-label="Animated project dashboard preview"
+      aria-label={t('projects.dashboardPreview')}
     >
       <div className="pointer-events-none absolute -right-12 -top-20 h-48 w-48 rounded-full bg-teal-400/20 blur-3xl" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -331,7 +334,7 @@ function ProjectDashboardPreview({
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-teal-200/80">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-300" />
-            Dashboard preview
+            {t('projects.dashboardPreview')}
           </p>
           <h4 className="mt-1 truncate font-display text-sm font-bold sm:text-base">
             {tr(project.title, locale)}
@@ -371,7 +374,7 @@ function ProjectDashboardPreview({
                 type="button"
                 onClick={onOpen}
                 title={`${point.name}: ${point.value} ${tr(series.label, locale)}`}
-                aria-label={`${point.name}: ${point.value} ${tr(series.label, locale)}. Open project details`}
+                aria-label={`${point.name}: ${point.value} ${tr(series.label, locale)}. ${t('projects.openProjectDetails')}`}
                 className="group/bar pointer-events-auto relative flex h-full min-w-0 flex-1 flex-col items-center justify-end focus-visible:outline-none"
               >
                 <span className="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-md border border-white/10 bg-slate-950/95 px-2 py-1 text-[9px] font-semibold text-white opacity-0 shadow-xl transition-all group-hover/bar:-translate-y-0.5 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100">

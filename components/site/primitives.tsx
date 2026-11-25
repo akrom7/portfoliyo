@@ -93,8 +93,8 @@ export function BlurRevealText({ text, className }: { text: string; className?: 
       initial="hidden"
       animate={inView ? 'visible' : 'hidden'}
       variants={{
-        hidden: { transition: { staggerChildren: 0.008, staggerDirection: -1 } },
-        visible: { transition: { delayChildren: 0.02, staggerChildren: 0.015 } },
+        hidden: { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
+        visible: { transition: { delayChildren: 0.03, staggerChildren: 0.035 } },
       }}
     >
       {parts.map((part, index) =>
@@ -105,10 +105,10 @@ export function BlurRevealText({ text, className }: { text: string; className?: 
             key={index}
             className="inline-block"
             variants={{
-              hidden: { opacity: 0, y: 4, filter: 'blur(3px)' },
+              hidden: { opacity: 0, y: 8, filter: 'blur(8px)' },
               visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
             }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             {part}
           </motion.span>

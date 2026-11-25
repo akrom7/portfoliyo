@@ -74,7 +74,7 @@ export function Testimonials() {
                     <button
                       key={i}
                       onClick={() => setIndex(i)}
-                      aria-label={`Go to testimonial ${i + 1}`}
+                      aria-label={`${t('testimonials.goTo')} ${i + 1}`}
                       className={cn('h-2 rounded-full transition-all', i === index % sorted.length ? 'w-6 bg-accent' : 'w-2 bg-muted-foreground/30')}
                     />
                   ))}

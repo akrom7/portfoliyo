@@ -32,7 +32,7 @@ export function ProjectModal({
   const [isImageZoomed, setIsImageZoomed] = useState(false);
 
   const bannerVariant = index === 0 ? 'green' : index === 1 ? 'teal' : 'indigo';
-  const categoryLabel = project?.domains[0] ? t(`domainNames.${project.domains[0]}`) : 'Analytics';
+  const categoryLabel = project?.domains[0] ? t(`domainNames.${project.domains[0]}`) : t('projects.analytics');
 
   // Focus trap + keyboard navigation
   useEffect(() => {
@@ -141,7 +141,7 @@ export function ProjectModal({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-black/60 hover:scale-105 transition-all shadow-md"
-                    aria-label="GitHub"
+                    aria-label={t('contact.github')}
                   >
                     <Github className="h-4 w-4" />
                   </a>
@@ -197,7 +197,7 @@ export function ProjectModal({
                   {project.problem && (
                     <div>
                       <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase mb-2">
-                        PROBLEM
+                        {t('projects.problem')}
                       </h4>
                       <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                         {tr(project.problem, locale)}
@@ -208,7 +208,7 @@ export function ProjectModal({
                   {project.approach && (
                     <div>
                       <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 mb-2">
-                        APPROACH
+                        {t('projects.approach')}
                       </h4>
                       <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                         {tr(project.approach, locale)}
@@ -219,7 +219,7 @@ export function ProjectModal({
                   {project.results && (
                     <div>
                       <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 mb-2">
-                        RESULTS
+                        {t('projects.metrics')}
                       </h4>
                       <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                         {tr(project.results, locale)}
@@ -231,7 +231,7 @@ export function ProjectModal({
                 {/* Right Column: Results Heading + 3 KPI Cards */}
                 <div className="lg:col-span-5 space-y-4">
                   <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
-                    RESULTS
+                    {t('projects.metrics')}
                   </h4>
 
                   {project.metrics?.map((m, i) => (
@@ -248,9 +248,9 @@ export function ProjectModal({
                       <div className="mt-2 text-sm font-semibold text-foreground">
                         {tr(m.label, locale)}
                       </div>
-                      {m.delta && (
+                      {(tr(m.deltaLocalized, locale) || m.delta) && (
                         <div className="mt-0.5 text-xs text-muted-foreground">
-                          {m.delta}
+                          {tr(m.deltaLocalized, locale) || m.delta}
                         </div>
                       )}
                     </motion.div>
@@ -269,8 +269,8 @@ export function ProjectModal({
               <div className="pt-2 border-t space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-display text-base font-bold text-foreground">GALLERY</h4>
-                    <p className="text-xs text-muted-foreground">Dashboardning to‘liq ko‘rinishi va skrinshotlari</p>
+                    <h4 className="font-display text-base font-bold text-foreground">{t('projects.gallery')}</h4>
+                    <p className="text-xs text-muted-foreground">{t('projects.galleryDescription')}</p>
                   </div>
                   {gallery.length > 0 && (
                     <Button
@@ -279,7 +279,7 @@ export function ProjectModal({
                       onClick={() => setIsImageZoomed(true)}
                       className="text-xs gap-1.5 rounded-full"
                     >
-                      <Maximize2 className="h-3.5 w-3.5" /> Kattalashtirish
+                      <Maximize2 className="h-3.5 w-3.5" /> {t('projects.enlarge')}
                     </Button>
                   )}
                 </div>
@@ -298,7 +298,7 @@ export function ProjectModal({
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
                     <span className="rounded-full bg-background/90 px-4 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur-sm flex items-center gap-1.5">
-                      <Maximize2 className="h-3.5 w-3.5" /> To‘liq ekranda ochish
+                      <Maximize2 className="h-3.5 w-3.5" /> {t('projects.openFullscreen')}
                     </span>
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export function ProjectModal({
               <button
                 onClick={() => setIsImageZoomed(false)}
                 className="absolute top-5 right-5 rounded-full bg-white/20 p-2.5 text-white hover:bg-white/30 transition-colors"
-                aria-label="Close fullscreen"
+                aria-label={t('accessibility.closeFullscreen')}
               >
                 <X className="h-6 w-6" />
               </button>

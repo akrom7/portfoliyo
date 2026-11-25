@@ -1,7 +1,12 @@
 {
   "site": {
     "name": "Акром Абдурахматов",
-    "role": "Data Analyst & Business Operations Specialist & Financist"
+    "role": "Аналитик данных, финансист, BI-аналитик, специалист по бизнес-администрированию"
+  },
+  "accessibility": {
+    "pageProgress": "Прогресс прокрутки страницы",
+    "close": "Закрыть",
+    "closeFullscreen": "Закрыть полноэкранный режим"
   },
   "nav": {
     "home": "Главная",
@@ -43,7 +48,12 @@
   },
   "skills": {
     "title": "Навыки",
-    "subtitle": "Инструменты и технологии, с помощью которых я превращаю данные в решения.",
+    "subtitle": "Выберите направление, чтобы посмотреть навыки и инструменты.",
+    "dataAnalytics": "Аналитика данных",
+    "finance": "Финансы",
+    "dataHeading": "Навыки аналитики данных и BI",
+    "financeHeading": "Финансы, кредитование и операции",
+    "softSkills": "Гибкие навыки",
     "categories": {
       "all": "Все",
       "bi": "Excel и BI",
@@ -82,7 +92,39 @@
     "chart": "Интерактивный график",
     "chartType": "Тип графика",
     "toggleSeries": "Включить серии",
-    "noResults": "Нет проектов по вашим фильтрам."
+    "noResults": "Нет проектов по вашим фильтрам.",
+    "analytics": "Аналитика",
+    "keyMetrics": "Ключевые показатели",
+    "openProject": "Открыть проект",
+    "dashboardPreview": "Предпросмотр дашборда",
+    "exploreData": "Изучить данные",
+    "openProjectDetails": "Открыть сведения о проекте",
+    "galleryDescription": "Полный вид дашборда и снимки экрана",
+    "enlarge": "Увеличить",
+    "openFullscreen": "Открыть на весь экран",
+    "charts": {
+      "subtitle": "Месячная динамика, продукты и регионы за 2025 год",
+      "monthly": "По месяцам",
+      "products": "Продукты",
+      "regions": "Регионы",
+      "clients": "Заёмщики",
+      "barChart": "Столбчатая диаграмма",
+      "lineChart": "Линейный график",
+      "areaChart": "Диаграмма с областями",
+      "creditProductShare": "Доля дохода по типам кредитов (%)",
+      "regionalRevenue": "Распределение дохода по регионам (%)",
+      "clientsByProduct": "Заёмщики по продуктам за 2025 год",
+      "millionUnit": "млн $",
+      "clientUnit": "заёмщиков"
+    },
+    "dashboard": {
+      "airlineSales": "Продажи по авиакомпаниям",
+      "employeeKpi": "KPI сотрудников",
+      "totalSales": "Общие продажи",
+      "salesVisits": "Продажи · визиты",
+      "salesPlan": "План продаж",
+      "visitPlan": "План визитов"
+    }
   },
   "toolNames": {
     "excel": "Excel",
@@ -115,7 +157,8 @@
   },
   "testimonials": {
     "title": "Отзывы",
-    "subtitle": "Что говорят о работе со мной."
+    "subtitle": "Что говорят о работе со мной.",
+    "goTo": "Перейти к отзыву"
   },
   "contact": {
     "title": "Связаться",
@@ -132,11 +175,13 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "emailMe": "Email",
-    "callMe": "Позвонить"
+    "callMe": "Позвонить",
+    "reachDirectly": "Или свяжитесь напрямую"
   },
   "footer": {
     "rights": "Все права защищены.",
-    "builtWith": "Создано на Next.js и Tailwind CSS."
+    "builtWith": "Создано на Next.js и Tailwind CSS.",
+    "copyright": "© 2026 Акром Абдурахматов · Вдохновлено вайб-кодингом"
   },
   "theme": {
     "toggle": "Переключить тему",

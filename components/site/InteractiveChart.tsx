@@ -8,7 +8,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { BarChart3, LineChart as LineIcon, AreaChart as AreaIcon, PieChart, Layers } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
-import { tr } from '@/lib/i18n';
+import { localizeChartLabel, tr } from '@/lib/i18n';
 import type { ProjectChart } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -22,9 +22,13 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
 
   const toggle = (key: string) => setEnabled((p) => ({ ...p, [key]: !p[key] }));
   const activeSeries = chart.series.filter((s) => enabled[s.key]);
+  const chartData = chart.data.map((point) => ({
+    ...point,
+    name: localizeChartLabel(point.name, locale),
+  }));
 
   const common = {
-    data: chart.data,
+    data: chartData,
     margin: { top: 12, right: 12, bottom: 8, left: -10 },
   };
 
@@ -46,7 +50,11 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                   {item.name}:
                 </span>
                 <span className="font-semibold text-foreground">
-                  {item.value} {item.dataKey === 'amount' ? 'млн $' : item.dataKey === 'yieldIndex' ? '%' : 'ta'}
+                  {item.value} {item.dataKey === 'amount'
+                    ? t('projects.charts.millionUnit')
+                    : item.dataKey === 'yieldIndex'
+                      ? '%'
+                      : t('projects.charts.clientUnit')}
                 </span>
               </div>
             ))}
@@ -62,8 +70,8 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
       {/* Header controls */}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h4 className="font-display text-base font-bold text-foreground">Explore the data</h4>
-          <p className="text-xs text-muted-foreground">2025-yilgi oylik dinamika, mahsulot va hududlar kesimi</p>
+          <h4 className="font-display text-base font-bold text-foreground">{t('projects.exploreData')}</h4>
+          <p className="text-xs text-muted-foreground">{t('projects.charts.subtitle')}</p>
         </div>
 
         {/* View mode switcher */}
@@ -75,7 +83,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
               activeTab === 'monthly' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             )}
           >
-            Oylik dinamika
+            {t('projects.charts.monthly')}
           </button>
           {chart.productsShare && (
             <button
@@ -85,7 +93,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 activeTab === 'products' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              Mahsulotlar
+              {t('projects.charts.products')}
             </button>
           )}
           {chart.regionsShare && (
@@ -96,7 +104,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 activeTab === 'regions' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              Hududlar
+              {t('projects.charts.regions')}
             </button>
           )}
           {chart.clientsDistribution && (
@@ -107,7 +115,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 activeTab === 'clients' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              Mijozlar soni
+              {t('projects.charts.clients')}
             </button>
           )}
         </div>
@@ -140,21 +148,24 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
             <div className="flex items-center gap-1 rounded-lg border bg-muted/30 p-1">
               <button
                 onClick={() => setType('bar')}
-                title="Bar Chart"
+                title={t('projects.charts.barChart')}
+                aria-label={t('projects.charts.barChart')}
                 className={cn('rounded p-1 text-xs transition-colors', type === 'bar' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
               >
                 <BarChart3 className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setType('line')}
-                title="Line Chart"
+                title={t('projects.charts.lineChart')}
+                aria-label={t('projects.charts.lineChart')}
                 className={cn('rounded p-1 text-xs transition-colors', type === 'line' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
               >
                 <LineIcon className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setType('area')}
-                title="Area Chart"
+                title={t('projects.charts.areaChart')}
+                aria-label={t('projects.charts.areaChart')}
                 className={cn('rounded p-1 text-xs transition-colors', type === 'area' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
               >
                 <AreaIcon className="h-4 w-4" />
@@ -240,7 +251,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
           transition={{ duration: 0.3 }}
           className="py-4"
         >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Kredit turlari bo‘yicha daromad ulushi (%)</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('projects.charts.creditProductShare')}</p>
           <div className="space-y-3">
             {chart.productsShare.map((item, idx) => (
               <div key={idx} className="space-y-1">
@@ -269,7 +280,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
           transition={{ duration: 0.3 }}
           className="py-4"
         >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Hududlar kesimida daromad taqsimoti (%)</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('projects.charts.regionalRevenue')}</p>
           <div className="space-y-3">
             {chart.regionsShare.map((item, idx) => (
               <div key={idx} className="space-y-1">
@@ -298,13 +309,13 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
           transition={{ duration: 0.3 }}
           className="py-4"
         >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">2025 y. kreditlangan mijozlar soni (mahsulot kesimida)</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('projects.charts.clientsByProduct')}</p>
           <div className="space-y-3">
             {chart.clientsDistribution.map((item, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="font-medium text-foreground">{tr(item.name, locale)}</span>
-                  <span className="font-bold" style={{ color: item.color }}>{item.value} ta mijoz</span>
+                  <span className="font-bold" style={{ color: item.color }}>{item.value} {t('projects.charts.clientUnit')}</span>
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/60">
                   <motion.div

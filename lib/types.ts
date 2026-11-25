@@ -60,6 +60,7 @@ export type ProjectMetric = {
   label: LocalizedField;
   value: string;
   delta?: string;
+  deltaLocalized?: LocalizedField;
 };
 
 export type ChartSeriesPoint = { name: string; [key: string]: string | number };

@@ -140,7 +140,7 @@ export function Header() {
         <div
           ref={progressRef}
           role="progressbar"
-          aria-label="Page scroll progress"
+          aria-label={t('accessibility.pageProgress')}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={0}
@@ -167,7 +167,7 @@ export function Header() {
             >
               <div className="mb-6 flex items-center justify-between">
                 <span className="font-display text-lg font-bold">{t('nav.menu')}</span>
-                <Button variant="ghost" size="icon" aria-label="Close" onClick={() => setOpen(false)}>
+                <Button variant="ghost" size="icon" aria-label={t('accessibility.close')} onClick={() => setOpen(false)}>
                   <X className="h-5 w-5" />
                 </Button>
               </div>

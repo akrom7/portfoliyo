@@ -1,7 +1,12 @@
 {
   "site": {
     "name": "Akrom Abduraxmatov",
-    "role": "Data Analyst & Business Operations Specialist & Financist"
+    "role": "Data Analyst, Financier, BI Analyst, Business Administration Specialist"
+  },
+  "accessibility": {
+    "pageProgress": "Page scroll progress",
+    "close": "Close",
+    "closeFullscreen": "Close full screen"
   },
   "nav": {
     "home": "Home",
@@ -43,7 +48,12 @@
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "Tools and technologies I use to turn data into decisions.",
+    "subtitle": "Choose a field to explore the skills and tools I use.",
+    "dataAnalytics": "Data Analytics",
+    "finance": "Finance",
+    "dataHeading": "Data Analytics & BI Skills",
+    "financeHeading": "Finance, Credit & Operations Skills",
+    "softSkills": "Soft skills",
     "categories": {
       "all": "All",
       "bi": "Excel & BI",
@@ -82,7 +92,39 @@
     "chart": "Interactive chart",
     "chartType": "Chart type",
     "toggleSeries": "Toggle series",
-    "noResults": "No projects match your filters."
+    "noResults": "No projects match your filters.",
+    "analytics": "Analytics",
+    "keyMetrics": "Key metrics",
+    "openProject": "Open project",
+    "dashboardPreview": "Dashboard preview",
+    "exploreData": "Explore the data",
+    "openProjectDetails": "Open project details",
+    "galleryDescription": "Full dashboard view and screenshots",
+    "enlarge": "Enlarge",
+    "openFullscreen": "Open full screen",
+    "charts": {
+      "subtitle": "2025 monthly trends, products, and regions",
+      "monthly": "Monthly trends",
+      "products": "Products",
+      "regions": "Regions",
+      "clients": "Borrowers",
+      "barChart": "Bar chart",
+      "lineChart": "Line chart",
+      "areaChart": "Area chart",
+      "creditProductShare": "Revenue share by loan type (%)",
+      "regionalRevenue": "Revenue distribution by region (%)",
+      "clientsByProduct": "2025 borrowers by product",
+      "millionUnit": "million $",
+      "clientUnit": "borrowers"
+    },
+    "dashboard": {
+      "airlineSales": "Sales by airline",
+      "employeeKpi": "Employee KPIs",
+      "totalSales": "Total sales",
+      "salesVisits": "Sales · visits",
+      "salesPlan": "Sales plan",
+      "visitPlan": "Visit plan"
+    }
   },
   "toolNames": {
     "excel": "Excel",
@@ -115,7 +157,8 @@
   },
   "testimonials": {
     "title": "Testimonials",
-    "subtitle": "What people say about working with me."
+    "subtitle": "What people say about working with me.",
+    "goTo": "Go to testimonial"
   },
   "contact": {
     "title": "Get in touch",
@@ -132,11 +175,13 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "emailMe": "Email",
-    "callMe": "Call"
+    "callMe": "Call",
+    "reachDirectly": "Or reach me directly"
   },
   "footer": {
     "rights": "All rights reserved.",
-    "builtWith": "Built with Next.js and Tailwind CSS."
+    "builtWith": "Built with Next.js and Tailwind CSS.",
+    "copyright": "© 2026 Akrom Abduraxmatov · Inspired by vibe coding"
   },
   "theme": {
     "toggle": "Toggle theme",

@@ -1,7 +1,12 @@
 {
   "site": {
     "name": "Akrom Abduraxmatov",
-    "role": "Data Analyst & Business Operations Specialist & Financist"
+    "role": "Ma'lumotlar tahlilchisi, moliyachi, BI tahlilchisi, biznes boshqaruvi mutaxassisi"
+  },
+  "accessibility": {
+    "pageProgress": "Sahifa aylantirish jarayoni",
+    "close": "Yopish",
+    "closeFullscreen": "To‘liq ekran rejimini yopish"
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -43,7 +48,12 @@
   },
   "skills": {
     "title": "Ko'nikmalar",
-    "subtitle": "Ma'lumotlarni qarorlarga aylantirish uchun foydalanadigan asboblar va texnologiyalar.",
+    "subtitle": "Ko‘nikma va vositalarni ko‘rish uchun yo‘nalishni tanlang.",
+    "dataAnalytics": "Ma'lumotlar tahlili",
+    "finance": "Moliya",
+    "dataHeading": "Ma'lumotlar tahlili va BI ko‘nikmalari",
+    "financeHeading": "Moliya, kredit va operatsiyalar",
+    "softSkills": "Shaxsiy ko‘nikmalar",
     "categories": {
       "all": "Barchasi",
       "bi": "Excel & BI",
@@ -82,7 +92,39 @@
     "chart": "Interaktiv grafik",
     "chartType": "Grafik turi",
     "toggleSeries": "Serialarni yoqish",
-    "noResults": "Filtrlaringizga mos loyihalar yo'q."
+    "noResults": "Filtrlaringizga mos loyihalar yo‘q.",
+    "analytics": "Tahlil",
+    "keyMetrics": "Asosiy ko‘rsatkichlar",
+    "openProject": "Loyihani ochish",
+    "dashboardPreview": "Dashboard ko‘rinishi",
+    "exploreData": "Ma'lumotlarni ko‘rish",
+    "openProjectDetails": "Loyiha tafsilotlarini ochish",
+    "galleryDescription": "Dashboardning to‘liq ko‘rinishi va skrinshotlari",
+    "enlarge": "Kattalashtirish",
+    "openFullscreen": "To‘liq ekranda ochish",
+    "charts": {
+      "subtitle": "2025-yilgi oylik dinamika, mahsulotlar va hududlar",
+      "monthly": "Oylik dinamika",
+      "products": "Mahsulotlar",
+      "regions": "Hududlar",
+      "clients": "Mijozlar",
+      "barChart": "Ustunli grafik",
+      "lineChart": "Chiziqli grafik",
+      "areaChart": "Maydonli grafik",
+      "creditProductShare": "Kredit turlari bo‘yicha daromad ulushi (%)",
+      "regionalRevenue": "Hududlar bo‘yicha daromad taqsimoti (%)",
+      "clientsByProduct": "2025-yilda mahsulotlar bo‘yicha mijozlar",
+      "millionUnit": "mln $",
+      "clientUnit": "nafar mijoz"
+    },
+    "dashboard": {
+      "airlineSales": "Aviakompaniyalar bo‘yicha sotuv",
+      "employeeKpi": "Xodimlar KPI",
+      "totalSales": "Jami sotuv",
+      "salesVisits": "Sotuv · tashrif",
+      "salesPlan": "Sotuv rejasi",
+      "visitPlan": "Tashrif rejasi"
+    }
   },
   "toolNames": {
     "excel": "Excel",
@@ -115,7 +157,8 @@
   },
   "testimonials": {
     "title": "Sharhlar",
-    "subtitle": "Hamkorlar va mijozlar fikrlari."
+    "subtitle": "Hamkorlar va mijozlar fikrlari.",
+    "goTo": "Sharhga o‘tish"
   },
   "contact": {
     "title": "Bog'lanish",
@@ -132,11 +175,13 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "emailMe": "Email",
-    "callMe": "Qo'ng'iroq"
+    "callMe": "Qo‘ng‘iroq",
+    "reachDirectly": "Yoki bevosita bog‘laning"
   },
   "footer": {
     "rights": "Barcha huquqlar himoyalangan.",
-    "builtWith": "Next.js va Tailwind CSS bilan yaratilgan."
+    "builtWith": "Next.js va Tailwind CSS bilan yaratilgan.",
+    "copyright": "© 2026 Akrom Abduraxmatov · Vibe coding'dan ilhomlangan"
   },
   "theme": {
     "toggle": "Mavzuni almashtirish",

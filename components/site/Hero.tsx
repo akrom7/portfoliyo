@@ -30,7 +30,7 @@ export function Hero() {
   const { profile } = useProfile();
 
   const name = tr(profile?.name, locale);
-  const title = 'Data Analyst, Financier, BI Analyst, Business Administration Specialist';
+  const title = tr(profile?.title, locale) || t('site.role');
   const tagline = tr(profile?.tagline, locale);
   const titleWords = title.split(' ');
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -68,8 +68,8 @@ export function Hero() {
             initial="hidden"
             animate={titleInView ? 'visible' : 'hidden'}
             variants={{
-              hidden: { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
-              visible: { transition: { delayChildren: 0.08, staggerChildren: 0.07 } },
+              hidden: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
+              visible: { transition: { delayChildren: 0.08, staggerChildren: 0.055 } },
             }}
           >
             {titleWords.map((word, index) => (
@@ -77,10 +77,10 @@ export function Hero() {
                 key={`${word}-${index}`}
                 className="inline-block text-accent"
                 variants={{
-                  hidden: { opacity: 0, y: 6, filter: 'blur(3px)' },
+                  hidden: { opacity: 0, y: 8, filter: 'blur(8px)' },
                   visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
                 }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 {word}{index < titleWords.length - 1 ? '\u00a0' : ''}
               </motion.span>
@@ -207,7 +207,7 @@ export function Hero() {
             />
           </div>
           <div className="absolute -bottom-4 -left-4 z-20 hidden rounded-2xl border bg-background/90 p-3 shadow-lg backdrop-blur sm:block">
-            <p className="font-display text-sm font-semibold">{t('site.role')}</p>
+            <p className="font-display text-sm font-semibold">{title}</p>
           </div>
         </motion.div>
       </Container>

@@ -89,7 +89,7 @@ export function Contact() {
 
             <div className="flex flex-col justify-center gap-3 rounded-2xl border bg-card p-6">
               {directButtons.length > 0 && (
-                <p className="font-display text-lg font-bold text-foreground">Or reach me directly</p>
+                <p className="font-display text-lg font-bold text-foreground">{t('contact.reachDirectly')}</p>
               )}
               {directButtons.map(({ href, label, Icon }) => (
                 <div key={label} className="group">
@@ -97,10 +97,10 @@ export function Contact() {
                     asChild
                     variant="outline"
                     size="lg"
-                    className="h-[62px] w-full justify-start rounded-2xl border-border px-4 text-foreground hover:border-accent/30 hover:bg-accent/5 hover:text-foreground"
+                    className="h-[62px] w-full justify-start rounded-2xl border-border px-4 text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground"
                   >
-                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                      <span className="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-colors group-hover:bg-accent/15">
+                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                      <span className="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-colors group-hover:bg-white/15 group-hover:text-accent-foreground">
                         <Icon className="h-4 w-4" />
                       </span>
                       {label}

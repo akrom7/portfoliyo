@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useI18n } from '@/lib/i18n-context';
+import { tr } from '@/lib/i18n';
 
 interface BannerProps {
   variant?: 'green' | 'teal' | 'indigo';
@@ -100,13 +102,13 @@ export function ProjectBannerGraphic({ variant = 'green', className = '', dashbo
 
 const dashboardData = {
   aviatickets: [
-    { label: 'UzAir', value: '$1.4M', height: 56, detail: 'Rasmda ko‘rsatilgan sotuv: $1.4 mln' },
-    { label: 'Аэрофлот', value: '$1.9M', height: 76, detail: 'Rasmda ko‘rsatilgan sotuv: $1.9 mln' },
-    { label: 'Air Astana', value: '$2.5M', height: 100, detail: 'Rasmda ko‘rsatilgan sotuv: $2.5 mln' },
+    { label: { en: 'UzAir', ru: 'UzAir', uz: 'UzAir' }, value: '$1.4M', height: 56, detail: { en: 'Sales shown: $1.4M', ru: 'Продажи на изображении: $1.4M', uz: 'Rasmda ko‘rsatilgan sotuv: $1.4M' } },
+    { label: { en: 'Aeroflot', ru: 'Аэрофлот', uz: 'Aeroflot' }, value: '$1.9M', height: 76, detail: { en: 'Sales shown: $1.9M', ru: 'Продажи на изображении: $1.9M', uz: 'Rasmda ko‘rsatilgan sotuv: $1.9M' } },
+    { label: { en: 'Air Astana', ru: 'Air Astana', uz: 'Air Astana' }, value: '$2.5M', height: 100, detail: { en: 'Sales shown: $2.5M', ru: 'Продажи на изображении: $2.5M', uz: 'Rasmda ko‘rsatilgan sotuv: $2.5M' } },
   ],
   'employee-kpi': [
-    { label: 'Sotuv rejasi', value: '72%', height: 97, detail: '1,133,739 fakt / 1,575,000 reja' },
-    { label: 'Tashrif rejasi', value: '74%', height: 100, detail: '10,925 fakt / 14,777 reja' },
+    { label: { en: 'Sales plan', ru: 'План продаж', uz: 'Sotuv rejasi' }, value: '72%', height: 97, detail: { en: '1,133,739 actual / 1,575,000 planned', ru: 'Факт: 1 133 739 / план: 1 575 000', uz: '1 133 739 fakt / 1 575 000 reja' } },
+    { label: { en: 'Visit plan', ru: 'План визитов', uz: 'Tashrif rejasi' }, value: '74%', height: 100, detail: { en: '10,925 actual / 14,777 planned', ru: 'Факт: 10 925 / план: 14 777', uz: '10 925 fakt / 14 777 reja' } },
   ],
 } as const;
 
@@ -117,6 +119,7 @@ function DataDashboardBanner({
   dashboard: NonNullable<BannerProps['dashboard']>;
   className: string;
 }) {
+  const { t, locale } = useI18n();
   const [activeBar, setActiveBar] = useState<number | null>(null);
   const isAviatickets = dashboard === 'aviatickets';
   const data = dashboardData[dashboard];
@@ -136,24 +139,24 @@ function DataDashboardBanner({
       <div className="absolute left-5 right-5 top-4 z-10 flex items-start justify-between gap-2 text-white">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
-            {isAviatickets ? 'Aviakompaniyalar bo‘yicha sotuv' : 'Xodimlar KPI'}
+            {t(isAviatickets ? 'projects.dashboard.airlineSales' : 'projects.dashboard.employeeKpi')}
           </p>
           <p className="mt-1 font-display text-xl font-black tracking-tight sm:text-2xl">
             {isAviatickets ? '$5.8 mln' : '72% · 74%'}
           </p>
         </div>
         <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white/80 backdrop-blur">
-          {isAviatickets ? 'Jami sotuv' : 'Sotuv · tashrif'}
+          {t(isAviatickets ? 'projects.dashboard.totalSales' : 'projects.dashboard.salesVisits')}
         </span>
       </div>
 
       <div className="absolute inset-x-5 bottom-8 top-[5.5rem] z-10 flex items-end justify-center gap-4 sm:gap-8">
         {data.map((item, index) => (
           <button
-            key={item.label}
+            key={item.value}
             type="button"
             className="pointer-events-auto group relative flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5 text-white focus:outline-none"
-            aria-label={`${item.label}: ${item.detail}`}
+            aria-label={`${tr(item.label, locale)}: ${tr(item.detail, locale)}`}
             onMouseEnter={() => setActiveBar(index)}
             onMouseLeave={() => setActiveBar(null)}
             onFocus={() => setActiveBar(index)}
@@ -165,7 +168,7 @@ function DataDashboardBanner({
                 animate={{ opacity: 1, y: 0 }}
                 className="absolute top-0 z-20 max-w-[11rem] whitespace-nowrap rounded-lg border border-white/15 bg-slate-950/90 px-2.5 py-1.5 text-[10px] font-medium text-white shadow-xl"
               >
-                {item.detail}
+                {tr(item.detail, locale)}
               </motion.span>
             )}
             <span className="text-xs font-bold text-white drop-shadow">{item.value}</span>
@@ -181,7 +184,7 @@ function DataDashboardBanner({
                 }`}
               />
             </div>
-            <span className="max-w-full truncate text-[10px] font-medium text-white/75">{item.label}</span>
+            <span className="max-w-full truncate text-[10px] font-medium text-white/75">{tr(item.label, locale)}</span>
           </button>
         ))}
       </div>
