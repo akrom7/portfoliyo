@@ -1,3 +1,5 @@
+@import 'lenis/dist/lenis.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -244,6 +246,9 @@
 
 /* Smooth reveal helper (used with whileInView in framer-motion) */
 html { scroll-behavior: smooth; }
+html.lenis {
+  scroll-behavior: auto !important;
+}
 
 /* Hide scrollbar but allow scroll */
 .no-scrollbar::-webkit-scrollbar { display: none; }

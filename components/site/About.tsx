@@ -4,7 +4,7 @@ import { MapPin, Globe2, Sparkles } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProfile } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
-import { Container, Reveal, SectionHeading } from './primitives';
+import { BlurRevealText, Container, Reveal, SectionHeading } from './primitives';
 import type { Availability } from '@/lib/types';
 
 export function About() {
@@ -35,12 +35,15 @@ export function About() {
   return (
     <section id="about" className="py-20">
       <Container>
-        <SectionHeading eyebrow={t('nav.about')} title={t('about.title')} />
+        <SectionHeading
+          eyebrow={t('nav.about')}
+          title={<BlurRevealText text={t('about.title')} />}
+        />
         <Reveal>
           <div className="grid gap-8 md:grid-cols-3">
             <div className="md:col-span-2">
               <p className="whitespace-pre-line text-lg leading-relaxed text-muted-foreground">
-                {bio}
+                <BlurRevealText text={bio} />
               </p>
             </div>
             <div className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6">

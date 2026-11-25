@@ -7,9 +7,8 @@ import { ArrowRight, Download, Eye, FileText, Mail } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProfile } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
-import { placeholderImage } from '@/lib/placeholder';
 import { Button } from '@/components/ui/button';
-import { AnimatedNumber, Container } from './primitives';
+import { AnimatedNumber, BlurRevealText, Container } from './primitives';
 
 function Counter({ value, label }: { value: number; label: string }) {
   return (
@@ -76,12 +75,12 @@ export function Hero() {
             {titleWords.map((word, index) => (
               <motion.span
                 key={`${word}-${index}`}
-                className={`inline-block ${index >= 2 ? 'text-accent' : ''}`}
+                className="inline-block text-accent"
                 variants={{
-                  hidden: { opacity: 0, y: 8, filter: 'blur(8px)' },
+                  hidden: { opacity: 0, y: 6, filter: 'blur(3px)' },
                   visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
                 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
+                transition={{ duration: 0.28, ease: 'easeOut' }}
               >
                 {word}{index < titleWords.length - 1 ? '\u00a0' : ''}
               </motion.span>
@@ -94,7 +93,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 }}
             >
-              {tagline}
+              <BlurRevealText text={tagline} />
             </motion.p>
           )}
           <motion.div

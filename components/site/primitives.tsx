@@ -2,8 +2,8 @@
 
 // Small layout + animation primitives used across the public site.
 
-import { animate, motion, useInView, useMotionValue, type Variants } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion, useInView, type Variants } from 'framer-motion';
+import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
@@ -17,7 +17,7 @@ export function SectionHeading({
   id,
 }: {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   subtitle?: string;
   id?: string;
 }) {
@@ -45,29 +45,76 @@ export function AnimatedNumber({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: false, amount: 0.5 });
-  const motionValue = useMotionValue(0);
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!inView) {
-      motionValue.set(0);
-      setDisplay(0);
-      return;
-    }
-
-    const controls = animate(motionValue, value, {
-      duration: 1.8,
-      ease: [0.08, 0.82, 0.17, 1],
-      onUpdate: (current) => setDisplay(Math.floor(current)),
-    });
-
-    return controls.stop;
-  }, [inView, motionValue, value]);
+  const digits = String(Math.floor(Math.abs(value)));
 
   return (
-    <span ref={ref} className={className}>
-      {display}{suffix}
+    <span ref={ref} className={cn('inline-flex tabular-nums', className)} aria-label={`${value}${suffix}`}>
+      {digits.split('').map((digit, index) => {
+        const place = digits.length - index - 1;
+        const steps = Math.floor(Math.abs(value) / 10 ** place);
+        const duration = Math.min(2.2, 0.8 + steps * 0.014);
+
+        return (
+          <span key={`${place}-${digit}`} className="relative inline-block h-[1em] overflow-hidden align-bottom" aria-hidden="true">
+            <span className="invisible">{digit}</span>
+            <motion.span
+              className="absolute inset-x-0 top-0"
+              initial={{ y: '0em' }}
+              animate={{ y: inView ? `${-steps}em` : '0em' }}
+              transition={{
+                duration,
+                delay: place * 0.045,
+                ease: [0.12, 0.78, 0.18, 1],
+              }}
+            >
+              {Array.from({ length: steps + 1 }, (_, step) => (
+                <span key={step} className="block h-[1em] leading-[1em]">
+                  {step % 10}
+                </span>
+              ))}
+            </motion.span>
+          </span>
+        );
+      })}
+      {suffix && <span aria-hidden="true">{suffix}</span>}
     </span>
+  );
+}
+
+export function BlurRevealText({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: false, amount: 0.08 });
+  const parts = text.match(/\s+|[^\s]+/g) ?? [];
+
+  return (
+    <motion.span
+      ref={ref}
+      className={cn('inline', className)}
+      initial="hidden"
+      animate={inView ? 'visible' : 'hidden'}
+      variants={{
+        hidden: { transition: { staggerChildren: 0.008, staggerDirection: -1 } },
+        visible: { transition: { delayChildren: 0.02, staggerChildren: 0.015 } },
+      }}
+    >
+      {parts.map((part, index) =>
+        /^\s+$/.test(part) ? (
+          <span key={index}>{part}</span>
+        ) : (
+          <motion.span
+            key={index}
+            className="inline-block"
+            variants={{
+              hidden: { opacity: 0, y: 4, filter: 'blur(3px)' },
+              visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+            }}
+            transition={{ duration: 0.28, ease: 'easeOut' }}
+          >
+            {part}
+          </motion.span>
+        )
+      )}
+    </motion.span>
   );
 }
 

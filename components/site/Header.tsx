@@ -3,7 +3,7 @@
 // Public site header: logo, nav (sections appear only when published),
 // language + theme switchers, mobile slide-in drawer.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
@@ -43,7 +43,7 @@ export function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   const skills = useSkills();
   const projects = useProjects();
@@ -75,9 +75,11 @@ export function Header() {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(
-        scrollableHeight > 0 ? Math.min(100, (window.scrollY / scrollableHeight) * 100) : 0
-      );
+      const progress = scrollableHeight > 0
+        ? Math.min(100, (window.scrollY / scrollableHeight) * 100)
+        : 0;
+      progressRef.current?.style.setProperty('transform', `scaleX(${progress / 100})`);
+      progressRef.current?.setAttribute('aria-valuenow', String(Math.round(progress)));
     };
     onScroll();
     window.addEventListener('scroll', onScroll);
@@ -136,13 +138,14 @@ export function Header() {
       </Container>
       <div className="absolute inset-x-0 bottom-0 h-1 bg-border/50">
         <div
+          ref={progressRef}
           role="progressbar"
           aria-label="Page scroll progress"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={Math.round(scrollProgress)}
-          className="h-full bg-orange-500 transition-[width] duration-100 ease-out"
-          style={{ width: `${scrollProgress}%` }}
+          aria-valuenow={0}
+          className="h-full origin-left bg-orange-500 will-change-transform"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
