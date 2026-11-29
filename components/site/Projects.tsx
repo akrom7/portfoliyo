@@ -142,15 +142,18 @@ export function Projects() {
         )}
       </Container>
 
-      {modalIndex !== null && (
-        <ProjectModal
-          projects={filtered}
-          index={modalIndex}
-          onClose={() => setModalIndex(null)}
-          onNavigate={setModalIndex}
-          allowlist={settings?.iframeAllowlist}
-        />
-      )}
+      <AnimatePresence>
+        {modalIndex !== null && (
+          <ProjectModal
+            key="project-modal"
+            projects={filtered}
+            index={modalIndex}
+            onClose={() => setModalIndex(null)}
+            onNavigate={setModalIndex}
+            allowlist={settings?.iframeAllowlist}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
@@ -176,12 +179,6 @@ const ProjectCard = forwardRef<
   const { t, locale } = useI18n();
   const bannerVariant = index === 0 ? 'green' : index === 1 ? 'teal' : 'indigo';
   const categoryLabel = project.domains[0] ? t(`domainNames.${project.domains[0]}`) : t('projects.analytics');
-  const dashboard = project.id === 'project-aviatickets'
-    ? 'aviatickets'
-    : project.id === 'project-employee-kpi'
-      ? 'employee-kpi'
-      : undefined;
-
   return (
     <motion.div
       ref={ref}
@@ -206,13 +203,12 @@ const ProjectCard = forwardRef<
         <div className={cn('relative overflow-hidden w-full', view === 'list' ? 'sm:w-80 sm:shrink-0 h-64' : 'h-64 sm:h-72')}>
           <ProjectBannerGraphic
             variant={bannerVariant}
-            dashboard={dashboard}
-            imageURL={project.id === 'project-credit-portfolio' ? project.coverURL : undefined}
+            imageURL={project.coverURL}
             className="h-full w-full"
           />
           <ProjectDashboardPreview project={project} locale={locale} onOpen={onOpen} />
 
-          {!dashboard && project.metrics && project.metrics.length > 0 && (
+          {project.metrics && project.metrics.length > 0 && (
             <div className="absolute inset-x-4 bottom-4 z-10">
               <p className="text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1.5 drop-shadow">
                 {t('projects.keyMetrics')}

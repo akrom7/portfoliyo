@@ -368,6 +368,26 @@ export const initialProjects: Project[] = [
 
 export const initialExperience: Experience[] = [
   {
+    id: 'exp-6',
+    company: L('“BTS Express Cargo Servis” LLC', 'ООО «BTS Express Cargo Servis»', '“BTS Express Cargo Servis” MCHJ'),
+    role: L(
+      'Qizirik District Manager, Surkhandarya',
+      'Менеджер Кизирикского района Сурхандарьинской области',
+      'Surxondaryo Qiziriq tumani menejeri'
+    ),
+    startDate: '2025-10',
+    endDate: '',
+    bullets: [
+      L(
+        'I manage the daily operations of the district courier and postal service branch, customer service, and accounting discipline. I have streamlined shipment intake and delivery, established responsive customer communication, and made branch information clear and accessible to district customers, ensuring a steady workflow.',
+        'Я организовал ежедневную работу районного филиала курьерской и почтовой службы, обслуживание клиентов и платёжную дисциплину. Я упростил порядок приёма и выдачи отправлений, наладил оперативную связь с клиентами и сделал информацию о филиале понятной и доступной жителям района, обеспечивая стабильный рабочий процесс.',
+        'Tumanda kuryerlik va pochta xizmati filialining kundalik ish jarayonlari, mijozlarga xizmat ko‘rsatish va hisob-kitob intizomini yo‘lga qo‘ydim. Jo‘natmalarni qabul qilish va topshirish tartibini soddalashtirish, mijozlar bilan tezkor aloqani yo‘lga qo‘yish hamda filial ma’lumotlarini tuman mijozlari uchun qulay va aniq qilish orqali barqaror ish oqimini ta’minlamoqdaman.'
+      ),
+    ],
+    order: 0,
+    published: true,
+  },
+  {
     id: 'exp-1',
     company: L('OOO "HAMKOR MAZ LIZING"', 'ООО "HAMKOR MAZ LIZING"', 'MChJ "HAMKOR MAZ LIZING"'),
     role: L('Lead Specialist / Financial Analyst', 'Ведущий специалист / Финансовый аналитик', 'Yetakchi mutaxassis / Moliyaviy tahlilchi'),
@@ -375,19 +395,19 @@ export const initialExperience: Experience[] = [
     endDate: '2025-10',
     bullets: [
       L(
-        'Developed and implemented an automated Excel model for daily credit/leasing repayment schedule calculations, eliminating manual errors and drastically reducing document turnaround.',
-        'Разработал и внедрил автоматизированную модель расчёта ежедневных графиков погашения кредитов/лизинга, сократив время подготовки документов и исключив ошибки ручного ввода.',
-        'Kredit va lizing to‘lov jadvallarini kunlik avtomatlashtirilgan hisoblash modelini ishlab chiqdi va joriy qildi, hujjat tayyorlash vaqtini qisqartirdi va hisoblash xatolarini bartaraf etdi.'
+        'I developed and implemented an automated Excel model for daily credit/leasing repayment schedule calculations, eliminating manual errors and drastically reducing document turnaround.',
+        'Я разработал и внедрил автоматизированную модель расчёта ежедневных графиков погашения кредитов/лизинга, сократив время подготовки документов и исключив ошибки ручного ввода.',
+        'Kredit va lizing to‘lov jadvallarini kunlik avtomatlashtirilgan hisoblash modelini ishlab chiqdim va joriy qildim, hujjat tayyorlash vaqtini qisqartirdim hamda hisoblash xatolarini bartaraf etdim.'
       ),
       L(
-        'Conducted thorough financial analysis and solvency assessments for corporate and private leasing clients across commercial vehicles, machinery, and real estate.',
-        'Проводил финансовый анализ и оценку платёжеспособности клиентов при лизинге спецтехники, сельхозтехники, автотранспорта и недвижимости.',
-        'Maxsus texnika, qishloq xo‘jaligi texnikasi, transport va ko‘chmas mulk lizingi bo‘yicha mijozlarning moliyaviy tahlili va to‘lov qobiliyatini baholadi.'
+        'I conducted thorough financial analysis and solvency assessments for corporate and private leasing clients across commercial vehicles, machinery, and real estate.',
+        'Я проводил финансовый анализ и оценивал платёжеспособность клиентов при лизинге спецтехники, сельхозтехники, автотранспорта и недвижимости.',
+        'Maxsus texnika, qishloq xo‘jaligi texnikasi, transport va ko‘chmas mulk lizingi bo‘yicha mijozlarning moliyaviy tahlilini o‘tkazdim va to‘lov qobiliyatini baholadim.'
       ),
       L(
-        'Managed deals for corporate clients, generating annual financing volume of 1.0–1.5 billion UZS.',
-        'Обеспечил годовой объём финансирования на уровне 1–1,5 млрд сум, привлекая и оформляя сделки для корпоративных клиентов.',
-        'Yillik moliyalashtirish hajmini 1–1.5 mlrd so‘m darajasida ta’minlab, korporativ mijozlar bilan samarali shartnomalar tuzdi.'
+        'I managed corporate client deals, generating an annual financing volume of 1.0–1.5 billion UZS.',
+        'Я привлекал и оформлял сделки для корпоративных клиентов, обеспечив годовой объём финансирования на уровне 1–1,5 млрд сум.',
+        'Korporativ mijozlar bilan samarali shartnomalar tuzib, yillik moliyalashtirish hajmini 1–1.5 mlrd so‘m darajasida ta’minladim.'
       ),
     ],
     order: 1,
@@ -401,14 +421,14 @@ export const initialExperience: Experience[] = [
     endDate: '2024-08',
     bullets: [
       L(
-        'Secured 75–80% recovery rate on delinquent receivables across the assigned credit portfolio.',
-        'Обеспечил возврат 75–80% дебиторской задолженности по закреплённому кредитному портфелю.',
-        'Biriktirilgan kredit portfeli bo‘yicha debitorlik qarzlarining 75–80% qaytarilishini ta’minladi.'
+        'I secured a 75–80% recovery rate on delinquent receivables across the assigned credit portfolio.',
+        'Я обеспечил возврат 75–80% дебиторской задолженности по закреплённому кредитному портфелю.',
+        'Biriktirilgan kredit portfeli bo‘yicha debitorlik qarzlarining 75–80% qaytarilishini ta’minladim.'
       ),
       L(
-        'Segmented and analyzed a daily customer base of up to 300 accounts, identifying high-risk delinquency cohorts and optimizing communication scripts.',
-        'Ежедневно обрабатывал и сегментировал базу до 300 клиентов, выявляя приоритетные сегменты просрочки и оптимизируя скрипты взаимодействия.',
-        'Har kuni 300 tagacha mijozlar bazasini tahlil qilib, muddati o‘tgan to‘lovlar segmentlarini aniqladi va mijozlar bilan aloqa strategiyasini optimallashtirdi.'
+        'I segmented and analyzed a daily customer base of up to 300 accounts, identifying high-risk delinquency cohorts and optimizing communication scripts.',
+        'Я ежедневно обрабатывал и сегментировал базу до 300 клиентов, выявлял приоритетные сегменты просрочки и оптимизировал скрипты взаимодействия.',
+        'Har kuni 300 tagacha mijozlar bazasini tahlil qilib, muddati o‘tgan to‘lovlar segmentlarini aniqladim va mijozlar bilan aloqa strategiyasini optimallashtirdim.'
       ),
     ],
     order: 2,
@@ -422,14 +442,14 @@ export const initialExperience: Experience[] = [
     endDate: '2024-05',
     bullets: [
       L(
-        'Analyzed business plans and facilitated preferential financing for 35 entrepreneurs totaling 785 million UZS, creating 56 new jobs.',
-        'Проанализировал бизнес-планы и организовал выдачу льготных кредитов для 35 предпринимателей на сумму 785 млн сум, трудоустроив 56 граждан.',
-        '35 nafar tadbirkorning biznes-rejalarini tahlil qilib, 785 mln so‘m imtiyozli kreditlar ajratilishini tashkil etdi va 56 nafar fuqaroning bandligini ta’minladi.'
+        'I analyzed business plans and facilitated preferential financing for 35 entrepreneurs totaling 785 million UZS, creating 56 new jobs.',
+        'Я проанализировал бизнес-планы и организовал выдачу льготных кредитов для 35 предпринимателей на сумму 785 млн сум, обеспечив занятость 56 граждан.',
+        '35 nafar tadbirkorning biznes-rejalarini tahlil qildim, 785 mln so‘m imtiyozli kreditlar ajratilishini tashkil etdim va 56 nafar fuqaroning bandligini ta’minladim.'
       ),
       L(
-        'Formed, structured, and verified the primary household and business database on the online-mahalla.uz state digital platform.',
-        'Сформировал, структурировал и верифицировал базу данных домохозяйств и предпринимателей на платформе online-mahalla.uz.',
-        'online-mahalla.uz davlat platformasida xonadonlar va tadbirkorlik subyektlarining yagona ma’lumotlar bazasini shakllantirdi va verifikatsiyadan o‘tkazdi.'
+        'I formed, structured, and verified the primary household and business database on the online-mahalla.uz state digital platform.',
+        'Я сформировал, структурировал и верифицировал базу данных домохозяйств и предпринимателей на платформе online-mahalla.uz.',
+        'online-mahalla.uz davlat platformasida xonadonlar va tadbirkorlik subyektlarining yagona ma’lumotlar bazasini shakllantirdim va verifikatsiyadan o‘tkazdim.'
       ),
     ],
     order: 3,
@@ -443,14 +463,14 @@ export const initialExperience: Experience[] = [
     endDate: '2021-08',
     bullets: [
       L(
-        'Reduced Non-Performing Loans (NPL) share by 85% in the assigned portfolio through systematic tracking and preventive borrower engagement.',
-        'Сократил долю проблемных кредитов (NPL) в кредитном портфеле на 85% за счёт системного мониторинга платежей и превентивной работы с заёмщиками.',
-        'Tizimli monitoring va preventiv ishlar orqali biriktirilgan kredit portfelidagi muammoli kreditlar (NPL) ulushini 85% ga qisqartirdi.'
+        'I reduced the Non-Performing Loans (NPL) share by 85% in the assigned portfolio through systematic tracking and preventive borrower engagement.',
+        'Я сократил долю проблемных кредитов (NPL) в кредитном портфеле на 85% за счёт системного мониторинга платежей и превентивной работы с заёмщиками.',
+        'Tizimli monitoring va preventiv ishlar orqali biriktirilgan kredit portfelidagi muammoli kreditlar (NPL) ulushini 85% ga qisqartirdim.'
       ),
       L(
-        'Conducted regular portfolio risk assessments and prepared comprehensive evidence packages for judicial resolution.',
-        'Проводил регулярный риск-анализ портфеля и готовил доказательную базу для передачи безнадёжных долгов в судебные органы.',
-        'Kredit portfeli bo‘yicha muntazam risk-tahlillar o‘tkazdi va huquqiy tartibda undirish uchun hujjatlar bazasini tayyorladi.'
+        'I conducted regular portfolio risk assessments and prepared comprehensive evidence packages for judicial resolution.',
+        'Я регулярно проводил оценку рисков портфеля и готовил доказательную базу для передачи безнадёжных долгов в суд.',
+        'Kredit portfeli bo‘yicha muntazam risk-tahlillar o‘tkazdim va huquqiy tartibda undirish uchun hujjatlar bazasini tayyorladim.'
       ),
     ],
     order: 4,
@@ -464,14 +484,14 @@ export const initialExperience: Experience[] = [
     endDate: '2020-03',
     bullets: [
       L(
-        'Monitored the execution of 1,247 regional investment projects valued at 32.5 billion UZS across sectors and districts.',
-        'Контролировал реализацию 1 247 региональных инвестиционных проектов общей стоимостью 32,5 млрд сум в разрезе районов и отраслей.',
-        'Qiymati 32.5 mlrd so‘m bo‘lgan 1 247 ta hududiy investitsiya loyihasining tarmoqlar va tumanlar kesimida amalga oshirilishini nazorat qildi.'
+        'I monitored the execution of 1,247 regional investment projects valued at 32.5 billion UZS across sectors and districts.',
+        'Я контролировал реализацию 1 247 региональных инвестиционных проектов общей стоимостью 32,5 млрд сум в разрезе районов и отраслей.',
+        'Qiymati 32.5 mlrd so‘m bo‘lgan 1 247 ta hududiy investitsiya loyihasining tarmoqlar va tumanlar kesimida amalga oshirilishini nazorat qildim.'
       ),
       L(
-        'Conducted daily analytics on capital absorption KPIs and prepared comprehensive progress reports for regional leadership.',
-        'Проводил ежедневный анализ сводных таблиц (KPI освоения средств, сроки) и готовил аналитические отчёты для руководства.',
-        'Jamlanma ko‘rsatkichlarni (mablag‘larni o‘zlashtirish KPI, topshirish muddatlari) kunlik tahlil qilib, viloyat rahbariyati uchun tahliliy hisobotlar tayyorladi.'
+        'I conducted daily analytics on capital absorption KPIs and prepared comprehensive progress reports for regional leadership.',
+        'Я ежедневно анализировал сводные показатели (KPI освоения средств, сроки) и готовил аналитические отчёты для руководства.',
+        'Jamlanma ko‘rsatkichlarni (mablag‘larni o‘zlashtirish KPI, topshirish muddatlari) kunlik tahlil qilib, viloyat rahbariyati uchun tahliliy hisobotlar tayyorladim.'
       ),
     ],
     order: 5,
@@ -485,12 +505,12 @@ export const initialEducation: Education[] = [
     institution: L(
       'ISMA University of Applied Sciences (Riga, Latvia)',
       'ISMA, Informācijas sistēmu menedžmenta augstskola (Рига, Латвия)',
-      'ISMA Universiteti (Riga, Latviya)'
+      'Latviya Respublikasi ISMA universiteti'
     ),
-    degree: L('Master Degree (MBA)', 'Магистр (MBA)', 'Magistr darajasi (MBA)'),
-    field: L('Business Administration / Economist-Financist', 'Управление бизнесом / Экономист-финансист', 'Biznes boshqaruvi / Iqtisodchi-moliyachi'),
-    startDate: '2021',
-    endDate: '2023',
+    degree: L('MBA student', 'Студент MBA', 'MBA talabasi'),
+    field: L('', '', ''),
+    startDate: '2021-09',
+    endDate: '2023-10',
     description: L(
       'Specialized in Strategic Management, Corporate Finance, and Analytical Decision Support.',
       'Специализация: стратегический менеджмент, корпоративные финансы и аналитика для бизнеса.',
@@ -501,11 +521,15 @@ export const initialEducation: Education[] = [
   },
   {
     id: 'edu-2',
-    institution: L('Termez State University', 'Термезский государственный университет', 'Termiz davlat universiteti'),
-    degree: L('Bachelor Degree', 'Бакалавр', 'Bakalavr darajasi'),
-    field: L('Economics & Finance', 'Экономика и финансы', 'Iqtisodiyot va moliya'),
-    startDate: '2015',
-    endDate: '2019',
+    institution: L('Termez State University', 'Термезский государственный университет', 'Termiz Davlat Universiteti'),
+    degree: L(
+      'Student, Faculty of Economics and Tourism',
+      'Студент факультета экономики и туризма',
+      'Iqtisodiyot va turizm fakulteti talabasi'
+    ),
+    field: L('', '', ''),
+    startDate: '2015-09',
+    endDate: '2019-06',
     description: L(
       'Foundation in economic theory, accounting, statistical analysis, and banking operations.',
       'Фундаментальная подготовка по экономической теории, бухучету, статистике и банковскому делу.',
@@ -519,8 +543,8 @@ export const initialEducation: Education[] = [
     institution: L('Qadam Education', 'Qadam Education', 'Qadam Education'),
     degree: L('Professional Qualification Course', 'Профессиональный курс переподготовки', 'Kasbiy malaka oshirish kursi'),
     field: L('Data Analytics (Excel, SQL, Power BI, Python)', 'Аналитика данных (Excel, SQL, Power BI, Python)', 'Ma’lumotlar tahlili (Excel, SQL, Power BI, Python)'),
-    startDate: '2025',
-    endDate: '2026',
+    startDate: '2026-06',
+    endDate: '2026-12',
     description: L(
       'In-depth practical training in modern business intelligence, exploratory data analysis, and dashboard architecture.',
       'Интенсивная практическая программа по BI-аналитике, обработке больших данных и построению дашбордов.',

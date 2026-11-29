@@ -107,8 +107,8 @@ const dashboardData = {
     { label: { en: 'Air Astana', ru: 'Air Astana', uz: 'Air Astana' }, value: '$2.5M', height: 100, detail: { en: 'Sales shown: $2.5M', ru: 'Продажи на изображении: $2.5M', uz: 'Rasmda ko‘rsatilgan sotuv: $2.5M' } },
   ],
   'employee-kpi': [
-    { label: { en: 'Sales plan', ru: 'План продаж', uz: 'Sotuv rejasi' }, value: '72%', height: 97, detail: { en: '1,133,739 actual / 1,575,000 planned', ru: 'Факт: 1 133 739 / план: 1 575 000', uz: '1 133 739 fakt / 1 575 000 reja' } },
-    { label: { en: 'Visit plan', ru: 'План визитов', uz: 'Tashrif rejasi' }, value: '74%', height: 100, detail: { en: '10,925 actual / 14,777 planned', ru: 'Факт: 10 925 / план: 14 777', uz: '10 925 fakt / 14 777 reja' } },
+    { label: { en: 'Sales plan', ru: 'План продаж', uz: 'Sotuv rejasi' }, value: '72%', height: 97, detail: { en: 'Sales plan completion: 72%', ru: 'Выполнение плана продаж: 72%', uz: 'Sotuv rejasi bajarilishi: 72%' } },
+    { label: { en: 'Visit plan', ru: 'План визитов', uz: 'Tashrif rejasi' }, value: '74%', height: 100, detail: { en: 'Visit plan completion: 74%', ru: 'Выполнение плана визитов: 74%', uz: 'Tashrif rejasi bajarilishi: 74%' } },
   ],
 } as const;
 

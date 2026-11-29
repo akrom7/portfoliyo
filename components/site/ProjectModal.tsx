@@ -1,16 +1,187 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { animate, motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Github, Maximize2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
-import { tr } from '@/lib/i18n';
-import type { Project } from '@/lib/types';
+import { localizeChartLabel, tr } from '@/lib/i18n';
+import type { Locale, Project } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { InteractiveChart } from './InteractiveChart';
-import { ProjectBannerGraphic } from './ProjectBannerGraphic';
 import { placeholderImage } from '@/lib/placeholder';
 import { cn } from '@/lib/utils';
+
+function CountUpValue({ value }: { value: string }) {
+  const [displayValue, setDisplayValue] = useState(value);
+
+  useEffect(() => {
+    const numberPattern = /-?\d[\d,]*(?:\.\d+)?/g;
+    const matches: Array<{ token: string; index: number; target: number; decimals: number }> = [];
+    let match: RegExpExecArray | null;
+
+    while ((match = numberPattern.exec(value)) !== null) {
+      matches.push({
+        token: match[0],
+        index: match.index,
+        target: Number(match[0].replace(/,/g, '')),
+        decimals: match[0].split('.')[1]?.length ?? 0,
+      });
+    }
+
+    if (matches.length === 0) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const formatAt = (progress: number) => {
+      let output = '';
+      let cursor = 0;
+
+      for (const item of matches) {
+        output += value.slice(cursor, item.index);
+        const current = progress <= 0 ? 0 : item.target * progress;
+        output += new Intl.NumberFormat('en-US', {
+          minimumFractionDigits: item.decimals,
+          maximumFractionDigits: item.decimals,
+        }).format(progress >= 1 ? item.target : current);
+        cursor = item.index + item.token.length;
+      }
+
+      return output + value.slice(cursor);
+    };
+
+    setDisplayValue(formatAt(0));
+    const controls = animate(0, 1, {
+      duration: 1.15,
+      ease: 'easeOut',
+      onUpdate: (progress) => setDisplayValue(formatAt(progress)),
+    });
+
+    return () => controls.stop();
+  }, [value]);
+
+  return <span>{displayValue}</span>;
+}
+
+function ProjectModalDashboard({
+  project,
+  locale,
+  variant,
+}: {
+  project: Project;
+  locale: Locale;
+  variant: 'green' | 'teal' | 'indigo';
+}) {
+  const [activePoint, setActivePoint] = useState<number | null>(null);
+  const series = project.chart?.series[0];
+  const chartPoints = (project.chart?.data ?? []).flatMap((point) => {
+    const value = series ? point[series.key] : undefined;
+    return typeof value === 'number'
+      ? [{ name: localizeChartLabel(point.name, locale), value }]
+      : [];
+  });
+  const maxValue = Math.max(1, ...chartPoints.map((point) => Math.abs(point.value)));
+  const colors = {
+    green: {
+      background: 'from-[#344624] via-[#213015] to-[#131d0b]',
+      glow: 'bg-lime-300/15',
+    },
+    teal: {
+      background: 'from-[#144243] via-[#0d2a2b] to-[#061617]',
+      glow: 'bg-cyan-300/15',
+    },
+    indigo: {
+      background: 'from-[#2b1f47] via-[#1a122e] to-[#0c0817]',
+      glow: 'bg-violet-300/15',
+    },
+  }[variant];
+
+  const columnsVariants = {
+    hidden: { opacity: 1 },
+    visible: { opacity: 1, transition: { delayChildren: 0.08, staggerChildren: 0.06 } },
+  };
+  const columnVariants = {
+    hidden: { opacity: 0, y: 8 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.35 } },
+  };
+  const barVariants = {
+    hidden: { scaleY: 0, opacity: 0.35 },
+    visible: { scaleY: 1, opacity: 0.9, transition: { duration: 0.7, ease: 'easeOut' as const } },
+  };
+
+  return (
+    <div className={`relative h-full w-full overflow-hidden bg-gradient-to-br ${colors.background}`}>
+      <div className={`pointer-events-none absolute -right-10 -top-14 h-56 w-56 rounded-full blur-3xl ${colors.glow}`} />
+      <div className={`pointer-events-none absolute -bottom-24 -left-10 h-56 w-56 rounded-full blur-3xl ${colors.glow}`} />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.09] [background-image:linear-gradient(rgba(255,255,255,.55)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.55)_1px,transparent_1px)] [background-size:28px_28px]" />
+
+      {chartPoints.length > 0 && series && (
+        <motion.div
+          variants={columnsVariants}
+          initial="hidden"
+          animate="visible"
+          className="absolute inset-x-5 bottom-3 top-14 z-10 flex flex-col sm:top-16"
+        >
+          <div className="flex min-h-0 flex-1 items-end gap-1.5 border-b border-white/20 sm:gap-2">
+            {chartPoints.map((point, index) => {
+              const height = Math.max(12, (Math.abs(point.value) / maxValue) * 100);
+              const isActive = activePoint === index;
+
+              return (
+                <motion.div
+                  key={`${point.name}-${index}`}
+                  variants={columnVariants}
+                  className="relative flex h-full min-w-0 flex-1 items-end justify-center"
+                >
+                  <motion.button
+                    type="button"
+                    variants={barVariants}
+                    style={{
+                      height: `${height}%`,
+                      transformOrigin: 'bottom',
+                      background: `linear-gradient(to top, ${series.color}, rgba(255,255,255,0.9))`,
+                      boxShadow: `0 0 18px ${series.color}55`,
+                    }}
+                    whileHover={{ y: -5, filter: 'brightness(1.25)' }}
+                    whileTap={{ scale: 0.96 }}
+                    onMouseEnter={() => setActivePoint(index)}
+                    onMouseLeave={() => setActivePoint(null)}
+                    onFocus={() => setActivePoint(index)}
+                    onBlur={() => setActivePoint(null)}
+                    onClick={() => setActivePoint(isActive ? null : index)}
+                    aria-label={`${point.name}: ${point.value} ${tr(series.label, locale)}`}
+                    aria-pressed={isActive}
+                    className="relative w-full max-w-12 rounded-t-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  >
+                    {isActive && (
+                      <motion.span
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="absolute bottom-full left-1/2 z-20 mb-1 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-slate-950/95 px-2 py-1 text-[9px] font-semibold text-white shadow-xl"
+                      >
+                        {point.name}: {point.value} {tr(series.label, locale)}
+                      </motion.span>
+                    )}
+                  </motion.button>
+                </motion.div>
+              );
+            })}
+          </div>
+          <div className="mt-1 flex h-4 gap-1.5 sm:gap-2">
+            {chartPoints.map((point, index) => (
+              <span
+                key={`${point.name}-label-${index}`}
+                className="min-w-0 flex-1 truncate text-center text-[7px] text-white/60 sm:text-[9px]"
+              >
+                {point.name}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
 
 export function ProjectModal({
   projects,
@@ -69,16 +240,16 @@ export function ProjectModal({
       : [placeholderImage(tr(project.title, locale), { w: 1200, h: 700 })];
 
   return (
-    <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 md:p-6"
+        initial={{ opacity: 0, backdropFilter: 'blur(0px)', backgroundColor: 'rgba(0,0,0,0)' }}
+        animate={{ opacity: 1, backdropFilter: 'blur(12px)', backgroundColor: 'rgba(0,0,0,0.72)' }}
+        exit={{ opacity: 0, backdropFilter: 'blur(0px)', backgroundColor: 'rgba(0,0,0,0)' }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onClose();
+        }}
       >
-        {/* Backdrop */}
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md" onClick={onClose} />
-
         {/* Modal Window Container */}
         <motion.div
           ref={dialogRef}
@@ -86,26 +257,26 @@ export function ProjectModal({
           role="dialog"
           aria-modal="true"
           aria-label={tr(project.title, locale)}
-          className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border border-border/70 bg-background shadow-2xl focus:outline-none"
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
+          data-lenis-prevent
+          onClick={(event) => event.stopPropagation()}
+          className="relative z-10 max-h-[92vh] w-full max-w-4xl touch-pan-y overflow-y-auto overscroll-contain rounded-[28px] border border-border/70 bg-background shadow-2xl focus:outline-none"
+          initial={{ opacity: 0, scale: 0.94, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: 20 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          exit={{ opacity: 0, scale: 0.95, y: 16 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Scrollable Container enclosing Banner & Content */}
-          <div className="overflow-y-auto">
-            {/* Top Showcase Graphic Banner */}
-            <div className="relative h-60 sm:h-72 w-full overflow-hidden shrink-0">
-              <ProjectBannerGraphic
-                variant={bannerVariant}
-                dashboard={project.id === 'project-aviatickets' ? 'aviatickets' : project.id === 'project-employee-kpi' ? 'employee-kpi' : undefined}
-                imageURL={project.id === 'project-credit-portfolio' ? project.coverURL : undefined}
-                className="h-full w-full"
-              />
+          {/* Top Showcase Graphic Banner */}
+          <div className="relative h-60 w-full shrink-0 overflow-hidden sm:h-72">
+            <ProjectModalDashboard project={project} locale={locale} variant={bannerVariant} />
 
               {/* Floating Meta Pills on Banner */}
-              <div className="absolute left-5 top-5 z-20 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-black/40 border border-white/20 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.08 }}
+                className="absolute left-5 top-5 z-20 flex flex-wrap items-center gap-2"
+              >
+                <span className="rounded-full border border-white/20 bg-black/40 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
                   {categoryLabel}
                 </span>
                 {project.date && (
@@ -113,7 +284,7 @@ export function ProjectModal({
                     {project.date.slice(0, 7)}
                   </span>
                 )}
-              </div>
+              </motion.div>
 
               {/* Top-Right Action Controls (Nav, GitHub, Close) */}
               <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
@@ -147,20 +318,26 @@ export function ProjectModal({
                   </a>
                 )}
 
-                <button
+                <motion.button
                   onClick={onClose}
                   aria-label={t('projects.close')}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-md hover:bg-black/80 hover:scale-105 transition-all shadow-md"
+                  whileHover={{ rotate: 90, scale: 1.05 }}
+                  whileTap={{ scale: 0.94 }}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white shadow-md backdrop-blur-md hover:bg-black/80"
                 >
                   <X className="h-4.5 w-4.5" />
-                </button>
+                </motion.button>
               </div>
-            </div>
+          </div>
 
-            {/* Modal Body Content */}
-            <div className="px-6 py-8 sm:px-10 space-y-8">
+          {/* Modal Body Content */}
+          <div className="space-y-8 px-6 py-8 sm:px-10">
               {/* Title & Summary */}
-              <div>
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.12 }}
+              >
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground">
                   {tr(project.title, locale)}
                 </h2>
@@ -170,9 +347,12 @@ export function ProjectModal({
 
                 {/* Tool Badges */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  {project.tools.map((tool) => (
-                    <span
+                  {project.tools.map((tool, toolIndex) => (
+                    <motion.span
                       key={tool}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.2 + toolIndex * 0.08 }}
                       className={cn(
                         'rounded-full px-3.5 py-1 text-xs font-semibold border transition-colors',
                         tool === 'powerbi'
@@ -185,65 +365,87 @@ export function ProjectModal({
                       )}
                     >
                       {t(`toolNames.${tool}`)}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
 
               {/* TWO-COLUMN LAYOUT: Left (Problem / Approach / Results) vs Right (Results KPI Cards) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Column: Problem, Approach, Results */}
                 <div className="lg:col-span-7 space-y-6">
                   {project.problem && (
-                    <div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.2 }}
+                    >
                       <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase mb-2">
                         {t('projects.problem')}
                       </h4>
                       <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                         {tr(project.problem, locale)}
                       </p>
-                    </div>
+                    </motion.div>
                   )}
 
                   {project.approach && (
-                    <div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.28 }}
+                    >
                       <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 mb-2">
                         {t('projects.approach')}
                       </h4>
                       <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                         {tr(project.approach, locale)}
                       </p>
-                    </div>
+                    </motion.div>
                   )}
 
                   {project.results && (
-                    <div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.36 }}
+                    >
                       <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 mb-2">
                         {t('projects.metrics')}
                       </h4>
                       <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                         {tr(project.results, locale)}
                       </p>
-                    </div>
+                    </motion.div>
                   )}
                 </div>
 
                 {/* Right Column: Results Heading + 3 KPI Cards */}
                 <div className="lg:col-span-5 space-y-4">
-                  <h4 className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
+                  <motion.h4
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.2 }}
+                    className="font-display text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase"
+                  >
                     {t('projects.metrics')}
-                  </h4>
+                  </motion.h4>
 
                   {project.metrics?.map((m, i) => (
                     <motion.div
                       key={i}
                       initial={{ opacity: 0, y: 14 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, delay: 0.12 + i * 0.08 }}
-                      className="rounded-2xl border border-border/80 bg-slate-50/70 dark:bg-card/60 p-5 sm:p-6 shadow-sm hover:border-teal-600/40 hover:shadow-md transition-all"
+                      transition={{ duration: 0.35, delay: 0.3 + i * 0.08 }}
+                      whileHover={{
+                        y: -4,
+                        borderColor: 'rgba(13, 148, 136, 0.5)',
+                        boxShadow: '0 20px 36px -24px rgba(13, 148, 136, 0.55)',
+                      }}
+                      className="rounded-2xl border border-border/80 bg-slate-50/70 p-5 shadow-sm transition-colors dark:bg-card/60 sm:p-6"
                     >
                       <div className="font-display text-3xl sm:text-4xl font-black tracking-tight text-teal-900 dark:text-teal-300">
-                        {m.value}
+                        <CountUpValue value={m.value} />
                       </div>
                       <div className="mt-2 text-sm font-semibold text-foreground">
                         {tr(m.label, locale)}
@@ -260,13 +462,23 @@ export function ProjectModal({
 
               {/* INTERACTIVE EXPLORE THE DATA CHART SECTION */}
               {project.chart && (
-                <div className="pt-2 border-t">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.44 }}
+                  className="border-t pt-2"
+                >
                   <InteractiveChart chart={project.chart} />
-                </div>
+                </motion.div>
               )}
 
               {/* BOTTOM GALLERY SECTION */}
-              <div className="pt-2 border-t space-y-4">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.52 }}
+                className="space-y-4 border-t pt-2"
+              >
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="font-display text-base font-bold text-foreground">{t('projects.gallery')}</h4>
@@ -321,8 +533,7 @@ export function ProjectModal({
                     ))}
                   </div>
                 )}
-              </div>
-            </div>
+              </motion.div>
           </div>
         </motion.div>
 
@@ -356,6 +567,5 @@ export function ProjectModal({
           )}
         </AnimatePresence>
       </motion.div>
-    </AnimatePresence>
   );
 }

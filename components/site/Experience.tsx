@@ -2,17 +2,30 @@
 
 import { useI18n } from '@/lib/i18n-context';
 import { useExperience } from '@/lib/hooks';
-import { tr, trArray } from '@/lib/i18n';
+import { applyUzbekOrthography, tr, trArray } from '@/lib/i18n';
 import { Container, Reveal, SectionHeading } from './primitives';
 import { Badge } from '@/components/ui/badge';
 
 function fmtDate(d: string, locale: string, present: string) {
   if (!d) return present;
+  if (locale === 'uz') {
+    const [year, month] = d.split('-');
+    return month ? `${month}.${year}` : year;
+  }
   try {
     return new Date(d).toLocaleDateString(locale === 'en' ? 'en-US' : locale === 'ru' ? 'ru-RU' : 'uz-UZ', { year: 'numeric', month: 'short' });
   } catch {
     return d;
   }
+}
+
+function fmtDateRange(startDate: string, endDate: string, locale: string, present: string) {
+  const start = fmtDate(startDate, locale, '');
+  if (locale === 'uz') {
+    const range = endDate ? `${start}-${fmtDate(endDate, locale, '')} yy.` : `${start}- hozirgacha`;
+    return applyUzbekOrthography(range);
+  }
+  return `${start} — ${fmtDate(endDate, locale, present)}`;
 }
 
 export function Experience() {
@@ -34,7 +47,7 @@ export function Experience() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-lg font-semibold">{tr(e.role, locale)}</h3>
                     <Badge variant="outline">
-                      {fmtDate(e.startDate, locale, '')} — {fmtDate(e.endDate, locale, t('experience.present'))}
+                      {fmtDateRange(e.startDate, e.endDate, locale, t('experience.present'))}
                     </Badge>
                   </div>
                   <p className="mt-1 text-sm font-medium text-accent">{tr(e.company, locale)}</p>

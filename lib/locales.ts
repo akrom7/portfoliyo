@@ -3,6 +3,7 @@ import en from '../locales/en.json';
 import ru from '../locales/ru.json';
 import uz from '../locales/uz.json';
 import type { Locale } from './types';
+import { applyUzbekOrthography } from './i18n';
 
 const dicts: Record<Locale, Record<string, unknown>> = {
   en: en as Record<string, unknown>,
@@ -24,7 +25,9 @@ export function translate(locale: Locale, key: string): string {
       break;
     }
   }
-  if (typeof cur === 'string') return cur;
+  if (typeof cur === 'string') {
+    return locale === 'uz' ? applyUzbekOrthography(cur) : cur;
+  }
   // try English fallback
   let fb: unknown = dicts.en;
   for (const p of parts) {

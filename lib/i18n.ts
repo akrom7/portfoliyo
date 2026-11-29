@@ -2,6 +2,14 @@
 
 import type { LocalizedField, Locale } from './types';
 
+export function applyUzbekOrthography(text: string): string {
+  return text
+    .replace(/[Oo][\u02BB\u02BC\u2018\u2019']/g, (match) => match[0] === 'O' ? 'Ö' : 'ö')
+    .replace(/[Gg][\u02BB\u02BC\u2018\u2019']/g, (match) => match[0] === 'G' ? 'Ğ' : 'ğ')
+    .replace(/Sh|sh/g, (match) => match === 'Sh' ? 'Ş' : 'ş')
+    .replace(/Ch|ch/g, (match) => match === 'Ch' ? 'Ç' : 'ç');
+}
+
 const chartLabels: Record<string, LocalizedField> = {
   Янв: { en: 'Jan', ru: 'Янв', uz: 'Yan' },
   Фев: { en: 'Feb', ru: 'Фев', uz: 'Fev' },
@@ -24,7 +32,9 @@ export function tr(field: LocalizedField | undefined, locale: Locale): string {
   if (!field) return '';
   if (locale === 'en') return field.en ?? '';
   const v = field[locale];
-  if (v && v.trim().length > 0) return v;
+  if (v && v.trim().length > 0) {
+    return locale === 'uz' ? applyUzbekOrthography(v) : v;
+  }
   return field.en ?? ''; // fallback
 }
 

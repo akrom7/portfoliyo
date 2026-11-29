@@ -145,31 +145,43 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
             </div>
 
             {/* Chart type icons */}
-            <div className="flex items-center gap-1 rounded-lg border bg-muted/30 p-1">
-              <button
+            <div className="flex items-center gap-1 rounded-full border bg-muted/40 p-1 shadow-inner">
+              <motion.button
                 onClick={() => setType('bar')}
                 title={t('projects.charts.barChart')}
                 aria-label={t('projects.charts.barChart')}
-                className={cn('rounded p-1 text-xs transition-colors', type === 'bar' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+                aria-pressed={type === 'bar'}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.94 }}
+                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'bar' ? 'text-teal-700 dark:text-teal-300' : 'text-muted-foreground hover:text-foreground')}
               >
-                <BarChart3 className="h-4 w-4" />
-              </button>
-              <button
+                {type === 'bar' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-background shadow-md" />}
+                <BarChart3 className="relative z-10 h-4 w-4" />
+              </motion.button>
+              <motion.button
                 onClick={() => setType('line')}
                 title={t('projects.charts.lineChart')}
                 aria-label={t('projects.charts.lineChart')}
-                className={cn('rounded p-1 text-xs transition-colors', type === 'line' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+                aria-pressed={type === 'line'}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.94 }}
+                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'line' ? 'text-teal-700 dark:text-teal-300' : 'text-muted-foreground hover:text-foreground')}
               >
-                <LineIcon className="h-4 w-4" />
-              </button>
-              <button
+                {type === 'line' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-background shadow-md" />}
+                <LineIcon className="relative z-10 h-4 w-4" />
+              </motion.button>
+              <motion.button
                 onClick={() => setType('area')}
                 title={t('projects.charts.areaChart')}
                 aria-label={t('projects.charts.areaChart')}
-                className={cn('rounded p-1 text-xs transition-colors', type === 'area' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+                aria-pressed={type === 'area'}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.94 }}
+                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'area' ? 'text-teal-700 dark:text-teal-300' : 'text-muted-foreground hover:text-foreground')}
               >
-                <AreaIcon className="h-4 w-4" />
-              </button>
+                {type === 'area' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-background shadow-md" />}
+                <AreaIcon className="relative z-10 h-4 w-4" />
+              </motion.button>
             </div>
           </div>
 
@@ -186,8 +198,8 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 <BarChart {...common}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip content={<CustomTooltip />} />
+                  <YAxis domain={[0, 'auto']} stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={false} content={<CustomTooltip />} />
                   {activeSeries.map((s) => (
                     <Bar
                       key={s.key}
@@ -195,6 +207,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                       name={tr(s.label, locale)}
                       fill={s.color}
                       radius={[6, 6, 0, 0]}
+                      activeBar={false}
                       animationDuration={700}
                     />
                   ))}
@@ -203,8 +216,8 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 <LineChart {...common}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip content={<CustomTooltip />} />
+                  <YAxis domain={[0, 'auto']} stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={false} content={<CustomTooltip />} />
                   {activeSeries.map((s) => (
                     <Line
                       key={s.key}
@@ -223,8 +236,8 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 <AreaChart {...common}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip content={<CustomTooltip />} />
+                  <YAxis domain={[0, 'auto']} stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={false} content={<CustomTooltip />} />
                   {activeSeries.map((s) => (
                     <Area
                       key={s.key}
