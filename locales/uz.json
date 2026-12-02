@@ -99,9 +99,10 @@
     "dashboardPreview": "Dashboard ko‘rinishi",
     "exploreData": "Ma'lumotlarni ko‘rish",
     "openProjectDetails": "Loyiha tafsilotlarini ochish",
-    "galleryDescription": "Dashboardning to‘liq ko‘rinishi va skrinshotlari",
+    "galleryDescription": "Dashboardning to‘liq ko'rinishi va skrinshotlari",
     "enlarge": "Kattalashtirish",
     "openFullscreen": "To‘liq ekranda ochish",
+    "zoomControls": "Rasm kattaligini boshqarish",
     "charts": {
       "subtitle": "2025-yilgi oylik dinamika, mahsulotlar va hududlar",
       "monthly": "Oylik dinamika",

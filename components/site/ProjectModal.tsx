@@ -201,6 +201,7 @@ export function ProjectModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [isImageZoomed, setIsImageZoomed] = useState(false);
+  const [imageZoom, setImageZoom] = useState(1);
 
   const bannerVariant = index === 0 ? 'green' : index === 1 ? 'teal' : 'indigo';
   const categoryLabel = project?.domains[0] ? t(`domainNames.${project.domains[0]}`) : t('projects.analytics');
@@ -307,15 +308,21 @@ export function ProjectModal({
                 </div>
 
                 {project.githubURL && (
-                  <a
+                  <motion.a
                     href={project.githubURL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-black/60 hover:scale-105 transition-all shadow-md"
-                    aria-label={t('contact.github')}
+                    whileHover={{ scale: 1.08, color: '#5eead4', backgroundColor: 'rgba(0,0,0,0.65)' }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.16, ease: 'easeOut', delay: 0 }}
+                    className="group relative flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white shadow-md backdrop-blur-md"
+                    aria-label="GitHub"
                   >
                     <Github className="h-4 w-4" />
-                  </a>
+                    <span className="pointer-events-none absolute right-0 top-full mt-2 translate-y-1 whitespace-nowrap rounded-md border border-white/15 bg-slate-950/95 px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                      GitHub
+                    </span>
+                  </motion.a>
                 )}
 
                 <motion.button
@@ -438,11 +445,13 @@ export function ProjectModal({
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: 0.3 + i * 0.08 }}
                       whileHover={{
-                        y: -4,
-                        borderColor: 'rgba(13, 148, 136, 0.5)',
-                        boxShadow: '0 20px 36px -24px rgba(13, 148, 136, 0.55)',
+                        y: -3,
+                        borderColor: 'rgba(13, 148, 136, 0.38)',
+                        boxShadow: '0 10px 20px -15px rgba(13, 148, 136, 0.45)',
+                        transition: { duration: 0.18, ease: 'easeOut', delay: 0 },
                       }}
-                      className="rounded-2xl border border-border/80 bg-slate-50/70 p-5 shadow-sm transition-colors dark:bg-card/60 sm:p-6"
+                      whileTap={{ scale: 0.995 }}
+                      className="rounded-2xl border border-[#dfe8e3] bg-[#f5f8f6] p-5 shadow-sm dark:border-border/80 dark:bg-card/60 sm:p-6"
                     >
                       <div className="font-display text-3xl sm:text-4xl font-black tracking-tight text-teal-900 dark:text-teal-300">
                         <CountUpValue value={m.value} />
@@ -457,6 +466,25 @@ export function ProjectModal({
                       )}
                     </motion.div>
                   ))}
+
+                  {project.githubURL && (
+                    <motion.a
+                      href={project.githubURL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{
+                        y: -3,
+                        borderColor: 'rgba(13, 148, 136, 0.38)',
+                        boxShadow: '0 10px 20px -15px rgba(13, 148, 136, 0.45)',
+                      }}
+                      whileTap={{ scale: 0.99 }}
+                      transition={{ duration: 0.16, ease: 'easeOut', delay: 0 }}
+                      className="flex w-full items-center gap-2.5 rounded-2xl border border-[#dfe8e3] bg-[#f5f8f6] px-4 py-3 text-sm font-medium text-foreground shadow-sm dark:border-border/80 dark:bg-card/60"
+                    >
+                      <Github className="h-4 w-4" />
+                      <span>GitHub</span>
+                    </motion.a>
+                  )}
                 </div>
               </div>
 
@@ -488,7 +516,10 @@ export function ProjectModal({
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setIsImageZoomed(true)}
+                      onClick={() => {
+                        setImageZoom(1);
+                        setIsImageZoomed(true);
+                      }}
                       className="text-xs gap-1.5 rounded-full"
                     >
                       <Maximize2 className="h-3.5 w-3.5" /> {t('projects.enlarge')}
@@ -499,7 +530,10 @@ export function ProjectModal({
                 {/* Main Gallery Showcase Frame */}
                 <div
                   className="group relative cursor-pointer overflow-hidden rounded-2xl border bg-card shadow-md transition-all hover:shadow-xl"
-                  onClick={() => setIsImageZoomed(true)}
+                  onClick={() => {
+                    setImageZoom(1);
+                    setIsImageZoomed(true);
+                  }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -508,10 +542,8 @@ export function ProjectModal({
                     className="w-full max-h-[520px] object-contain bg-slate-950/5 transition-transform duration-500 group-hover:scale-[1.01]"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="rounded-full bg-background/90 px-4 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur-sm flex items-center gap-1.5">
-                      <Maximize2 className="h-3.5 w-3.5" /> {t('projects.openFullscreen')}
-                    </span>
+                  <div className="pointer-events-none absolute bottom-3 right-3 translate-y-1 rounded-full border border-white/30 bg-slate-950/65 p-2 text-white opacity-0 shadow-md backdrop-blur-sm transition duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                    <Maximize2 className="h-4 w-4" />
                   </div>
                 </div>
 
@@ -521,7 +553,10 @@ export function ProjectModal({
                     {gallery.map((g, i) => (
                       <button
                         key={i}
-                        onClick={() => setActiveImage(i)}
+                        onClick={() => {
+                          setActiveImage(i);
+                          setImageZoom(1);
+                        }}
                         className={cn(
                           'h-16 w-24 overflow-hidden rounded-xl border-2 transition-all',
                           i === activeImage ? 'border-teal-600 shadow-sm scale-105' : 'border-transparent opacity-60 hover:opacity-100'
@@ -541,12 +576,33 @@ export function ProjectModal({
         <AnimatePresence>
           {isImageZoomed && (
             <motion.div
-              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+              className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-black/90 p-4 backdrop-blur-md"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsImageZoomed(false)}
             >
+              <div
+                className="absolute left-1/2 top-5 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/50 p-1 backdrop-blur-md"
+                onClick={(event) => event.stopPropagation()}
+                role="group"
+                aria-label={t('projects.zoomControls')}
+              >
+                {[1, 1.5, 2].map((zoom) => (
+                  <button
+                    key={zoom}
+                    type="button"
+                    onClick={() => setImageZoom(zoom)}
+                    aria-pressed={imageZoom === zoom}
+                    className={cn(
+                      'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
+                      imageZoom === zoom ? 'bg-white text-slate-900' : 'text-white/80 hover:bg-white/15 hover:text-white'
+                    )}
+                  >
+                    {zoom}x
+                  </button>
+                ))}
+              </div>
               <button
                 onClick={() => setIsImageZoomed(false)}
                 className="absolute top-5 right-5 rounded-full bg-white/20 p-2.5 text-white hover:bg-white/30 transition-colors"
@@ -556,12 +612,21 @@ export function ProjectModal({
               </button>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <motion.img
+                key={`${activeImage}-${imageZoom}`}
                 src={gallery[activeImage]}
-                alt=""
-                className="max-h-[90vh] max-w-[95vw] rounded-2xl object-contain shadow-2xl"
+                alt={tr(project.title, locale)}
+                drag={imageZoom > 1}
+                dragMomentum={false}
+                dragElastic={0.08}
+                onClick={(event) => event.stopPropagation()}
+                className={cn(
+                  'max-h-[85vh] max-w-[95vw] rounded-2xl object-contain shadow-2xl',
+                  imageZoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
+                )}
                 initial={{ scale: 0.9 }}
-                animate={{ scale: 1 }}
+                animate={{ scale: imageZoom }}
                 exit={{ scale: 0.9 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
               />
             </motion.div>
           )}

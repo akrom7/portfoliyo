@@ -145,7 +145,7 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
             </div>
 
             {/* Chart type icons */}
-            <div className="flex items-center gap-1 rounded-full border bg-muted/40 p-1 shadow-inner">
+            <div className="flex items-center gap-1 rounded-full border border-emerald-900/10 bg-[#edf3ef] p-1 shadow-inner dark:border-white/10 dark:bg-muted/50">
               <motion.button
                 onClick={() => setType('bar')}
                 title={t('projects.charts.barChart')}
@@ -153,9 +153,9 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 aria-pressed={type === 'bar'}
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'bar' ? 'text-teal-700 dark:text-teal-300' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'bar' ? 'text-emerald-700 dark:text-emerald-300' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
               >
-                {type === 'bar' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-background shadow-md" />}
+                {type === 'bar' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-white" />}
                 <BarChart3 className="relative z-10 h-4 w-4" />
               </motion.button>
               <motion.button
@@ -165,9 +165,9 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 aria-pressed={type === 'line'}
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'line' ? 'text-teal-700 dark:text-teal-300' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'line' ? 'text-emerald-700 dark:text-emerald-300' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
               >
-                {type === 'line' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-background shadow-md" />}
+                {type === 'line' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-white" />}
                 <LineIcon className="relative z-10 h-4 w-4" />
               </motion.button>
               <motion.button
@@ -177,9 +177,9 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 aria-pressed={type === 'area'}
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'area' ? 'text-teal-700 dark:text-teal-300' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'area' ? 'text-emerald-700 dark:text-emerald-300' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
               >
-                {type === 'area' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-background shadow-md" />}
+                {type === 'area' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-white" />}
                 <AreaIcon className="relative z-10 h-4 w-4" />
               </motion.button>
             </div>

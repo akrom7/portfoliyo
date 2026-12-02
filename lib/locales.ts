@@ -26,6 +26,7 @@ export function translate(locale: Locale, key: string): string {
     }
   }
   if (typeof cur === 'string') {
+    if (locale === 'uz' && key === 'projects.galleryDescription') return cur;
     return locale === 'uz' ? applyUzbekOrthography(cur) : cur;
   }
   // try English fallback

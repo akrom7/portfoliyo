@@ -1,0 +1,1 @@
+cd "D:\A K R O M\portfolito-web-site-main"; npm run dev
