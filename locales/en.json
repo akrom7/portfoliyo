@@ -49,10 +49,13 @@
   "skills": {
     "title": "Skills",
     "subtitle": "Choose a field to explore the skills and tools I use.",
+    "allSkills": "All Skills",
     "dataAnalytics": "Data Analytics",
     "finance": "Finance",
+    "personalSkills": "Soft Skills",
     "dataHeading": "Data Analytics & BI Skills",
     "financeHeading": "Finance, Credit & Operations Skills",
+    "softHeading": "Soft Skills",
     "softSkills": "Soft skills",
     "categories": {
       "all": "All",

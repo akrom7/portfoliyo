@@ -48,7 +48,7 @@ export function AnimatedNumber({
   const digits = String(Math.floor(Math.abs(value)));
 
   return (
-    <span ref={ref} className={cn('inline-flex tabular-nums', className)} aria-label={`${value}${suffix}`}>
+    <span ref={ref} className={cn('inline-flex items-baseline gap-0.5 tabular-nums', className, 'leading-none')} aria-label={`${value}${suffix}`}>
       {digits.split('').map((digit, index) => {
         const place = digits.length - index - 1;
         const steps = Math.floor(Math.abs(value) / 10 ** place);
@@ -76,7 +76,7 @@ export function AnimatedNumber({
           </span>
         );
       })}
-      {suffix && <span aria-hidden="true">{suffix}</span>}
+      {suffix && <span className="leading-none" aria-hidden="true">{suffix}</span>}
     </span>
   );
 }

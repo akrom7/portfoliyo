@@ -143,7 +143,7 @@ export const initialSkills: Skill[] = [
   },
   {
     id: 'skill-11',
-    name: L('IABS & Banking Operations', 'АИБС и банковские операции', 'IABS va bank operatsiyalari'),
+    name: L('IABS & Banking Operations', 'АИБС и банковские операции', 'iABS va bank operatsiyalari'),
     category: 'finance',
     icon: '🏛️',
     proficiency: 88,
@@ -184,6 +184,8 @@ export const initialSoftSkills: LocalizedField[] = [
   L('Executive & Cross-Functional Communication', 'Коммуникация с руководством и смежными отделами', 'Rahbariyat va bo‘limlararo muloqot'),
   L('Ownership & Result Orientation', 'Ответственность и ориентация на результат', 'Mas’uliyat va natijaga yo‘naltirilganlik'),
   L('Analytical Problem Solving', 'Аналитическое решение проблем', 'Muammolarni tahliliy hal qilish'),
+  L('Operational Management & Process Alignment', 'Операционное управление и организация процессов', 'Operatsion başqaruv va jarayonlarni tartiblaş'),
+  L('Decision Making & Adaptability', 'Принятие решений и адаптивность', 'Qaror qabul qiliş va moslaşuvçanlik'),
 ];
 
 export const initialProjects: Project[] = [

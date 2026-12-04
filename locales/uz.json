@@ -49,10 +49,13 @@
   "skills": {
     "title": "Ko'nikmalar",
     "subtitle": "Ko‘nikma va vositalarni ko‘rish uchun yo‘nalishni tanlang.",
+    "allSkills": "Barcha ko‘nikmalar",
     "dataAnalytics": "Ma'lumotlar tahlili",
     "finance": "Moliya",
+    "personalSkills": "Shaxsiy ko‘nikmalar",
     "dataHeading": "Ma'lumotlar tahlili va BI ko‘nikmalari",
     "financeHeading": "Moliya, kredit va operatsiyalar",
+    "softHeading": "Shaxsiy ko‘nikmalar",
     "softSkills": "Shaxsiy ko‘nikmalar",
     "categories": {
       "all": "Barchasi",

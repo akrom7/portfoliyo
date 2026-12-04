@@ -5,105 +5,181 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n-context';
 import { tr } from '@/lib/i18n';
 import { initialSkills, initialSoftSkills } from '@/lib/initial-data';
+import type { Locale, Skill } from '@/lib/types';
 import { AnimatedNumber, Container, Reveal, SectionHeading } from './primitives';
 import { cn } from '@/lib/utils';
 
-type SkillTrack = 'data' | 'finance';
+type SkillFilter = 'all' | 'data' | 'finance' | 'soft';
+type SkillSection = Exclude<SkillFilter, 'all'>;
 
-function Bar({ value, delay }: { value: number; delay: number }) {
+const sectionKeys: SkillSection[] = ['data', 'finance', 'soft'];
+
+function SkillCard({ skill, index, locale }: { skill: Skill; index: number; locale: Locale }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-      <motion.div
-        className="h-full rounded-full bg-accent"
-        initial={{ width: 0 }}
-        whileInView={{ width: `${value}%` }}
-        viewport={{ once: false }}
-        transition={{ duration: 1, delay, ease: [0.22, 1, 0.36, 1] }}
-      />
-    </div>
+    <motion.article
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15), ease: 'easeOut' }}
+      className="flex h-full min-h-32 flex-col justify-between rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:border-accent/40 hover:shadow-md"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-2.5">
+          {skill.icon && <span className="shrink-0 text-xl leading-6">{skill.icon}</span>}
+          <span className="min-w-0 text-sm font-semibold leading-5 text-foreground sm:text-base">
+            {tr(skill.name, locale)}
+          </span>
+        </div>
+        <AnimatedNumber
+          value={skill.proficiency}
+          suffix="%"
+          className="shrink-0 gap-0.5 whitespace-nowrap text-sm font-semibold text-accent"
+        />
+      </div>
+
+      <div className="mt-auto pt-5">
+        <div
+          className="h-2 w-full overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-label={tr(skill.name, locale)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={skill.proficiency}
+        >
+          <motion.div
+            className="h-full rounded-full bg-accent"
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.proficiency}%` }}
+            viewport={{ once: false, amount: 0.5 }}
+            transition={{ duration: 0.85, delay: Math.min(index * 0.035, 0.25), ease: [0.22, 1, 0.36, 1] }}
+          />
+        </div>
+      </div>
+    </motion.article>
   );
 }
 
 export function Skills() {
   const { t, locale } = useI18n();
-  const [active, setActive] = useState<SkillTrack>('data');
-  const filtered = initialSkills
-    .filter((skill) => skill.published && (active === 'finance' ? skill.category === 'finance' : skill.category !== 'finance'))
+  const [active, setActive] = useState<SkillFilter>('all');
+  const skills = initialSkills
+    .filter((skill) => skill.published)
     .sort((a, b) => a.order - b.order);
+
+  const sections: Record<SkillSection, { title: string; label: string; skills: Skill[] }> = {
+    data: {
+      title: 'skills.dataHeading',
+      label: 'skills.dataAnalytics',
+      skills: skills.filter((skill) => skill.category !== 'finance' && skill.category !== 'soft'),
+    },
+    finance: {
+      title: 'skills.financeHeading',
+      label: 'skills.finance',
+      skills: skills.filter((skill) => skill.category === 'finance'),
+    },
+    soft: {
+      title: 'skills.softHeading',
+      label: 'skills.personalSkills',
+      skills: [],
+    },
+  };
+  const visibleSections = active === 'all' ? sectionKeys : [active];
+  const filters: { key: SkillFilter; label: string }[] = [
+    { key: 'all', label: t('skills.allSkills') },
+    { key: 'data', label: t('skills.dataAnalytics') },
+    { key: 'finance', label: t('skills.finance') },
+    { key: 'soft', label: t('skills.personalSkills') },
+  ];
 
   return (
     <section id="skills" className="bg-muted/20 py-20">
       <Container>
         <SectionHeading eyebrow={t('nav.skills')} title={t('skills.title')} subtitle={t('skills.subtitle')} />
         <Reveal>
-          <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label={t('skills.title')}>
-            {([
-              { key: 'data', label: t('skills.dataAnalytics') },
-              { key: 'finance', label: t('skills.finance') },
-            ] as const).map((tab) => (
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label={t('skills.title')}>
+            {filters.map((filter) => (
               <button
-                key={tab.key}
+                key={filter.key}
                 type="button"
-                role="tab"
-                aria-selected={active === tab.key}
-                onClick={() => setActive(tab.key)}
+                aria-pressed={active === filter.key}
+                onClick={() => setActive(filter.key)}
                 className={cn(
                   'rounded-full border px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
-                  active === tab.key
+                  active === filter.key
                     ? 'border-accent bg-accent text-accent-foreground'
                     : 'border-border bg-background text-muted-foreground hover:border-accent/50 hover:text-foreground'
                 )}
               >
-                {tab.label}
+                {filter.label}
               </button>
             ))}
           </div>
         </Reveal>
 
-        <h3 className="mb-4 font-display text-xl font-bold">
-          {t(active === 'finance' ? 'skills.financeHeading' : 'skills.dataHeading')}
-        </h3>
-        <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((skill, index) => (
-              <motion.div
-                key={skill.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25, delay: index * 0.03 }}
-                className="rounded-xl border bg-card p-5"
-              >
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-2">
-                    {skill.icon && <span className="text-xl">{skill.icon}</span>}
-                    <span className="font-medium">{tr(skill.name, locale)}</span>
-                  </div>
-                  <AnimatedNumber
-                    value={skill.proficiency}
-                    suffix="%"
-                    className="shrink-0 text-sm font-semibold text-accent"
-                  />
-                </div>
-                <Bar value={skill.proficiency} delay={index * 0.05} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="space-y-8">
+          <AnimatePresence mode="sync" initial={false}>
+            {visibleSections.map((sectionKey, sectionIndex) => {
+              const section = sections[sectionKey];
 
-        {active === 'finance' && (
-          <div className="mt-8">
-            <h4 className="mb-3 font-display text-lg font-semibold">{t('skills.softSkills')}</h4>
-            <div className="flex flex-wrap gap-2">
-              {initialSoftSkills.map((skill) => (
-                <span key={skill.en} className="rounded-full border bg-card px-4 py-2 text-sm font-medium">
-                  {tr(skill, locale)}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
+              return (
+                <motion.section
+                  key={sectionKey}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                  aria-labelledby={`skills-${sectionKey}-heading`}
+                >
+                  {active === 'all' && sectionIndex > 0 && (
+                    <div className="mb-7 flex items-center gap-3" aria-hidden="true">
+                      <span className="h-px flex-1 bg-border" />
+                      <span className="rounded-full border border-border bg-background px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        {t(section.label)}
+                      </span>
+                      <span className="h-px flex-1 bg-border" />
+                    </div>
+                  )}
+
+                  <div className="mb-4 flex flex-wrap items-center gap-3">
+                    <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+                      {t(section.label)}
+                    </span>
+                    <h3
+                      id={`skills-${sectionKey}-heading`}
+                      className="font-display text-xl font-bold text-foreground"
+                    >
+                      {t(section.title)}
+                    </h3>
+                  </div>
+
+                  {sectionKey === 'soft' ? (
+                    <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {initialSoftSkills.map((skill, index) => (
+                        <motion.article
+                          key={skill.en}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15), ease: 'easeOut' }}
+                          className="flex h-full min-h-32 items-start gap-2.5 rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:border-accent/40 hover:shadow-md"
+                        >
+                          <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
+                          <span className="text-sm font-semibold leading-5 text-foreground sm:text-base">
+                            {tr(skill, locale)}
+                          </span>
+                        </motion.article>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {section.skills.map((skill, index) => (
+                        <SkillCard key={skill.id} skill={skill} index={index} locale={locale} />
+                      ))}
+                    </div>
+                  )}
+                </motion.section>
+              );
+            })}
+          </AnimatePresence>
+        </div>
       </Container>
     </section>
   );

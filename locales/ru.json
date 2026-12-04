@@ -49,10 +49,13 @@
   "skills": {
     "title": "Навыки",
     "subtitle": "Выберите направление, чтобы посмотреть навыки и инструменты.",
+    "allSkills": "Все навыки",
     "dataAnalytics": "Аналитика данных",
     "finance": "Финансы",
+    "personalSkills": "Гибкие навыки",
     "dataHeading": "Навыки аналитики данных и BI",
     "financeHeading": "Финансы, кредитование и операции",
+    "softHeading": "Гибкие навыки",
     "softSkills": "Гибкие навыки",
     "categories": {
       "all": "Все",
