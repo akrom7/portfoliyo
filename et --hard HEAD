@@ -1,0 +1,20 @@
+[33mcommit 7deead333dd1a8cdbbf5df8d6a48b5abd690435b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: ADHAMJON ABDURAXMATOV <akromrahimovich@gmail.com>
+Date:   Sat Dec 5 22:50:04 2026 +0500
+
+    yashil tugma qo'tildi
+
+ ___npm run dev.txt               |   3 [32m+[m[31m-[m
+ components/site/About.tsx        |  18 [32m+++[m[31m---[m
+ components/site/Certificates.tsx |   6 [32m+[m[31m-[m
+ components/site/Contact.tsx      |  10 [32m++[m[31m--[m
+ components/site/Education.tsx    |   2 [32m+[m[31m-[m
+ components/site/Experience.tsx   |   2 [32m+[m[31m-[m
+ components/site/Footer.tsx       | 122 [32m+++++++++++++++++++++++++++[m[31m------------[m
+ components/site/Projects.tsx     |  14 [32m+++[m[31m--[m
+ components/site/Skills.tsx       |  20 [32m++++[m[31m---[m
+ components/site/primitives.tsx   |  45 [32m+++++++++++[m[31m----[m
+ locales/en.json                  |   3 [32m+[m[31m-[m
+ locales/ru.json                  |   5 [32m+[m[31m-[m
+ locales/uz.json                  |   5 [32m+[m[31m-[m
+ 13 files changed, 171 insertions(+), 84 deletions(-)

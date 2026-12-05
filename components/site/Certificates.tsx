@@ -160,8 +160,14 @@ export function Certificates() {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.72, delay: Math.min(index * 0.09, 0.36), ease: 'easeOut' }}
-                whileHover={{ y: -4, scale: 1.015, rotateX: 1.5, rotateY: -1 }}
-                whileTap={{ scale: 0.99 }}
+                whileHover={{
+                  y: -4,
+                  scale: 1.015,
+                  rotateX: 1.5,
+                  rotateY: -1,
+                  transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                }}
+                whileTap={{ scale: 0.99, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } }}
                 style={{ transformPerspective: 1000 }}
                 className="group relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm transition-shadow hover:shadow-xl"
               >
