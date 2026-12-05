@@ -153,7 +153,14 @@
     "title": "Sertifikatlar",
     "subtitle": "Tasdiqlangan sertifikatlar va doimiy o'rganish.",
     "verify": "Tasdiqlash",
-    "issued": "Berilgan"
+    "issued": "Berilgan",
+    "inProgress": "Jarayonda",
+    "comingSoon": "Tez kunda",
+    "openStatus": "Sertifikat holatini ko'rish",
+    "viewDocument": "Sertifikatni ko'rish",
+    "comingSoonDescription": "Sertifikat olingach, bu yerga qo'shiladi.",
+    "previous": "Oldingi sertifikat",
+    "next": "Keyingi sertifikat"
   },
   "education": {
     "title": "Ta'lim",

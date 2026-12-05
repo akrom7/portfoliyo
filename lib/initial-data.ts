@@ -561,26 +561,93 @@ export const initialCertificates: Certificate[] = [
   {
     id: 'cert-1',
     title: L(
-      'Data Analytics Professional Certification',
-      'Профессиональный сертификат по аналитике данных',
-      'Ma’lumotlar tahlili bo‘yicha professional sertifikat'
+      'Data Analytics Certificate — Coming Soon',
+      'Сертификат по аналитике данных — скоро',
+      'Ma’lumotlar tahlili sertifikati — tez kunda'
     ),
     issuer: 'Qadam Education',
-    date: '2026',
+    issuerLocalized: L('Qadam Education', 'Qadam Education', 'Qadam Education'),
+    description: L(
+      'The Data Analytics certificate is in progress and will be added after completion.',
+      'Обучение для получения сертификата по аналитике данных продолжается. Сертификат будет добавлен после завершения.',
+      'Ma’lumotlar tahlili sertifikati bo‘yicha ta’lim davom etmoqda. Sertifikat olingach, bu yerga qo‘shiladi.'
+    ),
+    date: '',
     order: 1,
     published: true,
+    comingSoon: true,
   },
   {
     id: 'cert-2',
     title: L(
-      'Master of Business Administration (MBA)',
+      'Master’s Diploma in Business Administration (MBA)',
       'Диплом магистра делового администрирования (MBA)',
-      'Biznes boshqaruvi magistri (MBA) diplomi'
+      'Biznes boshqaruvi bo‘yicha magistr diplomi (MBA)'
     ),
-    issuer: 'ISMA (Riga, Latvia)',
-    date: '2023',
+    issuer: 'ISMA',
+    issuerLocalized: L(
+      'ISMA University of Applied Sciences, Riga',
+      'Университет прикладных наук ISMA, Рига',
+      'ISMA Amaliy fanlar universiteti, Riga'
+    ),
+    description: L(
+      'Professional Master Degree in Business Administration and qualification of Organisational Manager.',
+      'Профессиональная степень магистра делового администрирования и квалификация руководителя организации.',
+      'Biznes boshqaruvi bo‘yicha professional magistr darajasi va tashkilot rahbari malakasi.'
+    ),
+    date: '2023-06-30',
     order: 2,
     published: true,
+    thumbnailURL: '/certificates/diplom_magistr.jpg',
+    fullImageURL: '/certificates/diplom_magistr.jpg',
+  },
+  {
+    id: 'cert-3',
+    title: L(
+      'Bachelor’s Diploma in Finance',
+      'Диплом бакалавра по финансам',
+      'Moliya yo‘nalishi bo‘yicha bakalavr diplomi'
+    ),
+    issuer: 'Termez State University',
+    issuerLocalized: L(
+      'Termez State University',
+      'Термезский государственный университет',
+      'Termiz Davlat Universiteti'
+    ),
+    description: L(
+      'Bachelor’s degree diploma awarded in Finance.',
+      'Диплом бакалавра по направлению «Финансы».',
+      'Moliya yo‘nalishi bo‘yicha berilgan bakalavr diplomi.'
+    ),
+    date: '2019-07-06',
+    order: 3,
+    published: true,
+    thumbnailURL: '/certificates/diplom_bakalavr.jpg',
+    fullImageURL: '/certificates/diplom_bakalavr.jpg',
+  },
+  {
+    id: 'cert-4',
+    title: L(
+      'IELTS Academic Certificate',
+      'Сертификат IELTS Academic',
+      'IELTS Academic sertifikati'
+    ),
+    issuer: 'IELTS · British Council · IDP · Cambridge English',
+    issuerLocalized: L(
+      'IELTS · British Council · IDP · Cambridge English',
+      'IELTS · British Council · IDP · Cambridge English',
+      'IELTS · British Council · IDP · Cambridge English'
+    ),
+    description: L(
+      'Academic test report. Overall band score: 6.0 (CEFR B2).',
+      'Результат академического теста: общий балл 6.0 (уровень CEFR B2).',
+      'Akademik test natijasi: umumiy ball 6.0 (CEFR B2 darajasi).'
+    ),
+    date: '2019-05-11',
+    order: 4,
+    published: true,
+    thumbnailURL: '/certificates/IELST_sertificate.jpg',
+    fullImageURL: '/certificates/IELST_sertificate.jpg',
   },
 ];
 

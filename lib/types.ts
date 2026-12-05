@@ -117,6 +117,9 @@ export type Certificate = {
   id: string;
   title: LocalizedField;
   issuer: string;
+  issuerLocalized?: LocalizedField;
+  description?: LocalizedField;
+  comingSoon?: boolean;
   date: string;
   credentialId?: string;
   verifyURL?: string;

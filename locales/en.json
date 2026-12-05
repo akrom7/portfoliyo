@@ -153,7 +153,14 @@
     "title": "Certificates",
     "subtitle": "Verified credentials and continuous learning.",
     "verify": "Verify",
-    "issued": "Issued"
+    "issued": "Issued",
+    "inProgress": "In Progress",
+    "comingSoon": "Coming Soon",
+    "openStatus": "View certificate status",
+    "viewDocument": "View certificate",
+    "comingSoonDescription": "This certificate will be added after it has been earned.",
+    "previous": "Previous certificate",
+    "next": "Next certificate"
   },
   "education": {
     "title": "Education",
