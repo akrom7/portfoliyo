@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Award,
@@ -51,6 +51,7 @@ export function Certificates() {
   const liveCertificates = useCertificates();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
+  const imageViewerRef = useRef<HTMLDivElement>(null);
   const localById = new Map(initialCertificates.map((certificate) => [certificate.id, certificate]));
   const liveIds = new Set(liveCertificates.map((certificate) => certificate.id));
   const certificates = [
@@ -78,11 +79,24 @@ export function Certificates() {
     });
   const selected = selectedIndex === null ? null : sorted[selectedIndex] ?? null;
 
+  const isLightboxOpen = selectedIndex !== null;
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+    };
+  }, [isLightboxOpen]);
+
   useEffect(() => {
     if (selectedIndex === null) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSelectedIndex(null);
       if (event.key === 'ArrowLeft') {
@@ -97,10 +111,27 @@ export function Certificates() {
 
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [selectedIndex, sorted.length]);
+
+  useEffect(() => {
+    if (!isLightboxOpen || selected?.comingSoon) return;
+
+    const viewer = imageViewerRef.current;
+    if (!viewer) return;
+
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.deltaY !== 0) {
+        setZoom((current) => Math.max(1, Math.min(2, current + (event.deltaY < 0 ? 0.1 : -0.1))));
+      }
+    };
+
+    viewer.addEventListener('wheel', onWheel, { passive: false });
+    return () => viewer.removeEventListener('wheel', onWheel);
+  }, [isLightboxOpen, selected?.comingSoon]);
 
   if (sorted.length === 0) return null;
 
@@ -210,7 +241,7 @@ export function Certificates() {
       <AnimatePresence>
         {selected && (
           <motion.div
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[120] flex items-center justify-center overscroll-none bg-slate-950/85 p-3 backdrop-blur-md sm:p-6"
             initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
             animate={{ opacity: 1, backdropFilter: 'blur(12px)' }}
             exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
@@ -221,7 +252,8 @@ export function Certificates() {
               role="dialog"
               aria-modal="true"
               aria-label={tr(selected.title, locale)}
-              className="relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-y-auto rounded-2xl border border-white/15 bg-background/95 shadow-2xl"
+              data-lenis-prevent
+              className="relative flex max-h-[94vh] w-full max-w-6xl flex-col overscroll-contain overflow-y-auto rounded-2xl border border-white/15 bg-background/95 shadow-2xl"
               initial={{ opacity: 0, scale: 0.92, y: 18, rotateX: 2 }}
               animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -245,7 +277,10 @@ export function Certificates() {
                 </button>
               </div>
 
-              <div className="relative flex min-h-[280px] flex-1 items-center justify-center overflow-hidden bg-slate-950/5 p-3 sm:min-h-[420px] sm:p-6">
+              <div
+                ref={imageViewerRef}
+                className="relative flex min-h-[280px] flex-1 items-center justify-center overscroll-none overflow-hidden bg-slate-950/5 p-3 sm:min-h-[420px] sm:p-6"
+              >
                 {selectedIndex !== null && sorted.length > 1 && (
                   <>
                     <button
