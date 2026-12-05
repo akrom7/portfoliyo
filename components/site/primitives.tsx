@@ -22,7 +22,14 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div id={id} className="section-heading mb-10 max-w-2xl scroll-mt-24">
+    <motion.div
+      id={id}
+      className="section-heading mb-10 max-w-2xl scroll-mt-24"
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 'some' }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
       {eyebrow && (
         <span className="mb-2 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-accent">
           {eyebrow}
@@ -30,7 +37,7 @@ export function SectionHeading({
       )}
       <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
       {subtitle && <p className="mt-3 text-muted-foreground">{subtitle}</p>}
-    </div>
+    </motion.div>
   );
 }
 
@@ -118,20 +125,38 @@ export function BlurRevealText({ text, className }: { text: string; className?: 
   );
 }
 
-const revealVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-};
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  repeat = true,
+  amount = 'some',
+  duration = 0.6,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  repeat?: boolean;
+  amount?: number | 'some' | 'all';
+  duration?: number;
+}) {
+  const variants: Variants = {
+    hidden: { opacity: 0, y: 20, scale: 0.98 },
+    show: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration, delay, ease: 'easeOut' },
+    },
+  };
 
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <motion.div
       className={className}
-      variants={revealVariants}
+      variants={variants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ delay }}
+      viewport={{ once: !repeat, amount: repeat ? amount : undefined, margin: repeat ? '0px' : '-60px' }}
     >
       {children}
     </motion.div>

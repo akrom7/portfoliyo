@@ -40,7 +40,7 @@ export function Experience() {
         <SectionHeading eyebrow={t('nav.experience')} title={t('experience.title')} />
         <div className="relative space-y-8 before:absolute before:left-4 before:top-2 before:h-full before:w-px before:bg-border">
           {sorted.map((e, i) => (
-            <Reveal key={e.id} delay={i * 0.05}>
+            <Reveal key={e.id} delay={i * 0.09}>
               <div className="relative pl-12">
                 <span className="absolute left-2.5 top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-background" />
                 <div className="rounded-xl border bg-card p-5">

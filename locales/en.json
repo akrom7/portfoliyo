@@ -6,7 +6,8 @@
   "accessibility": {
     "pageProgress": "Page scroll progress",
     "close": "Close",
-    "closeFullscreen": "Close full screen"
+    "closeFullscreen": "Close full screen",
+    "scrollToTop": "Scroll to top"
   },
   "nav": {
     "home": "Home",

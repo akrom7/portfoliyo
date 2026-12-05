@@ -183,10 +183,16 @@ const ProjectCard = forwardRef<
     <motion.div
       ref={ref}
       layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.25, delay: index * 0.04 }}
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 'some' }}
+      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2, ease: 'easeOut' } }}
+      transition={{
+        opacity: { duration: 0.6, delay: Math.min(index * 0.08, 0.24), ease: 'easeOut' },
+        y: { duration: 0.6, delay: Math.min(index * 0.08, 0.24), ease: 'easeOut' },
+        scale: { duration: 0.6, delay: Math.min(index * 0.08, 0.24), ease: 'easeOut' },
+        layout: { duration: 0.25, ease: 'easeOut' },
+      }}
       className={cn(
         'project-card group relative overflow-hidden rounded-3xl border bg-card text-left transition-all hover:-translate-y-1.5 hover:shadow-2xl hover:border-teal-600/40 flex flex-col',
         view === 'list' && 'sm:flex-row'

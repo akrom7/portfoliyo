@@ -39,13 +39,13 @@ export function About() {
           eyebrow={t('nav.about')}
           title={<BlurRevealText text={t('about.title')} />}
         />
-        <Reveal>
-          <div className="grid gap-8 md:grid-cols-3">
-            <div className="md:col-span-2">
-              <p className="whitespace-pre-line text-lg leading-relaxed text-muted-foreground">
-                <BlurRevealText text={bio} />
-              </p>
-            </div>
+        <div className="grid gap-8 md:grid-cols-3">
+          <Reveal className="md:col-span-2">
+            <p className="whitespace-pre-line text-lg leading-relaxed text-muted-foreground">
+              <BlurRevealText text={bio} />
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
             <div className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
@@ -75,8 +75,8 @@ export function About() {
                 </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </Container>
     </section>
   );

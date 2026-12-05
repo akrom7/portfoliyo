@@ -6,7 +6,8 @@
   "accessibility": {
     "pageProgress": "Прогресс прокрутки страницы",
     "close": "Закрыть",
-    "closeFullscreen": "Закрыть полноэкранный режим"
+    "closeFullscreen": "Закрыть полноэкранный режим",
+    "scrollToTop": "Наверх"
   },
   "nav": {
     "home": "Главная",
@@ -192,7 +193,7 @@
   "footer": {
     "rights": "Все права защищены.",
     "builtWith": "Создано на Next.js и Tailwind CSS.",
-    "copyright": "© 2026 Акром Абдурахматов · Вдохновлено вайб-кодингом"
+    "copyright": "© 2026 Akrom Abduraxmatov · Inspired by vibe coding"
   },
   "theme": {
     "toggle": "Переключить тему",

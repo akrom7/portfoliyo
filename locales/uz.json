@@ -6,7 +6,8 @@
   "accessibility": {
     "pageProgress": "Sahifa aylantirish jarayoni",
     "close": "Yopish",
-    "closeFullscreen": "To‘liq ekran rejimini yopish"
+    "closeFullscreen": "To‘liq ekran rejimini yopish",
+    "scrollToTop": "Yuqoriga"
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -192,7 +193,7 @@
   "footer": {
     "rights": "Barcha huquqlar himoyalangan.",
     "builtWith": "Next.js va Tailwind CSS bilan yaratilgan.",
-    "copyright": "© 2026 Akrom Abduraxmatov · Vibe coding'dan ilhomlangan"
+    "copyright": "© 2026 Akrom Abduraxmatov · Inspired by vibe coding"
   },
   "theme": {
     "toggle": "Mavzuni almashtirish",

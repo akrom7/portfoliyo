@@ -17,9 +17,11 @@ const sectionKeys: SkillSection[] = ['data', 'finance', 'soft'];
 function SkillCard({ skill, index, locale }: { skill: Skill; index: number; locale: Locale }) {
   return (
     <motion.article
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15), ease: 'easeOut' }}
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0 }}
+      viewport={{ once: false, amount: 'some' }}
+      transition={{ duration: 0.6, delay: Math.min(index * 0.08, 0.24), ease: 'easeOut' }}
       className="flex h-full min-h-32 flex-col justify-between rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:border-accent/40 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
@@ -49,8 +51,8 @@ function SkillCard({ skill, index, locale }: { skill: Skill; index: number; loca
             className="h-full rounded-full bg-accent"
             initial={{ width: 0 }}
             whileInView={{ width: `${skill.proficiency}%` }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.85, delay: Math.min(index * 0.035, 0.25), ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: false, amount: 'some' }}
+            transition={{ duration: 0.85, delay: Math.min(index * 0.07, 0.35), ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
       </div>
@@ -156,9 +158,11 @@ export function Skills() {
                       {initialSoftSkills.map((skill, index) => (
                         <motion.article
                           key={skill.en}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15), ease: 'easeOut' }}
+                          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          viewport={{ once: false, amount: 'some' }}
+                          transition={{ duration: 0.6, delay: Math.min(index * 0.08, 0.24), ease: 'easeOut' }}
                           className="flex h-full min-h-32 items-start gap-2.5 rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:border-accent/40 hover:shadow-md"
                         >
                           <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />

@@ -51,8 +51,8 @@ export function Contact() {
     <section id="contact" className="py-20">
       <Container>
         <SectionHeading eyebrow={t('nav.contact')} title={t('contact.title')} subtitle={t('contact.subtitle')} />
-        <Reveal>
-          <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <Reveal>
             <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-card p-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -86,7 +86,9 @@ export function Contact() {
               )}
               {status === 'error' && <p className="text-sm text-destructive">{t('contact.error')}</p>}
             </form>
+          </Reveal>
 
+          <Reveal delay={0.08}>
             <div className="flex flex-col justify-center gap-3 rounded-2xl border bg-card p-6">
               {directButtons.length > 0 && (
                 <p className="font-display text-lg font-bold text-foreground">{t('contact.reachDirectly')}</p>
@@ -109,8 +111,8 @@ export function Contact() {
                 </div>
               ))}
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </Container>
     </section>
   );
