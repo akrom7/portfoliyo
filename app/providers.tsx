@@ -12,7 +12,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
     const lenis = new Lenis({
       autoRaf: true,
-      anchors: true,
+      anchors: { duration: 0, lerp: 0.1 },
+      duration: 1.5,
       lerp: 0.1,
       smoothWheel: true,
     });
