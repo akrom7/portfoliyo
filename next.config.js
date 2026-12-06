@@ -4,6 +4,8 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: { unoptimized: true },
+  // Keep Lenis's duration-based wheel animation intact in production bundles.
+  swcMinify: false,
 };
 
 module.exports = nextConfig;
