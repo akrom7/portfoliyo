@@ -39,38 +39,40 @@ export function Footer() {
   return (
     <>
       <footer className="mt-24 border-t bg-muted/30">
-        <Container className="flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
+        <Container className="flex flex-col items-center justify-between gap-6 py-10 pb-24 sm:flex-row sm:pb-10">
           <div className="text-center sm:text-left">
             <p className="text-sm text-muted-foreground">
               {t('footer.copyright')}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            {profile?.github && (
-              <Link href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t('contact.github')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
-                <Github className="h-5 w-5" />
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-1">
+              {profile?.github && (
+                <Link href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t('contact.github')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <Github className="h-5 w-5" />
+                </Link>
+              )}
+              <Link href="https://www.linkedin.com/in/akrom-abdurakhmatov" target="_blank" rel="noopener noreferrer" aria-label={t('contact.linkedin')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+                <Linkedin className="h-5 w-5" />
               </Link>
-            )}
-            <Link href="https://www.linkedin.com/in/akrom-abdurakhmatov" target="_blank" rel="noopener noreferrer" aria-label={t('contact.linkedin')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
-              <Linkedin className="h-5 w-5" />
-            </Link>
-            {profile?.telegram && (
-              <Link href={profile.telegram} target="_blank" rel="noopener noreferrer" aria-label={t('contact.telegram')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
-                <Send className="h-5 w-5" />
-              </Link>
-            )}
-            {profile?.email && (
-              <Link href={`mailto:${profile.email}`} aria-label={t('contact.emailMe')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
-                <Mail className="h-5 w-5" />
-              </Link>
-            )}
-            {profile?.phone && (
-              <Link href={`tel:${profile.phone}`} aria-label={t('contact.callMe')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
-                <Phone className="h-5 w-5" />
-              </Link>
-            )}
-            <div className="ml-2 flex items-center gap-1">
+              {profile?.telegram && (
+                <Link href={profile.telegram} target="_blank" rel="noopener noreferrer" aria-label={t('contact.telegram')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <Send className="h-5 w-5" />
+                </Link>
+              )}
+              {profile?.email && (
+                <Link href={`mailto:${profile.email}`} aria-label={t('contact.emailMe')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <Mail className="h-5 w-5" />
+                </Link>
+              )}
+              {profile?.phone && (
+                <Link href={`tel:${profile.phone}`} aria-label={t('contact.callMe')} className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <Phone className="h-5 w-5" />
+                </Link>
+              )}
+            </div>
+            <div className="flex items-center gap-1 sm:ml-2">
               <LanguageSwitcher />
               <ThemeToggle />
             </div>

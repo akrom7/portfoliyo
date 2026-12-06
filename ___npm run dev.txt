@@ -1,5 +1,0 @@
-cd "D:\A K R O M\portfolito-web-site-main"; npm run dev
-Oxirgi kommitda QAYSI fayllar o‘zgargani
-git show --stat 
-Bu buyruq faqat oxirgi git commit dan keyin qilingan buzilgan o‘zgarishlarni o‘chirib, siz kommit qilib qo‘ygan toza holatga qaytaradi
-git reset --hard HEAD
