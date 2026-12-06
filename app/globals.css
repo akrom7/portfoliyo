@@ -75,7 +75,7 @@
     background-image:
       radial-gradient(at 4% 4%, hsl(var(--accent) / 0.055) 0, transparent 34rem),
       radial-gradient(at 96% 28%, hsl(var(--chart-2) / 0.04) 0, transparent 30rem);
-    background-attachment: fixed;
+    background-attachment: scroll;
   }
   ::selection {
     background-color: hsl(var(--accent) / 0.25);
