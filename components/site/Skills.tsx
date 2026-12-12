@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useAnimationControls, useInView } from 'framer-motion';
 import { useI18n } from '@/lib/i18n-context';
 import { tr } from '@/lib/i18n';
 import { initialSkills, initialSoftSkills } from '@/lib/initial-data';
@@ -28,8 +28,34 @@ function SkillCard({
   onProgressComplete: (skillId: string) => void;
 }) {
   const progressTrackRef = useRef<HTMLDivElement>(null);
-  const progressInView = useInView(progressTrackRef, { once: true, amount: 'some' });
+  const progressInView = useInView(progressTrackRef, { once: false, amount: 'some' });
+  const progressControls = useAnimationControls();
+  const firstEntry = useRef(true);
+  const wasAlreadyAnimated = useRef(hasAnimatedProgress);
   const progressWidth = `${skill.proficiency}%`;
+
+  useEffect(() => {
+    if (!progressInView) return;
+
+    if (firstEntry.current) {
+      firstEntry.current = false;
+      if (wasAlreadyAnimated.current) return;
+    }
+
+    progressControls.set({ width: 0 });
+    const frame = requestAnimationFrame(() => {
+      progressControls.start({
+        width: progressWidth,
+        transition: {
+          duration: 0.85,
+          delay: Math.min(index * 0.07, 0.35),
+          ease: [0.22, 1, 0.36, 1],
+        },
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [index, progressControls, progressInView, progressWidth]);
 
   return (
     <motion.article
@@ -67,11 +93,10 @@ function SkillCard({
           <motion.div
             className="h-full rounded-full bg-accent"
             initial={{ width: hasAnimatedProgress ? progressWidth : 0 }}
-            animate={{ width: progressInView || hasAnimatedProgress ? progressWidth : 0 }}
+            animate={progressControls}
             onAnimationComplete={() => {
               if (progressInView) onProgressComplete(skill.id);
             }}
-            transition={{ duration: 0.85, delay: Math.min(index * 0.07, 0.35), ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
       </div>
