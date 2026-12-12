@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useI18n } from '@/lib/i18n-context';
 import { tr } from '@/lib/i18n';
 import { initialSkills, initialSoftSkills } from '@/lib/initial-data';
@@ -14,7 +14,23 @@ type SkillSection = Exclude<SkillFilter, 'all'>;
 
 const sectionKeys: SkillSection[] = ['data', 'finance', 'soft'];
 
-function SkillCard({ skill, index, locale }: { skill: Skill; index: number; locale: Locale }) {
+function SkillCard({
+  skill,
+  index,
+  locale,
+  hasAnimatedProgress,
+  onProgressComplete,
+}: {
+  skill: Skill;
+  index: number;
+  locale: Locale;
+  hasAnimatedProgress: boolean;
+  onProgressComplete: (skillId: string) => void;
+}) {
+  const progressTrackRef = useRef<HTMLDivElement>(null);
+  const progressInView = useInView(progressTrackRef, { once: true, amount: 'some' });
+  const progressWidth = `${skill.proficiency}%`;
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -40,6 +56,7 @@ function SkillCard({ skill, index, locale }: { skill: Skill; index: number; loca
 
       <div className="mt-auto pt-5">
         <div
+          ref={progressTrackRef}
           className="h-2 w-full overflow-hidden rounded-full bg-muted"
           role="progressbar"
           aria-label={tr(skill.name, locale)}
@@ -49,9 +66,11 @@ function SkillCard({ skill, index, locale }: { skill: Skill; index: number; loca
         >
           <motion.div
             className="h-full rounded-full bg-accent"
-            initial={{ width: 0 }}
-            whileInView={{ width: `${skill.proficiency}%` }}
-            viewport={{ once: false, amount: 'some' }}
+            initial={{ width: hasAnimatedProgress ? progressWidth : 0 }}
+            animate={{ width: progressInView || hasAnimatedProgress ? progressWidth : 0 }}
+            onAnimationComplete={() => {
+              if (progressInView) onProgressComplete(skill.id);
+            }}
             transition={{ duration: 0.85, delay: Math.min(index * 0.07, 0.35), ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
@@ -63,6 +82,15 @@ function SkillCard({ skill, index, locale }: { skill: Skill; index: number; loca
 export function Skills() {
   const { t, locale } = useI18n();
   const [active, setActive] = useState<SkillFilter>('all');
+  const [animatedProgress, setAnimatedProgress] = useState<Set<string>>(() => new Set());
+  const markProgressComplete = (skillId: string) => {
+    setAnimatedProgress((current) => {
+      if (current.has(skillId)) return current;
+      const next = new Set(current);
+      next.add(skillId);
+      return next;
+    });
+  };
   const skills = initialSkills
     .filter((skill) => skill.published)
     .sort((a, b) => a.order - b.order);
@@ -175,7 +203,14 @@ export function Skills() {
                   ) : (
                     <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {section.skills.map((skill, index) => (
-                        <SkillCard key={skill.id} skill={skill} index={index} locale={locale} />
+                        <SkillCard
+                          key={skill.id}
+                          skill={skill}
+                          index={index}
+                          locale={locale}
+                          hasAnimatedProgress={animatedProgress.has(skill.id)}
+                          onProgressComplete={markProgressComplete}
+                        />
                       ))}
                     </div>
                   )}
