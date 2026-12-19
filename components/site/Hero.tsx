@@ -3,12 +3,14 @@
 import { useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight, Download, Eye, FileText, Mail } from 'lucide-react';
+import { ArrowRight, Download, FileText, Mail } from 'lucide-react';
 import { useI18n } from '@/lib/i18n-context';
 import { useProfile } from '@/lib/hooks';
 import { tr } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { AnimatedNumber, BlurRevealText, Container } from './primitives';
+
+const cvUrl = '/Резюме_Аналитик_данных_Akrom_Abduraxmatov_от_20_11_2026_17_58.pdf';
 
 function Counter({ value, label }: { value: number; label: string }) {
   return (
@@ -114,57 +116,27 @@ export function Hero() {
             </Button>
           </motion.div>
 
-          {profile?.cvURL && (
-            <motion.div
-              className="mt-5 flex flex-col gap-4 rounded-2xl border bg-card/85 p-4 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.5 }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
-                  <FileText className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="font-semibold">{t('hero.cvTitle')}</p>
-                  <p className="text-sm text-muted-foreground">{t('hero.cvDescription')}</p>
-                </div>
+          <motion.div
+            className="mt-5 flex flex-col gap-4 rounded-2xl border bg-card/85 p-4 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.5 }}
+          >
+            <div className="flex items-center gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+                <FileText className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-semibold">{t('hero.cvTitle')}</p>
+                <p className="text-sm text-muted-foreground">{t('hero.cvDescription')}</p>
               </div>
-              <div className="flex shrink-0 gap-2">
-                <Button asChild size="sm">
-                  <a href={profile.cvURL} target="_blank" rel="noopener noreferrer">
-                    <Eye className="mr-1.5 h-4 w-4" /> {t('hero.viewCv')}
-                  </a>
-                </Button>
-                <Button asChild size="sm" variant="outline">
-                  <a href={profile.cvURL} target="_blank" rel="noopener noreferrer" download>
-                    <Download className="mr-1.5 h-4 w-4" /> {t('hero.downloadCv')}
-                  </a>
-                </Button>
-              </div>
-            </motion.div>
-          )}
-          {!profile?.cvURL && (
-            <motion.div
-              className="mt-5 flex flex-col gap-4 rounded-2xl border bg-card/85 p-4 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.5 }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
-                  <FileText className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="font-semibold">{t('hero.cvTitle')}</p>
-                  <p className="text-sm text-muted-foreground">{t('hero.cvRequestDescription')}</p>
-                </div>
-              </div>
-              <Button asChild size="sm" variant="outline" className="shrink-0">
-                <Link href="/#contact">{t('hero.requestCv')}</Link>
-              </Button>
-            </motion.div>
-          )}
+            </div>
+            <Button asChild size="sm" className="shrink-0">
+              <a href={cvUrl} download>
+                <Download className="mr-1.5 h-4 w-4" /> {t('hero.downloadCv')}
+              </a>
+            </Button>
+          </motion.div>
 
           {counters.length > 0 && (
             <motion.div
