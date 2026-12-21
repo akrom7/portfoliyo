@@ -175,7 +175,7 @@ export function Hero() {
             <img
               src={profile?.photoURL || '/profile.jpg'}
               alt={name}
-              className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+              className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.025]"
             />
           </div>
           <div className="absolute -bottom-4 -left-4 z-20 hidden rounded-2xl border bg-background/90 p-3 shadow-lg backdrop-blur sm:block">

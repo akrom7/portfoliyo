@@ -22,6 +22,12 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
 
   const toggle = (key: string) => setEnabled((p) => ({ ...p, [key]: !p[key] }));
   const activeSeries = chart.series.filter((s) => enabled[s.key]);
+  const activeTabClasses = {
+    monthly: 'from-emerald-500 to-teal-500',
+    products: 'from-sky-500 to-blue-600',
+    regions: 'from-violet-500 to-purple-600',
+    clients: 'from-amber-500 to-orange-500',
+  }[activeTab];
   const chartData = chart.data.map((point) => ({
     ...point,
     name: localizeChartLabel(point.name, locale),
@@ -75,52 +81,105 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
         </div>
 
         {/* View mode switcher */}
-        <div className="flex flex-wrap items-center gap-1 rounded-xl border bg-muted/40 p-1 self-start sm:self-auto">
-          <button
+        <div role="tablist" className="flex flex-wrap items-center gap-1 rounded-xl border bg-muted/40 p-1 self-start sm:self-auto">
+          <motion.button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'monthly'}
             onClick={() => setActiveTab('monthly')}
+            whileTap={{ scale: 0.96 }}
             className={cn(
-              'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
-              activeTab === 'monthly' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+              'relative rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
+              activeTab === 'monthly' ? 'text-white' : 'text-muted-foreground hover:text-foreground'
             )}
           >
-            {t('projects.charts.monthly')}
-          </button>
+            {activeTab === 'monthly' && (
+              <motion.span
+                layoutId="project-chart-active-tab"
+                className={cn('absolute inset-0 rounded-lg bg-gradient-to-r shadow-md', activeTabClasses)}
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10">{t('projects.charts.monthly')}</span>
+          </motion.button>
           {chart.productsShare && (
-            <button
+            <motion.button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'products'}
               onClick={() => setActiveTab('products')}
+              whileTap={{ scale: 0.96 }}
               className={cn(
-                'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
-                activeTab === 'products' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                'relative rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
+                activeTab === 'products' ? 'text-white' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              {t('projects.charts.products')}
-            </button>
+              {activeTab === 'products' && (
+                <motion.span
+                  layoutId="project-chart-active-tab"
+                  className={cn('absolute inset-0 rounded-lg bg-gradient-to-r shadow-md', activeTabClasses)}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="relative z-10">{t('projects.charts.products')}</span>
+            </motion.button>
           )}
           {chart.regionsShare && (
-            <button
+            <motion.button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'regions'}
               onClick={() => setActiveTab('regions')}
+              whileTap={{ scale: 0.96 }}
               className={cn(
-                'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
-                activeTab === 'regions' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                'relative rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
+                activeTab === 'regions' ? 'text-white' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              {t('projects.charts.regions')}
-            </button>
+              {activeTab === 'regions' && (
+                <motion.span
+                  layoutId="project-chart-active-tab"
+                  className={cn('absolute inset-0 rounded-lg bg-gradient-to-r shadow-md', activeTabClasses)}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="relative z-10">{t('projects.charts.regions')}</span>
+            </motion.button>
           )}
           {chart.clientsDistribution && (
-            <button
+            <motion.button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'clients'}
               onClick={() => setActiveTab('clients')}
+              whileTap={{ scale: 0.96 }}
               className={cn(
-                'rounded-lg px-2.5 py-1 text-xs font-medium transition-all',
-                activeTab === 'clients' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                'relative rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
+                activeTab === 'clients' ? 'text-white' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              {t('projects.charts.clients')}
-            </button>
+              {activeTab === 'clients' && (
+                <motion.span
+                  layoutId="project-chart-active-tab"
+                  className={cn('absolute inset-0 rounded-lg bg-gradient-to-r shadow-md', activeTabClasses)}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="relative z-10">{t('projects.charts.clients')}</span>
+            </motion.button>
           )}
         </div>
       </div>
 
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeTab}
+          role="tabpanel"
+          initial={{ opacity: 0, y: 16, scale: 0.985, filter: 'blur(4px)' }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: -10, scale: 0.99, filter: 'blur(2px)' }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
       {activeTab === 'monthly' ? (
         <>
           {/* Sub-controls: Chart Type + Series filters */}
@@ -145,17 +204,17 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
             </div>
 
             {/* Chart type icons */}
-            <div className="flex items-center gap-1 rounded-full border border-emerald-900/10 bg-[#edf3ef] p-1 shadow-inner dark:border-white/10 dark:bg-muted/50">
+            <div className="flex items-center gap-1 rounded-xl border border-emerald-900/10 bg-[#edf3ef] p-1 shadow-sm dark:border-white/10 dark:bg-muted/50">
               <motion.button
                 onClick={() => setType('bar')}
                 title={t('projects.charts.barChart')}
                 aria-label={t('projects.charts.barChart')}
                 aria-pressed={type === 'bar'}
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.94 }}
-                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'bar' ? 'text-emerald-700 dark:text-emerald-300' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className={cn('relative rounded-lg p-2.5 text-xs transition-colors', type === 'bar' ? 'text-white' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
               >
-                {type === 'bar' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-white" />}
+                {type === 'bar' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md shadow-emerald-900/20" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
                 <BarChart3 className="relative z-10 h-4 w-4" />
               </motion.button>
               <motion.button
@@ -163,11 +222,11 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 title={t('projects.charts.lineChart')}
                 aria-label={t('projects.charts.lineChart')}
                 aria-pressed={type === 'line'}
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.94 }}
-                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'line' ? 'text-emerald-700 dark:text-emerald-300' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className={cn('relative rounded-lg p-2.5 text-xs transition-colors', type === 'line' ? 'text-white' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
               >
-                {type === 'line' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-white" />}
+                {type === 'line' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md shadow-emerald-900/20" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
                 <LineIcon className="relative z-10 h-4 w-4" />
               </motion.button>
               <motion.button
@@ -175,11 +234,11 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
                 title={t('projects.charts.areaChart')}
                 aria-label={t('projects.charts.areaChart')}
                 aria-pressed={type === 'area'}
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.94 }}
-                className={cn('relative rounded-full p-2.5 text-xs transition-colors', type === 'area' ? 'text-emerald-700 dark:text-emerald-300' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className={cn('relative rounded-lg p-2.5 text-xs transition-colors', type === 'area' ? 'text-white' : 'text-foreground/70 hover:text-emerald-700 dark:hover:text-emerald-300')}
               >
-                {type === 'area' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-white" />}
+                {type === 'area' && <motion.span layoutId="chart-type-active" className="absolute inset-0 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md shadow-emerald-900/20" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
                 <AreaIcon className="relative z-10 h-4 w-4" />
               </motion.button>
             </div>
@@ -344,6 +403,8 @@ export function InteractiveChart({ chart }: { chart: ProjectChart }) {
           </div>
         </motion.div>
       ) : null}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
