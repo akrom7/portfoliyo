@@ -93,6 +93,20 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+    };
+  }, [open]);
+
   return (
     <>
       <header
@@ -159,13 +173,14 @@ export function Header() {
           {open && (
             <motion.div
               className="fixed inset-0 z-[100] lg:hidden"
+              data-lenis-prevent
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
-              <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+              <div className="absolute inset-0 bg-black/35 backdrop-blur-sm" onClick={() => setOpen(false)} />
               <motion.div
-                className="absolute inset-y-0 right-0 h-[100dvh] w-72 max-w-[88vw] overflow-y-auto bg-background p-6 shadow-2xl"
+                className="absolute inset-y-0 right-0 h-[100dvh] w-72 max-w-[88vw] overflow-y-auto border-l border-white/30 bg-background/70 p-6 shadow-2xl backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55"
                 initial={{ x: '100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
@@ -183,7 +198,7 @@ export function Header() {
                       key={l.key}
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="w-full rounded-md px-3 py-2.5 text-left text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      className="w-full rounded-md px-3 py-2.5 text-left text-base font-medium text-muted-foreground transition-all duration-200 hover:translate-x-1 hover:bg-accent/10 hover:text-accent hover:shadow-sm focus-visible:bg-accent/10 focus-visible:text-accent"
                     >
                       {t(l.key)}
                     </Link>
