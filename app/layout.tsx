@@ -5,6 +5,11 @@ import { Providers } from './providers';
 export const metadata: Metadata = {
   title: 'Akrom | Portfolio',
   description: 'Shaxsiy portfolyo veb-sayti',
+  icons: {
+    icon: '/analytics-logo.png',
+    shortcut: '/analytics-logo.png',
+    apple: '/analytics-logo.png',
+  },
 };
 
 export default function RootLayout({
