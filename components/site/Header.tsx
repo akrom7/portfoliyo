@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { createPortal } from 'react-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/lib/i18n-context';
@@ -43,6 +44,7 @@ export function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
 
   const skills = useSkills();
@@ -72,6 +74,7 @@ export function Header() {
   ];
 
   useEffect(() => {
+    setMounted(true);
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -151,44 +154,47 @@ export function Header() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-50 lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
+      {mounted && createPortal(
+        <AnimatePresence>
+          {open && (
             <motion.div
-              className="absolute right-0 top-0 h-full w-72 max-w-[80%] bg-background p-6 shadow-xl"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 26, stiffness: 240 }}
+              className="fixed inset-0 z-[100] lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             >
-              <div className="mb-6 flex items-center justify-between">
-                <span className="font-display text-lg font-bold">{t('nav.menu')}</span>
-                <Button variant="ghost" size="icon" aria-label={t('accessibility.close')} onClick={() => setOpen(false)}>
-                  <X className="h-5 w-5" />
-                </Button>
-              </div>
-              <nav className="flex flex-col gap-1">
-                {links.map((l) => (
-                  <Link
-                    key={l.key}
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                  >
-                    {t(l.key)}
-                  </Link>
-                ))}
-              </nav>
+              <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+              <motion.div
+                className="absolute inset-y-0 right-0 h-[100dvh] w-72 max-w-[88vw] overflow-y-auto bg-background p-6 shadow-2xl"
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', damping: 26, stiffness: 240 }}
+              >
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="font-display text-lg font-bold">{t('nav.menu')}</span>
+                  <Button variant="ghost" size="icon" aria-label={t('accessibility.close')} onClick={() => setOpen(false)}>
+                    <X className="h-5 w-5" />
+                  </Button>
+                </div>
+                <nav className="flex w-full flex-col items-stretch gap-1">
+                  {links.map((l) => (
+                    <Link
+                      key={l.key}
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className="w-full rounded-md px-3 py-2.5 text-left text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    >
+                      {t(l.key)}
+                    </Link>
+                  ))}
+                </nav>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 }
