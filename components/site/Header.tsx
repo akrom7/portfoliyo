@@ -91,63 +91,65 @@ export function Header() {
   }, []);
 
   return (
-    <header
-      data-scrolled={scrolled}
-      className={cn(
-        'site-header sticky top-0 z-40 w-full border-b transition-colors',
-        scrolled ? 'border-border' : 'border-transparent'
-      )}
-    >
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label={t('site.name')} className="flex items-center gap-2 font-display text-lg font-bold">
-          <Image
-            src="/analytics-logo.png"
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-lg bg-white p-1 object-contain"
-          />
-          <span className="hidden sm:inline">{t('site.name')}</span>
-        </Link>
+    <>
+      <header
+        data-scrolled={scrolled}
+        className={cn(
+          'site-header sticky top-0 z-40 w-full border-b transition-colors',
+          scrolled ? 'border-border' : 'border-transparent'
+        )}
+      >
+        <Container className="flex h-16 items-center justify-between gap-4">
+          <Link href="/" aria-label={t('site.name')} className="flex items-center gap-2 font-display text-lg font-bold">
+            <Image
+              src="/analytics-logo.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg bg-white p-1 object-contain"
+            />
+            <span className="hidden sm:inline">{t('site.name')}</span>
+          </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
-          {links.map((l) => (
-            <Link
-              key={l.key}
-              href={l.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          <nav className="hidden items-center gap-1 lg:flex">
+            {links.map((l) => (
+              <Link
+                key={l.key}
+                href={l.href}
+                className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {t(l.key)}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              aria-label={t('nav.menu')}
+              onClick={() => setOpen(true)}
             >
-              {t(l.key)}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1">
-          <LanguageSwitcher />
-          <ThemeToggle />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            aria-label={t('nav.menu')}
-            onClick={() => setOpen(true)}
-          >
-            <Menu className="h-5 w-5" />
-          </Button>
+              <Menu className="h-5 w-5" />
+            </Button>
+          </div>
+        </Container>
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-border/50">
+          <div
+            ref={progressRef}
+            role="progressbar"
+            aria-label={t('accessibility.pageProgress')}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={0}
+            className="h-full origin-left bg-orange-500 will-change-transform"
+            style={{ transform: 'scaleX(0)' }}
+          />
         </div>
-      </Container>
-      <div className="absolute inset-x-0 bottom-0 h-1 bg-border/50">
-        <div
-          ref={progressRef}
-          role="progressbar"
-          aria-label={t('accessibility.pageProgress')}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={0}
-          className="h-full origin-left bg-orange-500 will-change-transform"
-          style={{ transform: 'scaleX(0)' }}
-        />
-      </div>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -187,6 +189,6 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
