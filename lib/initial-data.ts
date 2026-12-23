@@ -561,21 +561,23 @@ export const initialCertificates: Certificate[] = [
   {
     id: 'cert-1',
     title: L(
-      'Data Analytics Certificate — Coming Soon',
-      'Сертификат по аналитике данных — скоро',
-      'Ma’lumotlar tahlili sertifikati — tez kunda'
+      'Data Analytics Certificate (Zero to Junior)',
+      'Сертификат по аналитике данных (с нуля до Junior)',
+      'Data Analitika: 0 dan Juniorgacha sertifikati'
     ),
     issuer: 'Qadam Education',
     issuerLocalized: L('Qadam Education', 'Qadam Education', 'Qadam Education'),
     description: L(
-      'The Data Analytics certificate is in progress and will be added after completion.',
-      'Обучение для получения сертификата по аналитике данных продолжается. Сертификат будет добавлен после завершения.',
-      'Ma’lumotlar tahlili sertifikati bo‘yicha ta’lim davom etmoqda. Sertifikat olingach, bu yerga qo‘shiladi.'
+      'Successfully completed the Data Analytics: Zero to Junior course.',
+      'Успешно завершён курс «Аналитика данных: с нуля до Junior».',
+      '“Data Analitika: 0 dan Juniorgacha” kursi muvaffaqiyatli tamomlangan.'
     ),
-    date: '',
+    date: '2026-12-22',
     order: 1,
     published: true,
-    comingSoon: true,
+    comingSoon: false,
+    thumbnailURL: '/certificates/data-analytics-certificate.webp',
+    fullImageURL: '/certificates/data-analytics-certificate.webp',
   },
   {
     id: 'cert-2',
