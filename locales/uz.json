@@ -30,7 +30,7 @@
     "greeting": "Salom, men",
     "projects": "Loyihalar",
     "years": "Yillik tajriba",
-    "tools": "Asboblar",
+    "tools": "OʻZLASHTIRILGAN VOSITALAR",
     "students": "O'rgatilgan o'quvchilar"
   },
   "about": {
@@ -73,7 +73,7 @@
     "sortAz": "A–Z",
     "gridView": "To'r ko'rinishi",
     "listView": "Ro'yxat ko'rinishi",
-    "filterTools": "Asboblari",
+    "filterTools": "OʻZLASHTIRILGAN VOSITALARi",
     "filterDomains": "Sohalari",
     "clearFilters": "Filtrlarni tozalash",
     "featured": "Tavsiya qilingan",
@@ -83,7 +83,7 @@
     "next": "Keyingi loyiha",
     "problem": "Masala",
     "approach": "Mening yondashuvim",
-    "tools": "Asboblar",
+    "tools": "OʻZLASHTIRILGAN VOSITALAR",
     "metrics": "Natijalar",
     "gallery": "Galereya",
     "dashboard": "Jonli panel",
