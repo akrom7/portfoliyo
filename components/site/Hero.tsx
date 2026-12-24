@@ -109,11 +109,13 @@ export function Hero() {
                 {t('hero.viewProjects')} <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/#contact">
-                <Mail className="mr-1 h-4 w-4" /> {t('hero.contact')}
-              </Link>
-            </Button>
+            {profile?.email && (
+              <Button asChild size="lg" variant="outline">
+                <a href={`mailto:${profile.email}`}>
+                  <Mail className="mr-1 h-4 w-4" /> {t('hero.contact')}
+                </a>
+              </Button>
+            )}
           </motion.div>
 
           <motion.div

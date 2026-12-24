@@ -29,7 +29,6 @@ type NavLink = { href: string; key: string };
 
 const baseLinks: NavLink[] = [
   { href: '/#about', key: 'nav.about' },
-  { href: '/#contact', key: 'nav.contact' },
 ];
 
 const sectionLinks: { href: string; key: string; section: SectionKey }[] = [
